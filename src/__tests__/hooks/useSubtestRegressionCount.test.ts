@@ -157,6 +157,7 @@ describe('useSubtestRegressionCount', () => {
       expect(hookResult.current.counts).toEqual({
         regressionCount: 2,
         improvementCount: 1,
+        alertCount: 0,
       });
       expect(hookResult.current.isLoading).toBe(false);
     });
@@ -183,6 +184,7 @@ describe('useSubtestRegressionCount', () => {
       expect(hookResult.current.counts).toEqual({
         regressionCount: 2,
         improvementCount: 1,
+        alertCount: 0,
       });
       expect(hookResult.current.isLoading).toBe(false);
     });
@@ -465,5 +467,42 @@ describe('memoizedFetchSubtestsCompareOverTimeResults', () => {
     const promise2 = realMemoized(makeParams());
 
     expect(promise1).not.toBe(promise2);
+  });
+});
+
+describe('useSubtestRegressionCount alert counting', () => {
+  it('counts how many subtests carry an alert, not how many alerts there are', async () => {
+    mockedFetchCompare.mockResolvedValue([
+      makeStudentTSubtest({
+        is_regression: true,
+        alerts: [{ id: 1, summary_id: 54797 }],
+      }),
+      // Two alerts on one subtest still counts as one alerting subtest.
+      makeStudentTSubtest({
+        alerts: [
+          { id: 2, summary_id: 54797 },
+          { id: 3, summary_id: 54797 },
+        ],
+      }),
+      makeStudentTSubtest({ alerts: [] }),
+      makeStudentTSubtest(),
+    ]);
+
+    const { result: hookResult } = renderHook(() =>
+      useSubtestRegressionCount({
+        result: baseResult,
+        view: compareView,
+        replicates: false,
+        testVersion: 'student-t',
+      }),
+    );
+
+    await waitFor(() => {
+      expect(hookResult.current.counts).toEqual({
+        regressionCount: 1,
+        improvementCount: 0,
+        alertCount: 2,
+      });
+    });
   });
 });

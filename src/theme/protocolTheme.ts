@@ -34,6 +34,7 @@ const lightMode = {
   status: {
     improvement: Colors.Background500,
     regression: Colors.Background400,
+    alert: Colors.Background600,
   },
   revisionRow: {
     background: Colors.Background200,
@@ -86,6 +87,7 @@ const darkMode = {
   status: {
     improvement: Colors.Background500Dark,
     regression: Colors.Background400Dark,
+    alert: Colors.Background600Dark,
   },
   revisionRow: {
     background: Colors.Background200Dark,
