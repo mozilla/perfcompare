@@ -713,3 +713,68 @@ describe('Subtest link for the over time view', () => {
     expect(url.searchParams.get('numberOfDataPoints')).toBe('25');
   });
 });
+
+describe('Subtest alert pill', () => {
+  function renderWithCounts(counts: Record<string, number>) {
+    mockUseSubtestRegressionCount.mockReturnValue({
+      counts: { regressionCount: 0, improvementCount: 0, ...counts },
+      isLoading: false,
+    });
+    const {
+      testCompareData: [rowData],
+    } = getTestData();
+
+    renderWithRoute(
+      <RevisionRow
+        result={rowData}
+        view={compareView}
+        gridTemplateColumns='none'
+        replicates={false}
+        testVersion='mann-whitney-u'
+        expandAll={false}
+      />,
+    );
+  }
+
+  it.each([
+    { count: 1, label: '1 subtest alert' },
+    { count: 9, label: '9 subtest alerts' },
+  ])('displays "$label" for alertCount $count', async ({ count, label }) => {
+    renderWithCounts({ alertCount: count });
+
+    expect(await screen.findByText(label)).toBeInTheDocument();
+  });
+
+  it('shows no alert pill when no subtest alerted', async () => {
+    renderWithCounts({ alertCount: 0, regressionCount: 2 });
+
+    expect(
+      await screen.findByText('2 subtest regressions'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/subtest alert/)).not.toBeInTheDocument();
+  });
+
+  it('renders to the left of the regression and improvement pills', async () => {
+    renderWithCounts({
+      regressionCount: 2,
+      improvementCount: 1,
+      alertCount: 3,
+    });
+
+    const pills = await screen.findAllByRole('link', { name: /subtest/ });
+    expect(pills.map((pill) => pill.textContent)).toEqual([
+      '3 subtest alerts',
+      '2 subtest regressions',
+      '1 subtest improvement',
+    ]);
+  });
+
+  it('uses the themed alert colour, not an unresolved token', async () => {
+    renderWithCounts({ alertCount: 1 });
+
+    const pill = await screen.findByText('1 subtest alert');
+    // Colors.Background600. A mistyped theme path ('status.alerts') renders
+    // rgba(0, 0, 0, 0) rather than throwing, so assert the exact value.
+    expect(getComputedStyle(pill).backgroundColor).toBe('rgb(255, 244, 217)');
+  });
+});

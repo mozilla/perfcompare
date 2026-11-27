@@ -55,6 +55,12 @@ export type SubtestsRevisionsHeader = {
   lower_is_better: boolean | null;
 };
 
+
+export type ResultAlert = {
+  id: number;
+  summary_id: number;
+};
+
 export type CompareResultsItem = {
   base_rev: string;
   new_rev: string;
@@ -109,6 +115,7 @@ export type CompareResultsItem = {
   base_signature_id: number;
   new_signature_id: number;
   has_subtests: boolean;
+  alerts?: ResultAlert[] | null;
 };
 
 /*
@@ -191,6 +198,7 @@ export type MannWhitneyResultsItem = {
   base_signature_id: number;
   new_signature_id: number;
   has_subtests: boolean;
+  alerts?: ResultAlert[] | null;
   // values on CompareResultsItem Type not to be rendered on MannWhitneyResultsItem type
   base_avg_value?: number;
   new_avg_value?: number;

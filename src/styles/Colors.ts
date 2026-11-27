@@ -52,6 +52,7 @@ export enum Colors {
   Background300 = '#ffffff',
   Background400 = '#FFE8E8',
   Background500 = '#D8EEDC',
+  Background600 = '#FFF4D9',
   BackgroundScrim = '#5b5b66 40%',
 
   //background colors dark theme
@@ -60,6 +61,7 @@ export enum Colors {
   Background300Dark = '#42414d',
   Background400Dark = '#690F22',
   Background500Dark = '#004725',
+  Background600Dark = '#5B4100',
   BackgroundScrimDark = '#5b5b66 45%',
 
   //tag option colors light theme

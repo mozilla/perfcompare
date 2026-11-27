@@ -151,6 +151,8 @@ const regressionPill = style(pillStyle);
 
 const improvementPill = style(pillStyle);
 
+const alertPill = style(pillStyle);
+
 function RevisionRow(props: RevisionRowProps) {
   const id = useId();
 
@@ -355,6 +357,19 @@ function RevisionRow(props: RevisionRowProps) {
         )}
         {subtestCounts !== null && (
           <div className={subtestCountsRow}>
+            {subtestCounts.alertCount > 0 && (
+              <Box
+                component='a'
+                href={subtestsCompareLink}
+                target='_blank'
+                rel='noreferrer'
+                sx={{ backgroundColor: 'status.alert' }}
+                className={alertPill}
+              >
+                {subtestCounts.alertCount} subtest{' '}
+                {subtestCounts.alertCount === 1 ? 'alert' : 'alerts'}
+              </Box>
+            )}
             {subtestCounts.regressionCount > 0 && (
               <Box
                 component='a'
