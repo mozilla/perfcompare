@@ -8107,21 +8107,21 @@ exports[`App CompareResults or CompareOverTime loader Should render an error pag
 exports[`App CompareResults or CompareOverTime loader Should render an error page when the requested URL is invalid 6`] = `
 <p>
   Error: 
-  The parameter baseRepo "UNKNOWN" should be one of mozilla-central, try, mozilla-beta, mozilla-release, autoland, fenix.
+  The parameter baseRepo "UNKNOWN" should be one of mozilla-central, try, mozilla-beta, mozilla-release, autoland, fenix, firefox-dev.
 </p>
 `;
 
 exports[`App CompareResults or CompareOverTime loader Should render an error page when the requested URL is invalid 7`] = `
 <p>
   Error: 
-  Every parameter newRepo "UNKNOWN" should be one of mozilla-central, try, mozilla-beta, mozilla-release, autoland, fenix.
+  Every parameter newRepo "UNKNOWN" should be one of mozilla-central, try, mozilla-beta, mozilla-release, autoland, fenix, firefox-dev.
 </p>
 `;
 
 exports[`App CompareResults or CompareOverTime loader Should render an error page when the requested URL is invalid 8`] = `
 <p>
   Error: 
-  Every parameter newRepo "UNKNOWN" should be one of mozilla-central, try, mozilla-beta, mozilla-release, autoland, fenix.
+  Every parameter newRepo "UNKNOWN" should be one of mozilla-central, try, mozilla-beta, mozilla-release, autoland, fenix, firefox-dev.
 </p>
 `;
 
