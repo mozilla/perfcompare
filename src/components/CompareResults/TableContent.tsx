@@ -19,6 +19,7 @@ import type {
   MannWhitneyResultsItem,
 } from '../../types/state';
 import type { TableConfig, TestVersion } from '../../types/types';
+import { isProfilingRun } from '../../utils/profilingRuns';
 import { buildCrossPlatformLinks } from '../../utils/subtestsLinks';
 
 // The data structure returned by processResults may look complex at first, so
@@ -169,6 +170,7 @@ type Props = {
   replicates: boolean;
   testVersion: TestVersion;
   expandAll: boolean;
+  hideProfiling: boolean;
 };
 
 function TableContent({
@@ -183,6 +185,7 @@ function TableContent({
   replicates,
   testVersion,
   expandAll,
+  hideProfiling,
 }: Props) {
   const activeComparison = useAppSelector(
     (state) => state.comparison.activeComparison,
@@ -201,20 +204,42 @@ function TableContent({
     ],
   );
 
+  const { visibleResults, profilingRuns } = useMemo(() => {
+    if (!hideProfiling) {
+      return { visibleResults: resultsForCurrentComparison, profilingRuns: [] };
+    }
+    const visibleResults: CombinedResultsItemType[] = [];
+    const profilingRuns: CombinedResultsItemType[] = [];
+    for (const result of resultsForCurrentComparison) {
+      (isProfilingRun(result) ? profilingRuns : visibleResults).push(result);
+    }
+    return { visibleResults, profilingRuns };
+  }, [resultsForCurrentComparison, hideProfiling]);
+
   const filteredResults = useMemo(() => {
     return filterResults(
       columnsConfiguration,
-      resultsForCurrentComparison,
+      visibleResults,
       filteringSearchTerm,
       tableFilters,
       resultMatchesSearchTerm,
     );
-  }, [
-    resultsForCurrentComparison,
-    filteringSearchTerm,
-    tableFilters,
-    columnsConfiguration,
-  ]);
+  }, [visibleResults, filteringSearchTerm, tableFilters, columnsConfiguration]);
+
+  // Only the profiling runs that the search and filters would otherwise show.
+  const hiddenProfilingCount = useMemo(
+    () =>
+      profilingRuns.length
+        ? filterResults(
+            columnsConfiguration,
+            profilingRuns,
+            filteringSearchTerm,
+            tableFilters,
+            resultMatchesSearchTerm,
+          ).length
+        : 0,
+    [profilingRuns, filteringSearchTerm, tableFilters, columnsConfiguration],
+  );
 
   // Which column filters are narrowing the view, and how many rows they hide
   // (excluding rows the search term already removed). Powers FilteredRowsNotice.
@@ -222,7 +247,7 @@ function TableContent({
     () =>
       getFilterHiddenSummary(
         columnsConfiguration,
-        resultsForCurrentComparison,
+        visibleResults,
         filteringSearchTerm,
         tableFilters,
         resultMatchesSearchTerm,
@@ -230,7 +255,7 @@ function TableContent({
       ),
     [
       columnsConfiguration,
-      resultsForCurrentComparison,
+      visibleResults,
       filteringSearchTerm,
       tableFilters,
       filteredResults,
@@ -242,9 +267,9 @@ function TableContent({
   const crossPlatformLinks = useMemo(
     () =>
       view === compareView
-        ? buildCrossPlatformLinks(resultsForCurrentComparison, testVersion)
+        ? buildCrossPlatformLinks(visibleResults, testVersion)
         : undefined,
-    [view, resultsForCurrentComparison, testVersion],
+    [view, visibleResults, testVersion],
   );
 
   const sortedResults = useMemo(() => {
@@ -264,11 +289,13 @@ function TableContent({
   // Gate on the count here (rather than only inside FilteredRowsNotice) so that
   // when nothing is hidden no element enters the tree — otherwise its slot would
   // shift the React-generated ids of the rows below it.
+  const hiddenCount = hiddenByFilters + hiddenProfilingCount;
   const notice =
-    hiddenByFilters > 0 ? (
+    hiddenCount > 0 ? (
       <FilteredRowsNotice
-        hiddenCount={hiddenByFilters}
+        hiddenCount={hiddenCount}
         activeFilters={activeFilters}
+        profilingRunsHidden={hiddenProfilingCount > 0}
       />
     ) : null;
 

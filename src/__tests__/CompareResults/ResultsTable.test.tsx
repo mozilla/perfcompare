@@ -1931,3 +1931,56 @@ describe('Cross-platform link', () => {
     expect(links[1]).toHaveAttribute('href', links[0].getAttribute('href'));
   });
 });
+
+// Last in the file so that its React ids don't shift the snapshots above.
+describe('Profiling runs', () => {
+  function setupWithProfilingRun(extraParameters?: string) {
+    const { testCompareData } = getTestData();
+    const [first] = testCompareData;
+    const profiled = {
+      ...first,
+      extra_options: 'fission samply-profile webrender',
+      header_name: `${first.header_name} samply-profile`,
+      base_signature_id: first.base_signature_id + 1,
+      new_signature_id: first.new_signature_id + 1,
+    };
+    setupAndRender(
+      [first, profiled],
+      ['test_version=student-t', extraParameters].filter(Boolean).join('&'),
+    );
+  }
+
+  const profilingCheckbox = () => screen.getByLabelText('Hide profiling runs');
+
+  it('hides profiling runs by default and shows them when unchecked', async () => {
+    setupWithProfilingRun();
+    await screen.findByText('a11yr');
+    expect(screen.getAllByRole('rowgroup')).toHaveLength(1);
+    expect(profilingCheckbox()).toBeChecked();
+    expect(screen.getByTestId('filtered-rows-notice')).toHaveTextContent(
+      '1 row hidden by filters — Profiling runs',
+    );
+
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    await user.click(profilingCheckbox());
+    expect(screen.getAllByRole('rowgroup')).toHaveLength(2);
+    expect(screen.getByText(/samply-profile/)).toBeInTheDocument();
+    expect(
+      screen.queryByTestId('filtered-rows-notice'),
+    ).not.toBeInTheDocument();
+    expectParameterToHaveValue('show_profiling', '1');
+
+    await user.click(profilingCheckbox());
+    expect(screen.getAllByRole('rowgroup')).toHaveLength(1);
+    expect(
+      new URLSearchParams(window.location.search).has('show_profiling'),
+    ).toBe(false);
+  });
+
+  it('shows profiling runs when the URL has show_profiling', async () => {
+    setupWithProfilingRun('show_profiling=1');
+    await screen.findAllByText('a11yr');
+    expect(profilingCheckbox()).not.toBeChecked();
+    expect(screen.getAllByRole('rowgroup')).toHaveLength(2);
+  });
+});
