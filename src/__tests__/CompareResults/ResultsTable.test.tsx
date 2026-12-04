@@ -1977,6 +1977,14 @@ describe('Profiling runs', () => {
     ).toBe(false);
   });
 
+  it('counts profiling runs that a column filter also hides', async () => {
+    setupWithProfilingRun('filter_platform=linux');
+    await screen.findByTestId('filtered-rows-notice');
+    expect(screen.getByTestId('filtered-rows-notice')).toHaveTextContent(
+      /^2 rows hidden by filters/,
+    );
+  });
+
   it('shows profiling runs when the URL has show_profiling', async () => {
     setupWithProfilingRun('show_profiling=1');
     await screen.findAllByText('a11yr');

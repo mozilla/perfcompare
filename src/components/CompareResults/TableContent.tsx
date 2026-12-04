@@ -226,7 +226,8 @@ function TableContent({
     );
   }, [visibleResults, filteringSearchTerm, tableFilters, columnsConfiguration]);
 
-  // Only the profiling runs that the search and filters would otherwise show.
+  // Profiling runs matching the search; column filters are ignored so rows
+  // hidden by both still count once (hiddenByFilters never sees them).
   const hiddenProfilingCount = useMemo(
     () =>
       profilingRuns.length
@@ -234,11 +235,11 @@ function TableContent({
             columnsConfiguration,
             profilingRuns,
             filteringSearchTerm,
-            tableFilters,
+            new Map(),
             resultMatchesSearchTerm,
           ).length
         : 0,
-    [profilingRuns, filteringSearchTerm, tableFilters, columnsConfiguration],
+    [profilingRuns, filteringSearchTerm, columnsConfiguration],
   );
 
   // Which column filters are narrowing the view, and how many rows they hide
