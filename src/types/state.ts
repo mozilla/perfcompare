@@ -11,7 +11,8 @@ export type Repository =
   | { id: 6; name: 'mozilla-beta' }
   | { id: 7; name: 'mozilla-release' }
   | { id: 77; name: 'autoland' }
-  | { id: 108; name: 'fenix' };
+  | { id: 108; name: 'fenix' }
+  | { id: 148; name: 'firefox-dev' };
 
 export type SubRevision = {
   result_set_id: number;

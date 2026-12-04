@@ -279,7 +279,7 @@ describe('App', () => {
       expect(await screen.findByText(/"UNKNOWN"/)).toMatchSnapshot();
       expect(console.error).toHaveBeenCalledWith(
         new Error(
-          'The parameter baseRepo "UNKNOWN" should be one of mozilla-central, try, mozilla-beta, mozilla-release, autoland, fenix.',
+          'The parameter baseRepo "UNKNOWN" should be one of mozilla-central, try, mozilla-beta, mozilla-release, autoland, fenix, firefox-dev.',
         ),
       );
       expect(console.error).toHaveBeenCalledTimes(1);
@@ -294,7 +294,7 @@ describe('App', () => {
       expect(await screen.findByText(/"UNKNOWN"/)).toMatchSnapshot();
       expect(console.error).toHaveBeenCalledWith(
         new Error(
-          'Every parameter newRepo "UNKNOWN" should be one of mozilla-central, try, mozilla-beta, mozilla-release, autoland, fenix.',
+          'Every parameter newRepo "UNKNOWN" should be one of mozilla-central, try, mozilla-beta, mozilla-release, autoland, fenix, firefox-dev.',
         ),
       );
       expect(console.error).toHaveBeenCalledTimes(1);
@@ -309,7 +309,7 @@ describe('App', () => {
       expect(await screen.findByText(/"UNKNOWN"/)).toMatchSnapshot();
       expect(console.error).toHaveBeenCalledWith(
         new Error(
-          'Every parameter newRepo "UNKNOWN" should be one of mozilla-central, try, mozilla-beta, mozilla-release, autoland, fenix.',
+          'Every parameter newRepo "UNKNOWN" should be one of mozilla-central, try, mozilla-beta, mozilla-release, autoland, fenix, firefox-dev.',
         ),
       );
       expect(console.error).toHaveBeenCalledTimes(1);
@@ -526,6 +526,30 @@ describe('App', () => {
       expect(
         new URL(resultsCalls[0].url).searchParams.get('number_of_data_points'),
       ).toBe('25');
+    });
+
+    it('Should accept firefox-dev as a repository', async () => {
+      const { testCompareMannWhitneyData } = getTestData();
+      fetchMock.get(
+        'begin:https://treeherder.mozilla.org/api/perfcompare/results/',
+        testCompareMannWhitneyData,
+      );
+
+      await router.navigate(
+        '/compare-results/?baseRev=spam&baseRepo=firefox-dev&newRev=eggs&newRepo=firefox-dev&framework=1',
+      );
+      render(<App />);
+
+      await screen.findByText('a11yr');
+      await waitForAllFetches();
+
+      const resultsCalls = fetchMock.callHistory
+        .calls()
+        .filter((call) => call.url.includes('/api/perfcompare/results/'));
+      expect(resultsCalls).toHaveLength(1);
+      const params = new URL(resultsCalls[0].url).searchParams;
+      expect(params.get('base_repository')).toBe('firefox-dev');
+      expect(params.get('new_repository')).toBe('firefox-dev');
     });
 
     it('Should not send the number of data points to treeherder when it is absent from the URL', async () => {

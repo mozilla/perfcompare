@@ -22,6 +22,7 @@ export const repoMap: Record<Repository['id'], Repository['name']> = {
   7: 'mozilla-release',
   77: 'autoland',
   108: 'fenix',
+  148: 'firefox-dev',
 };
 
 export const baseDocsURL = 'https://firefox-source-docs.mozilla.org';
