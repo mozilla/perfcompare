@@ -51,7 +51,7 @@ exports[`Results View Should display Base, New and Common graphs with replicates
         class="MuiBox-root css-axw7ok"
       >
         <h2
-          class="MuiTypography-root MuiTypography-h2 css-x2md7a-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-h2 css-1yauo2k-MuiTypography-root"
           id="retrigger-modal-title"
         >
           Runs Density Distribution
@@ -75,7 +75,7 @@ exports[`Results View Should display Base, New and Common graphs with replicates
         class="MuiBox-root css-jo77n3"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 css-1w162xa-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 css-1cpzlwg-MuiTypography-root"
         >
           Valley depth threshold
           <svg
@@ -125,7 +125,7 @@ exports[`Results View Should display Base, New and Common graphs with replicates
           </span>
         </span>
         <span
-          class="MuiTypography-root MuiTypography-body2 css-1fb5ptc-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 css-1601ghm-MuiTypography-root"
         >
           50
           %
@@ -155,7 +155,7 @@ exports[`Results View Should display Base, New and Common graphs with replicates
             </svg>
           </span>
           <span
-            class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-uw5ul9-MuiTypography-root"
           >
             Show modes
           </span>
@@ -224,7 +224,7 @@ exports[`Results View Should display Base, New and Common graphs with tooltips 1
         class="MuiBox-root css-axw7ok"
       >
         <h2
-          class="MuiTypography-root MuiTypography-h2 css-x2md7a-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-h2 css-1yauo2k-MuiTypography-root"
           id="retrigger-modal-title"
         >
           Runs Density Distribution
@@ -248,7 +248,7 @@ exports[`Results View Should display Base, New and Common graphs with tooltips 1
         class="MuiBox-root css-jo77n3"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 css-1w162xa-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 css-1cpzlwg-MuiTypography-root"
         >
           Valley depth threshold
           <svg
@@ -298,7 +298,7 @@ exports[`Results View Should display Base, New and Common graphs with tooltips 1
           </span>
         </span>
         <span
-          class="MuiTypography-root MuiTypography-body2 css-1fb5ptc-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 css-1601ghm-MuiTypography-root"
         >
           50
           %
@@ -328,7 +328,7 @@ exports[`Results View Should display Base, New and Common graphs with tooltips 1
             </svg>
           </span>
           <span
-            class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-uw5ul9-MuiTypography-root"
           >
             Show modes
           </span>
@@ -456,7 +456,7 @@ exports[`Results View The table should match snapshot and other elements should 
               </svg>
             </span>
             <span
-              class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-uw5ul9-MuiTypography-root"
             >
               How to read the results
             </span>
@@ -485,7 +485,7 @@ exports[`Results View The table should match snapshot and other elements should 
               </svg>
             </span>
             <span
-              class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-uw5ul9-MuiTypography-root"
             >
               Expand all rows
             </span>
@@ -1107,7 +1107,7 @@ exports[`Results View The table should match snapshot and other elements should 
                 <strong>
                   <a
                     aria-label="link to suite documentation"
-                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-iewe1i-MuiTypography-root-MuiLink-root"
+                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-6hhiv7-MuiTypography-root-MuiLink-root"
                     href="https://firefox-source-docs.mozilla.org/testing/perfdocs/talos.html#a11yr"
                     target="_blank"
                     title="Link to suite documentation  "
@@ -1121,7 +1121,7 @@ exports[`Results View The table should match snapshot and other elements should 
                   class="fsudoo"
                 >
                   <a
-                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways f1l733lh css-17o977x-MuiTypography-root-MuiLink-root"
+                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways f1l733lh css-kkkvi8-MuiTypography-root-MuiLink-root"
                     href="https://treeherder.mozilla.org/jobs?repo=mozilla-central&revision=spam"
                     target="_blank"
                     title="open treeherder view for spam"
