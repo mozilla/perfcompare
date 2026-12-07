@@ -5,6 +5,7 @@ import {
   buildComment,
   decide,
   MARKER,
+  MAX_COMMENT_CHARS,
   parseExitCode,
   playwrightPassed,
   summarizePlaywright,
@@ -61,6 +62,7 @@ function report({ failed = false, flaky = false } = {}) {
         suites: [
           {
             title: 'results page',
+            file: 'smoke.spec.ts',
             specs: [
               {
                 title: 'renders the table',
@@ -414,5 +416,45 @@ describe('buildComment', () => {
       playwrightExitCode: 0,
     });
     assert.match(text, /a\\\|b/);
+  });
+
+  it('drops the largest sections to stay under the comment size limit', () => {
+    const failingChecks = checks({
+      failing: ['lint', 'format', 'types', 'unit tests', 'build'],
+    });
+    failingChecks.checks.forEach((check) => {
+      check.outputTail = 'l'.repeat(4000);
+    });
+    const text = buildComment({
+      triage: { ...triage, reasons: ['r'.repeat(6000)] },
+      checks: failingChecks,
+      fix: {
+        mode: 'apply',
+        result: 'not-fixed',
+        agentSummary: 'a'.repeat(15000),
+        patch: 'p'.repeat(40000),
+      },
+      runUrl: 'https://example.com/run',
+    });
+    assert.ok(text.length <= MAX_COMMENT_CHARS);
+    assert.ok(text.startsWith(MARKER));
+    assert.match(
+      text,
+      /The patch omitted .*\[workflow run\]\(https:\/\/example\.com\/run\)/,
+    );
+    assert.match(text, /a{15000}/);
+    assert.match(text, /l{4000}/);
+  });
+
+  it('cuts the end, keeping the verdict, when nothing optional is left', () => {
+    const text = buildComment({
+      triage: { ...triage, reasons: ['r'.repeat(MAX_COMMENT_CHARS)] },
+      checks: checks(),
+      playwright: report(),
+      playwrightExitCode: 0,
+    });
+    assert.ok(text.length <= MAX_COMMENT_CHARS);
+    assert.match(text, /Approve PR: safe to merge/);
+    assert.match(text, /…\(truncated\)\n$/);
   });
 });

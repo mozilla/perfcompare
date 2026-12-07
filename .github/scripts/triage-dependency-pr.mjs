@@ -110,22 +110,31 @@ export function bumpType(from, to) {
   if (!a || !b) {
     return 'unknown';
   }
+  const order = b.major - a.major || b.minor - a.minor || b.patch - a.patch;
+  if (order < 0) {
+    return 'downgrade';
+  }
+  // Checked before the numeric bumps: 1.2.3 -> 1.2.4-rc.1 is a prerelease, not
+  // a patch.
+  if (b.pre && a.pre !== b.pre) {
+    return 'prerelease';
+  }
   if (b.major !== a.major) {
-    return b.major > a.major ? 'major' : 'downgrade';
+    return 'major';
   }
   // Below 1.0.0 semver allows breaking changes in the first non-zero part:
   // 0.18 -> 0.19 and 0.0.3 -> 0.0.4 are as breaking as a major bump.
   if (a.major === 0 && b.minor !== a.minor) {
-    return b.minor > a.minor ? 'major' : 'downgrade';
+    return 'major';
   }
   if (a.major === 0 && a.minor === 0 && b.patch !== a.patch) {
-    return b.patch > a.patch ? 'major' : 'downgrade';
+    return 'major';
   }
   if (b.minor !== a.minor) {
-    return b.minor > a.minor ? 'minor' : 'downgrade';
+    return 'minor';
   }
   if (b.patch !== a.patch) {
-    return b.patch > a.patch ? 'patch' : 'downgrade';
+    return 'patch';
   }
   if (a.pre !== b.pre) {
     return 'prerelease';

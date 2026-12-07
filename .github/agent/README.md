@@ -9,7 +9,8 @@ Pull requests from dependabot and depfu are checked automatically:
    to verify the fix, and pushes it to the PR. Then everything runs again.
 4. **If they pass**, the Playwright browser tests run in Firefox.
 5. **If those pass**, the comment says **"Approve PR: safe to merge."** If they
-   fail, the agent explains why and proposes a fix in the comment.
+   fail or produce no report, the agent explains why and proposes a fix in
+   the comment.
 
 The workflow never approves or merges. Its only write to the code is pushing
 fixes for failing CI checks to the PR branch.

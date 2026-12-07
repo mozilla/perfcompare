@@ -66,6 +66,10 @@ describe('bumpType', () => {
     assert.equal(bumpType('1.2.3', '1.2.4'), 'patch');
     assert.equal(bumpType('1.2.3', '1.2.3-rc.1'), 'prerelease');
     assert.equal(bumpType('1.2.3', '1.2.2'), 'downgrade');
+    assert.equal(bumpType('1.2.3', '1.2.4-rc.1'), 'prerelease');
+    assert.equal(bumpType('1.2.3', '2.0.0-beta.1'), 'prerelease');
+    assert.equal(bumpType('1.2.4-rc.1', '1.2.3'), 'downgrade');
+    assert.equal(bumpType('1.2.4', '1.2.3-rc.1'), 'downgrade');
     assert.equal(bumpType(null, '1.0.0'), 'added');
     assert.equal(bumpType('1.0.0', null), 'removed');
     assert.equal(bumpType('weird', '1.0.0'), 'unknown');

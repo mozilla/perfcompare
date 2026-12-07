@@ -73,6 +73,8 @@ a human to review.
 
 1. Find out why it fails. For browser tests, read the Playwright report, open
    the screenshots of the failures, and run `npm run test:e2e` yourself.
+   If there is no report, the run broke before any test ran (for example the
+   config didn't load): find out why from the output of `npm run test:e2e`.
    Decide whether the update caused the failure or whether it's unrelated (for
    example a timing issue in the test). A "flaky" test passed only on retry.
 2. If the update caused it, change the code to fix it and run the tests again.
