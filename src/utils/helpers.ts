@@ -59,6 +59,9 @@ const getTreeherderURL = (
 ) =>
   `https://treeherder.mozilla.org/jobs?repo=${repository}&revision=${revision}`;
 
+const getPerfherderAlertURL = (alertSummaryId: number) =>
+  `https://treeherder.mozilla.org/perfherder/alerts?id=${alertSummaryId}`;
+
 const createDevtoolsDocsUrl = (
   supportedFramework: string,
   urlReadySuite: string,
@@ -133,6 +136,7 @@ export {
   formatDate,
   getLatestCommitMessage,
   getTreeherderURL,
+  getPerfherderAlertURL,
   setConfidenceClassName,
   swapArrayElements,
   truncateHash,
