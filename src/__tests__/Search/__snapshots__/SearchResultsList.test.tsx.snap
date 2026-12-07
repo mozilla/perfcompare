@@ -2,9 +2,9 @@
 
 exports[`SearchResultsList Should apply dark and light mode styles when theme button is toggled: after toggling dark mode 1 1`] = `
 <ul
-  aria-labelledby="_r_7m_-label"
+  aria-labelledby="_r_7f_-label"
   class="MuiAutocomplete-listbox f1recfq3 results-list-dark css-1y3i1ov-MuiAutocomplete-listbox"
-  id="_r_7m_-listbox"
+  id="_r_7f_-listbox"
   role="listbox"
 >
   <li
@@ -13,7 +13,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
     class="f1sxt1ji search-revision-item search-revision "
     data-option-index="0"
     data-testid="autocomplete-option"
-    id="_r_7m_-option-0"
+    id="_r_7f_-option-0"
     role="option"
     tabindex="-1"
   >
@@ -65,7 +65,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
         class="MuiListItemText-primary MuiBox-root css-0"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 revision-hash css-33m884-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 revision-hash css-rdms36-MuiTypography-root"
         >
           coconut
         </span>
@@ -113,7 +113,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
         </div>
       </div>
       <span
-        class="MuiTypography-root MuiTypography-body2 commit-message css-amtqhg-MuiTypography-root"
+        class="MuiTypography-root MuiTypography-body2 commit-message css-1qdo8l6-MuiTypography-root"
       >
         you've got no arms left!
       </span>
@@ -125,7 +125,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
     class="f1sxt1ji search-revision-item search-revision "
     data-option-index="1"
     data-testid="autocomplete-option"
-    id="_r_7m_-option-1"
+    id="_r_7f_-option-1"
     role="option"
     tabindex="-1"
   >
@@ -177,7 +177,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
         class="MuiListItemText-primary MuiBox-root css-0"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 revision-hash css-33m884-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 revision-hash css-rdms36-MuiTypography-root"
         >
           spam
         </span>
@@ -225,7 +225,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
         </div>
       </div>
       <span
-        class="MuiTypography-root MuiTypography-body2 commit-message css-amtqhg-MuiTypography-root"
+        class="MuiTypography-root MuiTypography-body2 commit-message css-1qdo8l6-MuiTypography-root"
       >
         it's just a flesh wound
       </span>
@@ -237,7 +237,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
     class="f1sxt1ji search-revision-item search-revision "
     data-option-index="2"
     data-testid="autocomplete-option"
-    id="_r_7m_-option-2"
+    id="_r_7f_-option-2"
     role="option"
     tabindex="-1"
   >
@@ -289,7 +289,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
         class="MuiListItemText-primary MuiBox-root css-0"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 revision-hash css-33m884-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 revision-hash css-rdms36-MuiTypography-root"
         >
           spamspam
         </span>
@@ -337,7 +337,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
         </div>
       </div>
       <span
-        class="MuiTypography-root MuiTypography-body2 commit-message css-amtqhg-MuiTypography-root"
+        class="MuiTypography-root MuiTypography-body2 commit-message css-1qdo8l6-MuiTypography-root"
       >
         What, ridden on a horse?
       </span>
@@ -349,7 +349,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
     class="f1sxt1ji search-revision-item search-revision "
     data-option-index="3"
     data-testid="autocomplete-option"
-    id="_r_7m_-option-3"
+    id="_r_7f_-option-3"
     role="option"
     tabindex="-1"
   >
@@ -401,7 +401,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
         class="MuiListItemText-primary MuiBox-root css-0"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 revision-hash css-33m884-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 revision-hash css-rdms36-MuiTypography-root"
         >
           spamspamspam
         </span>
@@ -449,7 +449,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
         </div>
       </div>
       <span
-        class="MuiTypography-root MuiTypography-body2 commit-message css-amtqhg-MuiTypography-root"
+        class="MuiTypography-root MuiTypography-body2 commit-message css-1qdo8l6-MuiTypography-root"
       >
         You've got two empty 'alves of coconuts and you're bangin' 'em togetha!
       </span>
@@ -461,7 +461,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
     class="f1sxt1ji search-revision-item search-revision "
     data-option-index="4"
     data-testid="autocomplete-option"
-    id="_r_7m_-option-4"
+    id="_r_7f_-option-4"
     role="option"
     tabindex="-1"
   >
@@ -513,7 +513,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
         class="MuiListItemText-primary MuiBox-root css-0"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 revision-hash css-33m884-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 revision-hash css-rdms36-MuiTypography-root"
         >
           spamspamspam
         </span>
@@ -561,7 +561,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
         </div>
       </div>
       <span
-        class="MuiTypography-root MuiTypography-body2 commit-message css-amtqhg-MuiTypography-root"
+        class="MuiTypography-root MuiTypography-body2 commit-message css-1qdo8l6-MuiTypography-root"
       >
         She turned me into a newt!
       </span>
@@ -573,7 +573,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
     class="f1sxt1ji search-revision-item search-revision "
     data-option-index="5"
     data-testid="autocomplete-option"
-    id="_r_7m_-option-5"
+    id="_r_7f_-option-5"
     role="option"
     tabindex="-1"
   >
@@ -625,7 +625,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
         class="MuiListItemText-primary MuiBox-root css-0"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 revision-hash css-33m884-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 revision-hash css-rdms36-MuiTypography-root"
         >
           ed24spamspam
         </span>
@@ -673,7 +673,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
         </div>
       </div>
       <span
-        class="MuiTypography-root MuiTypography-body2 commit-message css-amtqhg-MuiTypography-root"
+        class="MuiTypography-root MuiTypography-body2 commit-message css-1qdo8l6-MuiTypography-root"
       >
         Bug 123456 Fuzzy She turned me into a newt!
       </span>
@@ -685,7 +685,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
     class="f1sxt1ji search-revision-item search-revision "
     data-option-index="6"
     data-testid="autocomplete-option"
-    id="_r_7m_-option-6"
+    id="_r_7f_-option-6"
     role="option"
     tabindex="-1"
   >
@@ -737,7 +737,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
         class="MuiListItemText-primary MuiBox-root css-0"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 revision-hash css-33m884-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 revision-hash css-rdms36-MuiTypography-root"
         >
           spamspamspam
         </span>
@@ -785,7 +785,7 @@ exports[`SearchResultsList Should apply dark and light mode styles when theme bu
         </div>
       </div>
       <span
-        class="MuiTypography-root MuiTypography-body2 commit-message css-amtqhg-MuiTypography-root"
+        class="MuiTypography-root MuiTypography-body2 commit-message css-1qdo8l6-MuiTypography-root"
       >
         Commit message with no newline at the end
       </span>
@@ -808,59 +808,71 @@ exports[`SearchResultsList should match snapshot 1`] = `
         Skip to search
       </button>
       <div
-        class="MuiGrid-root MuiGrid-direction-xs-row header-container container_fllbiki css-k4qgqg-MuiGrid-root"
+        class="MuiGrid-root MuiGrid-direction-xs-row header-container css-15xrq8m-MuiGrid-root"
       >
         <div
-          class="MuiBox-root css-nb2z2f"
+          class="MuiBox-root css-185qp30"
         >
           <div
-            class="toggle-dark-mode f1y1dem6 MuiBox-root css-0"
+            class="MuiBox-root css-1xmzpej"
           >
             <div
-              class="MuiFormGroup-root css-1mac7pt-MuiFormGroup-root"
+              class="toggle-dark-mode f1nbk7tx MuiBox-root css-0"
             >
-              <label
-                class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementStart toggle-text css-1lhdpr4-MuiFormControlLabel-root"
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1e1gk5v-MuiSvgIcon-root"
+                data-testid="LightModeOutlinedIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 9c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3m0-2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5M2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1m18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1M11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1m0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1M5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0z"
+                />
+              </svg>
+              <span
+                class="MuiSwitch-root MuiSwitch-sizeMedium toggle-switch toggle-dark-mode css-rehya9-MuiSwitch-root"
               >
                 <span
-                  class="MuiSwitch-root MuiSwitch-sizeMedium toggle-switch toggle-dark-mode css-rehya9-MuiSwitch-root"
+                  class="MuiButtonBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary PrivateSwitchBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary css-1jkkk7l-MuiButtonBase-root-MuiSwitchBase-root-MuiSwitch-switchBase"
                 >
+                  <input
+                    aria-label="Dark mode switch"
+                    class="PrivateSwitchBase-input MuiSwitch-input css-12xagqm-MuiSwitchBase-root"
+                    name="toggle-dark-mode"
+                    role="switch"
+                    type="checkbox"
+                  />
                   <span
-                    class="MuiButtonBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary PrivateSwitchBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary css-1jkkk7l-MuiButtonBase-root-MuiSwitchBase-root-MuiSwitch-switchBase"
-                  >
-                    <input
-                      aria-label="Dark mode switch"
-                      class="PrivateSwitchBase-input MuiSwitch-input css-12xagqm-MuiSwitchBase-root"
-                      id="Dark mode"
-                      name="toggle-dark-mode"
-                      role="switch"
-                      type="checkbox"
-                    />
-                    <span
-                      class="MuiSwitch-thumb css-1mw77bv-MuiSwitch-thumb"
-                    />
-                  </span>
-                  <span
-                    class="MuiSwitch-track css-1kf3qur-MuiSwitch-track"
+                    class="MuiSwitch-thumb css-1mw77bv-MuiSwitch-thumb"
                   />
                 </span>
                 <span
-                  class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
-                >
-                  Switch to Dark mode
-                </span>
-              </label>
+                  class="MuiSwitch-track css-1kf3qur-MuiSwitch-track"
+                />
+              </span>
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-17lujp8-MuiSvgIcon-root"
+                data-testid="DarkModeOutlinedIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9.37 5.51c-.18.64-.27 1.31-.27 1.99 0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1"
+                />
+              </svg>
             </div>
           </div>
           <div
-            class="nav-links MuiBox-root css-1cuyom4"
+            class="nav-links MuiBox-root css-1ybt9yg"
           >
             <div
               class="MuiBox-root css-0"
             >
               <a
                 aria-label="Docs"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://firefox-source-docs.mozilla.org/testing/perfdocs/perfcompare.html"
                 target="_blank"
                 title="View the documentation"
@@ -881,7 +893,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
             >
               <a
                 aria-label="Source"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://github.com/mozilla/perfcompare"
                 target="_blank"
                 title="View the source code on GitHub"
@@ -902,7 +914,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
             >
               <a
                 aria-label="Matrix"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://matrix.to/#/#perfcompare:mozilla.org"
                 target="_blank"
                 title="Chat with us on Matrix"
@@ -923,7 +935,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
             >
               <a
                 aria-label="Bugzilla"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://bugzilla.mozilla.org/enter_bug.cgi?product=Testing&component=PerfCompare&status_whiteboard=[pcf]"
                 target="_blank"
                 title="Report an issue on Bugzilla"
@@ -942,35 +954,28 @@ exports[`SearchResultsList should match snapshot 1`] = `
           </div>
         </div>
         <div
-          class="header-text MuiBox-root css-0"
+          class="header-text MuiBox-root css-1qs7kxh"
         >
           <h1
-            class="MuiTypography-root MuiTypography-h1 MuiTypography-alignCenter MuiTypography-gutterBottom perfcompare-header css-jdr93d-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-h1 MuiTypography-alignCenter MuiTypography-gutterBottom perfcompare-header css-1rs8852-MuiTypography-root"
             style="--Typography-textAlign: center;"
           >
             PerfCompare
           </h1>
           <div
-            class="MuiTypography-root MuiTypography-body1 MuiTypography-alignCenter MuiTypography-gutterBottom perfcompare-tagline css-tbmq6z-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-body1 MuiTypography-alignCenter MuiTypography-gutterBottom perfcompare-tagline css-1lcnxd9-MuiTypography-root"
             style="--Typography-textAlign: center;"
           >
             Analyze results of performance tests to detect regressions and identify opportunities for improvement.
           </div>
-          <button
-            class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-disableElevation learn-more-btn css-1ylfq7e-MuiButtonBase-root-MuiButton-root"
-            tabindex="0"
-            type="button"
-          >
-            Learn more
-          </button>
         </div>
       </div>
       <section
-        class="container_fwc27mb"
+        class="container_f17c4mxe"
         data-testid="search-section"
       >
         <span
-          class="MuiTypography-root MuiTypography-body1 search-default-title css-n290n7-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body1 search-default-title css-uw5ul9-MuiTypography-root"
         >
           Compare with a base or over time
         </span>
@@ -983,7 +988,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               class="compare-card-text cardText_fsmdlf1"
             >
               <h2
-                class="MuiTypography-root MuiTypography-h2 compare-card-title css-1c4gcho-MuiTypography-root"
+                class="MuiTypography-root MuiTypography-h2 compare-card-title css-1fmajty-MuiTypography-root"
               >
                 Compare with a base
               </h2>
@@ -1130,14 +1135,14 @@ exports[`SearchResultsList should match snapshot 1`] = `
                                 </div>
                                 <input
                                   aria-autocomplete="list"
-                                  aria-controls="_r_4_-listbox"
+                                  aria-controls="_r_3_-listbox"
                                   aria-expanded="true"
                                   aria-invalid="false"
                                   aria-label="Search by revision ID or author email"
                                   autocapitalize="none"
                                   autocomplete="off"
                                   class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-9wexq8-MuiInputBase-input-MuiOutlinedInput-input"
-                                  id="_r_4_"
+                                  id="_r_3_"
                                   placeholder="Search by revision ID or author email"
                                   role="combobox"
                                   spellcheck="false"
@@ -1324,7 +1329,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
                                   autocapitalize="none"
                                   autocomplete="off"
                                   class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-9wexq8-MuiInputBase-input-MuiOutlinedInput-input"
-                                  id="_r_9_"
+                                  id="_r_8_"
                                   placeholder="Search by revision ID or author email"
                                   role="combobox"
                                   spellcheck="false"
@@ -1494,7 +1499,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               class="compare-card-text cardText_fsmdlf1"
             >
               <h2
-                class="MuiTypography-root MuiTypography-h2 compare-card-title css-1c4gcho-MuiTypography-root"
+                class="MuiTypography-root MuiTypography-h2 compare-card-title css-1fmajty-MuiTypography-root"
               >
                 Compare over time
               </h2>
@@ -1877,7 +1882,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
                                   autocapitalize="none"
                                   autocomplete="off"
                                   class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-9wexq8-MuiInputBase-input-MuiOutlinedInput-input"
-                                  id="_r_n_"
+                                  id="_r_m_"
                                   placeholder="Search by revision ID or author email"
                                   role="combobox"
                                   spellcheck="false"
@@ -2053,9 +2058,9 @@ exports[`SearchResultsList should match snapshot 1`] = `
       style="--Paper-shadow: 0px 2px 1px -1px rgba(0,0,0,0.2),0px 1px 1px 0px rgba(0,0,0,0.14),0px 1px 3px 0px rgba(0,0,0,0.12);"
     >
       <ul
-        aria-labelledby="_r_4_-label"
+        aria-labelledby="_r_3_-label"
         class="MuiAutocomplete-listbox f8k10hi results-list-light css-1y3i1ov-MuiAutocomplete-listbox"
-        id="_r_4_-listbox"
+        id="_r_3_-listbox"
         role="listbox"
       >
         <li
@@ -2064,7 +2069,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
           class="f1sxt1ji search-revision-item search-revision "
           data-option-index="0"
           data-testid="autocomplete-option"
-          id="_r_4_-option-0"
+          id="_r_3_-option-0"
           role="option"
           tabindex="-1"
         >
@@ -2116,7 +2121,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               class="MuiListItemText-primary MuiBox-root css-0"
             >
               <span
-                class="MuiTypography-root MuiTypography-body2 revision-hash css-33m884-MuiTypography-root"
+                class="MuiTypography-root MuiTypography-body2 revision-hash css-rdms36-MuiTypography-root"
               >
                 coconut
               </span>
@@ -2164,7 +2169,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               </div>
             </div>
             <span
-              class="MuiTypography-root MuiTypography-body2 commit-message css-amtqhg-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-body2 commit-message css-1qdo8l6-MuiTypography-root"
             >
               you've got no arms left!
             </span>
@@ -2176,7 +2181,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
           class="f1sxt1ji search-revision-item search-revision "
           data-option-index="1"
           data-testid="autocomplete-option"
-          id="_r_4_-option-1"
+          id="_r_3_-option-1"
           role="option"
           tabindex="-1"
         >
@@ -2228,7 +2233,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               class="MuiListItemText-primary MuiBox-root css-0"
             >
               <span
-                class="MuiTypography-root MuiTypography-body2 revision-hash css-33m884-MuiTypography-root"
+                class="MuiTypography-root MuiTypography-body2 revision-hash css-rdms36-MuiTypography-root"
               >
                 spam
               </span>
@@ -2276,7 +2281,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               </div>
             </div>
             <span
-              class="MuiTypography-root MuiTypography-body2 commit-message css-amtqhg-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-body2 commit-message css-1qdo8l6-MuiTypography-root"
             >
               it's just a flesh wound
             </span>
@@ -2288,7 +2293,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
           class="f1sxt1ji search-revision-item search-revision "
           data-option-index="2"
           data-testid="autocomplete-option"
-          id="_r_4_-option-2"
+          id="_r_3_-option-2"
           role="option"
           tabindex="-1"
         >
@@ -2340,7 +2345,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               class="MuiListItemText-primary MuiBox-root css-0"
             >
               <span
-                class="MuiTypography-root MuiTypography-body2 revision-hash css-33m884-MuiTypography-root"
+                class="MuiTypography-root MuiTypography-body2 revision-hash css-rdms36-MuiTypography-root"
               >
                 spamspam
               </span>
@@ -2388,7 +2393,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               </div>
             </div>
             <span
-              class="MuiTypography-root MuiTypography-body2 commit-message css-amtqhg-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-body2 commit-message css-1qdo8l6-MuiTypography-root"
             >
               What, ridden on a horse?
             </span>
@@ -2400,7 +2405,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
           class="f1sxt1ji search-revision-item search-revision "
           data-option-index="3"
           data-testid="autocomplete-option"
-          id="_r_4_-option-3"
+          id="_r_3_-option-3"
           role="option"
           tabindex="-1"
         >
@@ -2452,7 +2457,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               class="MuiListItemText-primary MuiBox-root css-0"
             >
               <span
-                class="MuiTypography-root MuiTypography-body2 revision-hash css-33m884-MuiTypography-root"
+                class="MuiTypography-root MuiTypography-body2 revision-hash css-rdms36-MuiTypography-root"
               >
                 spamspamspam
               </span>
@@ -2500,7 +2505,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               </div>
             </div>
             <span
-              class="MuiTypography-root MuiTypography-body2 commit-message css-amtqhg-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-body2 commit-message css-1qdo8l6-MuiTypography-root"
             >
               You've got two empty 'alves of coconuts and you're bangin' 'em togetha!
             </span>
@@ -2512,7 +2517,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
           class="f1sxt1ji search-revision-item search-revision "
           data-option-index="4"
           data-testid="autocomplete-option"
-          id="_r_4_-option-4"
+          id="_r_3_-option-4"
           role="option"
           tabindex="-1"
         >
@@ -2564,7 +2569,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               class="MuiListItemText-primary MuiBox-root css-0"
             >
               <span
-                class="MuiTypography-root MuiTypography-body2 revision-hash css-33m884-MuiTypography-root"
+                class="MuiTypography-root MuiTypography-body2 revision-hash css-rdms36-MuiTypography-root"
               >
                 spamspamspam
               </span>
@@ -2612,7 +2617,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               </div>
             </div>
             <span
-              class="MuiTypography-root MuiTypography-body2 commit-message css-amtqhg-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-body2 commit-message css-1qdo8l6-MuiTypography-root"
             >
               She turned me into a newt!
             </span>
@@ -2624,7 +2629,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
           class="f1sxt1ji search-revision-item search-revision "
           data-option-index="5"
           data-testid="autocomplete-option"
-          id="_r_4_-option-5"
+          id="_r_3_-option-5"
           role="option"
           tabindex="-1"
         >
@@ -2676,7 +2681,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               class="MuiListItemText-primary MuiBox-root css-0"
             >
               <span
-                class="MuiTypography-root MuiTypography-body2 revision-hash css-33m884-MuiTypography-root"
+                class="MuiTypography-root MuiTypography-body2 revision-hash css-rdms36-MuiTypography-root"
               >
                 ed24spamspam
               </span>
@@ -2724,7 +2729,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               </div>
             </div>
             <span
-              class="MuiTypography-root MuiTypography-body2 commit-message css-amtqhg-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-body2 commit-message css-1qdo8l6-MuiTypography-root"
             >
               Bug 123456 Fuzzy She turned me into a newt!
             </span>
@@ -2736,7 +2741,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
           class="f1sxt1ji search-revision-item search-revision "
           data-option-index="6"
           data-testid="autocomplete-option"
-          id="_r_4_-option-6"
+          id="_r_3_-option-6"
           role="option"
           tabindex="-1"
         >
@@ -2788,7 +2793,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               class="MuiListItemText-primary MuiBox-root css-0"
             >
               <span
-                class="MuiTypography-root MuiTypography-body2 revision-hash css-33m884-MuiTypography-root"
+                class="MuiTypography-root MuiTypography-body2 revision-hash css-rdms36-MuiTypography-root"
               >
                 spamspamspam
               </span>
@@ -2836,7 +2841,7 @@ exports[`SearchResultsList should match snapshot 1`] = `
               </div>
             </div>
             <span
-              class="MuiTypography-root MuiTypography-body2 commit-message css-amtqhg-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-body2 commit-message css-1qdo8l6-MuiTypography-root"
             >
               Commit message with no newline at the end
             </span>

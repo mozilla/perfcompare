@@ -14,5 +14,4 @@ export * from './Select';
 export * from './CompareCards';
 export * from './SelectedRevsStyle';
 export * from './AccessibilityComponents';
-export * from './Header';
 export * from './SearchContainerStyles';
