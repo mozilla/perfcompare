@@ -147,9 +147,10 @@ jobs:
           BOT_HEAD_SHA: ${{ needs.context.outputs.bot_head_sha }}
           HEAD_SHA: ${{ needs.context.outputs.head_sha }}
         run: |
+          git diff --no-renames "$BOT_HEAD_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/agent-fixes.patch"
           if ! git diff --name-only --no-renames "$BOT_HEAD_SHA" "$HEAD_SHA" \
-            | node .github/scripts/fix-paths.mjs --mode apply; then
-            reason='Commits marked as agent fixes change files a fix may not touch.'
+            | node .github/scripts/fix-paths.mjs --mode apply --patch "$RUNNER_TEMP/agent-fixes.patch"; then
+            reason='Commits marked as agent fixes change files a fix may not touch, or delete or skip tests.'
             jq --arg r "$reason" \
               '.blocked = true | .risk = "high" | .blockers += [$r] | .reasons += [$r]' \
               triage.json > triage.tmp && mv triage.tmp triage.json
@@ -356,10 +357,11 @@ jobs:
           set -f
           mkdir -p agent-output
           cp "$RUNNER_TEMP/trusted/.github/agent/dependency-pr-review.md" "$RUNNER_TEMP/instructions.md"
-          files='src/** @types/** webpack/** eslint.config.mjs tsconfig.json jest.config.ts babel.config.json agent-output/**'
+          # Keep in step with fix-paths.mjs: tool configuration is propose-only.
+          files='src/** @types/** agent-output/**'
           commands='npm run lint,npm run lint:fix,npm run format,npm run format:check,npm run tsc,npm run test:agent-scripts,npm test *,npm test,npm run build,git diff *,git status *,gh pr view *'
           if [ "$MODE" = propose ]; then
-            files="$files e2e/**"
+            files="$files e2e/** webpack/** eslint.config.mjs tsconfig.json jest.config.ts babel.config.json"
             commands="$commands,npm run test:e2e *,npm run test:e2e"
           fi
           tools='Read,Grep,Glob'
@@ -414,11 +416,11 @@ jobs:
           if git diff --cached --quiet; then
             result not-fixed
           fi
+          git diff --cached --binary --no-renames > "$RUNNER_TEMP/fix/fix.patch"
           if ! git diff --cached --name-only --no-renames \
-            | node "$RUNNER_TEMP/trusted/.github/scripts/fix-paths.mjs" --mode "$MODE"; then
+            | node "$RUNNER_TEMP/trusted/.github/scripts/fix-paths.mjs" --mode "$MODE" --patch "$RUNNER_TEMP/fix/fix.patch"; then
             result rejected
           fi
-          git diff --cached --binary > "$RUNNER_TEMP/fix/fix.patch"
 
           node "$RUNNER_TEMP/trusted/.github/scripts/run-checks.mjs" \
             --out "$RUNNER_TEMP/fix/checks-after.json" > "$RUNNER_TEMP/fix/checks-after.log" 2>&1 || true
@@ -488,7 +490,7 @@ jobs:
           fi
           git apply --index "$RUNNER_TEMP/fix/fix.patch"
           git diff --cached --name-only --no-renames \
-            | node "$RUNNER_TEMP/trusted/.github/scripts/fix-paths.mjs" --mode apply
+            | node "$RUNNER_TEMP/trusted/.github/scripts/fix-paths.mjs" --mode apply --patch "$RUNNER_TEMP/fix/fix.patch"
           git -c user.name='github-actions[bot]' \
             -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit --quiet -m 'Fix CI checks for the dependency update' \
@@ -500,7 +502,8 @@ jobs:
   comment:
     name: Comment
     needs: [context, triage, verify, fix, push-fix]
-    if: ${{ !cancelled() && needs.triage.result == 'success' }}
+    # Skipped means the PR isn't a dependency update; a failed triage is reported.
+    if: ${{ !cancelled() && needs.triage.result != 'skipped' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -520,6 +523,7 @@ jobs:
           persist-credentials: false
 
       - name: Download the triage result
+        continue-on-error: true
         uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
         with:
           name: triage

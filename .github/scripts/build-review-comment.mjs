@@ -3,7 +3,7 @@
 // The verdict is decided here, from files the workflow produced, never by the
 // agent:
 //
-//   - the triage found signs of tampering      -> needs human review
+//   - the triage failed or found tampering      -> needs human review
 //   - the CI checks fail                        -> the agent fixes them (or says
 //                                                  why it couldn't)
 //   - the CI checks pass, Playwright passes     -> approve PR: safe to merge
@@ -14,7 +14,7 @@
 // third-party release notes can't change the verdict.
 //
 // Usage:
-//   node .github/scripts/build-review-comment.mjs --triage triage.json \
+//   node .github/scripts/build-review-comment.mjs [--triage triage.json] \
 //     [--checks checks.json] [--playwright results.json] \
 //     [--playwright-exit-code <n>] \
 //     [--fix-mode apply|propose] \
@@ -59,6 +59,14 @@ function fenced(text, language = '') {
   );
   const fence = '`'.repeat(longest + 1);
   return `${fence}${language}\n${text.trimEnd()}\n${fence}`;
+}
+
+// Agent text as a quote with small headings, so it can't pass for the verdict.
+export function quoted(text) {
+  return text
+    .split('\n')
+    .map((line) => `> ${line.replace(/^\s{0,3}#{1,4}(?=\s|$)/, '#####')}`)
+    .join('\n');
 }
 
 // Walks the nested suites of a Playwright JSON report and returns the titles of
@@ -137,6 +145,13 @@ export function decide({
   playwrightExitCode = null,
   fix = {},
 }) {
+  if (!triage) {
+    return {
+      state: 'triage-failed',
+      headline:
+        "🛑 **Needs human review: the triage script failed, so this PR wasn't checked.**",
+    };
+  }
   if (triage.blocked) {
     return {
       state: 'blocked',
@@ -189,7 +204,7 @@ function fixFailureReason(fix) {
     case 'not-fixed':
       return "The agent's changes didn't make every check pass, so nothing was pushed.";
     case 'rejected':
-      return 'The agent changed files a fix may not touch (dependencies, CI or workflow files), so nothing was pushed.';
+      return 'The agent changed files a fix may not touch (dependencies, tool configuration, CI or workflow files), or deleted or skipped tests, so nothing was pushed.';
     case 'skipped-no-key':
       return '`ANTHROPIC_API_KEY` is not available to this workflow, so the agent did not run. For Dependabot PRs it must be added under Dependabot secrets.';
     case 'skipped-limit':
@@ -238,6 +253,19 @@ function renderComment(
     fix,
   });
   const lines = [MARKER, '## Dependency update review', '', headline, ''];
+  const footer = [
+    '---',
+    `_Automated. This workflow never approves or merges; it only pushes fixes for failing CI checks.${runUrl ? ` [Workflow run](${runUrl})` : ''}_`,
+  ];
+
+  if (state === 'triage-failed') {
+    lines.push(
+      'No code from this PR was run. See the workflow run for the error.',
+      '',
+      ...footer,
+    );
+    return lines.join('\n') + '\n';
+  }
 
   if (state === 'blocked') {
     lines.push(
@@ -331,7 +359,7 @@ function renderComment(
       lines.push(
         limits.agent === 0
           ? omitted("The agent's explanation")
-          : truncate(agentSummary, limits.agent),
+          : quoted(truncate(agentSummary, limits.agent)),
         '',
       );
     }
@@ -385,10 +413,7 @@ function renderComment(
   }
   lines.push('</details>', '');
 
-  lines.push(
-    '---',
-    `_Automated. This workflow never approves or merges; it only pushes fixes for failing CI checks.${runUrl ? ` [Workflow run](${runUrl})` : ''}_`,
-  );
+  lines.push(...footer);
   return lines.join('\n') + '\n';
 }
 
@@ -414,11 +439,8 @@ function readJsonIfExists(path) {
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
-  if (!args.triage) {
-    throw new Error('--triage is required');
-  }
   const comment = buildComment({
-    triage: JSON.parse(readFileSync(args.triage, 'utf8')),
+    triage: readJsonIfExists(args.triage),
     checks: readJsonIfExists(args.checks),
     playwright: readJsonIfExists(args.playwright),
     playwrightExitCode: parseExitCode(args['playwright-exit-code']),

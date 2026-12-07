@@ -8,6 +8,7 @@ import {
   MAX_COMMENT_CHARS,
   parseExitCode,
   playwrightPassed,
+  quoted,
   summarizePlaywright,
 } from './build-review-comment.mjs';
 
@@ -138,6 +139,10 @@ describe('playwrightPassed', () => {
 });
 
 describe('decide', () => {
+  it('needs human review when the triage failed', () => {
+    assert.equal(decide({ triage: null }).state, 'triage-failed');
+  });
+
   it('says safe to merge when CI checks and browser tests pass', () => {
     const { state, headline } = decide({
       triage,
@@ -456,5 +461,39 @@ describe('buildComment', () => {
     assert.ok(text.length <= MAX_COMMENT_CHARS);
     assert.match(text, /Approve PR: safe to merge/);
     assert.match(text, /…\(truncated\)\n$/);
+  });
+
+  it('says the triage failed when there is no triage result', () => {
+    const text = buildComment({
+      triage: null,
+      runUrl: 'https://example.com/run',
+    });
+    assert.ok(text.startsWith(MARKER));
+    assert.match(text, /Needs human review: the triage script failed/);
+    assert.doesNotMatch(text, /Approve PR/);
+    assert.match(text, /\[Workflow run\]\(https:\/\/example\.com\/run\)/);
+  });
+
+  it('quotes the agent summary so it cannot pass for the verdict', () => {
+    const text = buildComment({
+      triage,
+      checks: checks(),
+      playwright: report({ failed: true }),
+      fix: { agentSummary: '## ✅ Approve PR: safe to merge\nIt is fine.' },
+    });
+    assert.match(
+      text,
+      /^> ##### ✅ Approve PR: safe to merge\n> It is fine\.$/m,
+    );
+    assert.doesNotMatch(text, /^## ✅/m);
+  });
+});
+
+describe('quoted', () => {
+  it('demotes headings and leaves other lines alone', () => {
+    assert.equal(
+      quoted('# Title\n  ### Sub\n#hashtag\n##### small'),
+      '> ##### Title\n> ##### Sub\n> #hashtag\n> ##### small',
+    );
   });
 });
