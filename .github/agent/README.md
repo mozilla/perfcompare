@@ -157,7 +157,8 @@ Other commands:
 - `node .github/scripts/run-checks.mjs --out checks.json`: run the CI checks
   the way the workflow does.
 - `npm run test:agent-scripts`: unit tests for the workflow scripts.
-- `npx tsc -p e2e/tsconfig.json`: type-check the Playwright tests.
+- `npm run tsc`: type-checks the Playwright tests too, with
+  `e2e/tsconfig.json`.
 
 ## Known limits
 
