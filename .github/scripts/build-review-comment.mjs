@@ -28,10 +28,17 @@ import { pathToFileURL } from 'node:url';
 import { stripVTControlCharacters } from 'node:util';
 
 export const MARKER = '<!-- dependency-pr-agent -->';
-const MAX_ROWS = 25;
-const MAX_AGENT_CHARS = 15000;
-const MAX_PATCH_CHARS = 20000;
-const MAX_LOG_CHARS = 4000;
+// GitHub rejects comments over 65,536 characters; the rest is headroom.
+export const MAX_COMMENT_CHARS = 60000;
+const LIMITS = { rows: 25, agent: 15000, patch: 20000, log: 4000 };
+// Tried in order until the comment fits: the largest sections go first.
+const SHRINK_STEPS = [
+  {},
+  { patch: 0 },
+  { patch: 0, agent: 0 },
+  { patch: 0, agent: 0, log: 0 },
+  { patch: 0, agent: 0, log: 0, rows: 0 },
+];
 
 function escapeCell(text) {
   return String(text ?? '')
@@ -59,8 +66,9 @@ function fenced(text, language = '') {
 export function summarizePlaywright(report) {
   const failed = [];
   const flaky = [];
-  const visit = (suite, trail) => {
-    const here = suite.title && !suite.file ? [...trail, suite.title] : trail;
+  // Nested describe suites carry `file` too, so only the top level is skipped.
+  const visit = (suite, trail, top = false) => {
+    const here = suite.title && !top ? [...trail, suite.title] : trail;
     for (const spec of suite.specs ?? []) {
       const title = [...here, spec.title].join(' › ');
       for (const test of spec.tests ?? []) {
@@ -76,7 +84,7 @@ export function summarizePlaywright(report) {
     }
   };
   for (const suite of report.suites ?? []) {
-    visit(suite, []);
+    visit(suite, [], true);
   }
   const stats = report.stats ?? {};
   return {
@@ -191,15 +199,37 @@ function fixFailureReason(fix) {
   }
 }
 
-export function buildComment({
-  triage,
-  checks,
-  playwright,
-  playwrightExitCode = null,
-  fix = {},
-  agentFixCommits = 0,
-  runUrl,
-}) {
+export function buildComment(input) {
+  for (const step of SHRINK_STEPS) {
+    const comment = renderComment(input, { ...LIMITS, ...step });
+    if (comment.length <= MAX_COMMENT_CHARS) {
+      return comment;
+    }
+  }
+  // The marker and verdict are at the top, so cutting the end keeps them.
+  const footer = `\n\n…(truncated)${input.runUrl ? ` [Workflow run](${input.runUrl})` : ''}\n`;
+  return (
+    renderComment(input, { ...LIMITS, ...SHRINK_STEPS.at(-1) }).slice(
+      0,
+      MAX_COMMENT_CHARS - footer.length,
+    ) + footer
+  );
+}
+
+function renderComment(
+  {
+    triage,
+    checks,
+    playwright,
+    playwrightExitCode = null,
+    fix = {},
+    agentFixCommits = 0,
+    runUrl,
+  },
+  limits,
+) {
+  const omitted = (what) =>
+    `_${what} omitted to fit GitHub's comment size limit: see the ${runUrl ? `[workflow run](${runUrl})` : 'workflow run'} artifacts._`;
   const { state, headline } = decide({
     triage,
     checks,
@@ -238,11 +268,15 @@ export function buildComment({
       lines.push(`- ${check.passed ? '✅' : '❌'} ${check.name}`);
     }
     lines.push('');
-    for (const check of checks.checks.filter((entry) => !entry.passed)) {
+    const failing = checks.checks.filter((entry) => !entry.passed);
+    if (failing.length && limits.log === 0) {
+      lines.push(omitted('Check output'), '');
+    }
+    for (const check of limits.log === 0 ? [] : failing) {
       lines.push(
         `<details><summary>Output of ${escapeCell(check.name)} (end)</summary>`,
         '',
-        fenced(truncate(check.outputTail ?? '', MAX_LOG_CHARS)),
+        fenced(truncate(check.outputTail ?? '', limits.log)),
         '',
         '</details>',
         '',
@@ -294,9 +328,16 @@ export function buildComment({
       '',
     );
     if (agentSummary) {
-      lines.push(truncate(agentSummary, MAX_AGENT_CHARS), '');
+      lines.push(
+        limits.agent === 0
+          ? omitted("The agent's explanation")
+          : truncate(agentSummary, limits.agent),
+        '',
+      );
     }
-    if (patch) {
+    if (patch && limits.patch === 0) {
+      lines.push(omitted('The patch'), '');
+    } else if (patch) {
       const verified =
         fix.result === 'fixed'
           ? 'The checks pass with this change.'
@@ -306,7 +347,7 @@ export function buildComment({
         '',
         verified,
         '',
-        fenced(truncate(patch, MAX_PATCH_CHARS), 'diff'),
+        fenced(truncate(patch, limits.patch), 'diff'),
         '',
         '</details>',
         '',
@@ -324,19 +365,21 @@ export function buildComment({
   if (triage.reasons?.length) {
     lines.push('');
   }
-  if (triage.changes?.length) {
+  if (triage.changes?.length && limits.rows === 0) {
+    lines.push(omitted('The package table'), '');
+  } else if (triage.changes?.length) {
     lines.push(
       '| Package | From | To | Bump | Scope | Risk |',
       '| --- | --- | --- | --- | --- | --- |',
     );
-    for (const change of triage.changes.slice(0, MAX_ROWS)) {
+    for (const change of triage.changes.slice(0, limits.rows)) {
       const name = change.critical ? `${change.name} ⚠️` : change.name;
       lines.push(
         `| ${escapeCell(name)} | ${escapeCell(change.from ?? '—')} | ${escapeCell(change.to ?? '—')} | ${change.bump} | ${change.scope}${change.direct ? '' : ' (transitive)'} | ${change.risk} |`,
       );
     }
-    if (triage.changes.length > MAX_ROWS) {
-      lines.push('', `…and ${triage.changes.length - MAX_ROWS} more.`);
+    if (triage.changes.length > limits.rows) {
+      lines.push('', `…and ${triage.changes.length - limits.rows} more.`);
     }
     lines.push('');
   }

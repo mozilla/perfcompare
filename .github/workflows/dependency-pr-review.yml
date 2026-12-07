@@ -261,7 +261,9 @@ jobs:
     needs: [context, triage, verify]
     if: >-
       needs.verify.result == 'success' &&
-      (needs.verify.outputs.checks_passed == 'false' || needs.verify.outputs.e2e == 'failed')
+      (needs.verify.outputs.checks_passed == 'false' ||
+       needs.verify.outputs.e2e == 'failed' ||
+       needs.verify.outputs.e2e == 'missing')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     # Holds the Anthropic key and runs code from the PR, so the GitHub token is
@@ -326,6 +328,11 @@ jobs:
       - name: Install the test browser
         if: steps.mode.outputs.mode == 'propose'
         run: npx playwright install --with-deps firefox
+
+      # The browser tests serve build/, which the agent's own runs need too.
+      - name: Build the app for the browser tests
+        if: steps.mode.outputs.mode == 'propose'
+        run: npm run build
 
       - name: Download the results
         uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
