@@ -1,6 +1,6 @@
 {
   // Type-checks the Playwright config and tests. The main tsconfig.json only
-  // covers src/. Run with: npx tsc -p e2e/tsconfig.json
+  // covers src/. `npm run tsc` runs both.
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "types": ["node"]
