@@ -6,6 +6,7 @@ import TimelineIcon from '@mui/icons-material/Timeline';
 import { IconButton, Box } from '@mui/material';
 import { style } from 'typestyle';
 
+import AlertSummaryBadge from '.././AlertSummaryBadge';
 import RevisionRowExpandable from '.././RevisionRowExpandable';
 import {
   MANN_WHITNEY_U,
@@ -105,6 +106,25 @@ const typography = style({
   lineHeight: '1.5',
 });
 
+const alertSummaryRow = style({
+  display: 'flex',
+  gap: '6px',
+  flexWrap: 'wrap',
+  gridColumn: '1 / -2',
+  padding: `0 ${Spacing.Small}px ${Spacing.xSmall}px ${Spacing.Medium}px`,
+});
+
+const alertPill = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  borderRadius: '4px',
+  padding: '2px 8px',
+  fontSize: '0.75rem',
+  cursor: 'pointer',
+  color: 'inherit',
+  textDecoration: 'none',
+});
+
 function SubtestsRevisionRow(props: RevisionRowProps) {
   const id = useId();
   const { result, gridTemplateColumns, replicates, testVersion } = props;
@@ -114,6 +134,7 @@ function SubtestsRevisionRow(props: RevisionRowProps) {
     graphs_link: graphLink,
     new_runs_replicates: newRunsReplicates,
     base_runs_replicates: baseRunsReplicates,
+    alerts,
   } = result;
 
   const baseRunsCount = replicates
@@ -173,6 +194,7 @@ function SubtestsRevisionRow(props: RevisionRowProps) {
           sx={{
             backgroundColor: 'background.default',
             alignSelf: 'stretch',
+            ...(Boolean(alerts?.length) && { gridRow: 'span 2' }),
           }}
         >
           <IconButton
@@ -190,6 +212,11 @@ function SubtestsRevisionRow(props: RevisionRowProps) {
             {expanded ? <ExpandLessIcon /> : <ExpandMoreIcon />}
           </IconButton>
         </Box>
+        {alerts?.length ? (
+          <div className={alertSummaryRow}>
+            <AlertSummaryBadge alerts={alerts} className={alertPill} />
+          </div>
+        ) : null}
       </Box>
       {expanded && (
         <RevisionRowExpandable

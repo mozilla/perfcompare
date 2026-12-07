@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 
 import { loader } from '../../components/CompareResults/loader';
 import SubtestsRevisionRow from '../../components/CompareResults/SubtestsResults/SubtestsRevisionRow';
+import { Strings } from '../../resources/Strings';
 import { MannWhitneyResultsItem } from '../../types/state';
 import getTestData from '../utils/fixtures';
 import {
@@ -304,5 +305,82 @@ describe('SubtestsRevisionRow Component', () => {
       expect(roles[4]).toHaveTextContent('%');
       expect(roles[4].querySelector('svg[role="img"]')).toBeFalsy();
     });
+  });
+});
+
+describe('SubtestsRevisionRow alert summary pill', () => {
+  function renderWithAlerts(
+    alerts: MannWhitneyResultsItem['alerts'],
+    testVersion: 'student-t' | 'mann-whitney-u' = 'mann-whitney-u',
+  ) {
+    const { subtestsResult } = getTestData();
+    renderWithRoute(
+      <SubtestsRevisionRow
+        result={{ ...subtestsResult[0], alerts }}
+        gridTemplateColumns='1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr'
+        replicates={false}
+        testVersion={testVersion}
+      />,
+    );
+  }
+
+  it.each([
+    ['absent', undefined],
+    ['null', null],
+    ['empty', []],
+  ])('renders nothing when alerts are %s', async (_label, alerts) => {
+    renderWithAlerts(alerts);
+
+    const row = await screen.findByRole('row');
+    expect(screen.queryByTestId('alert-summary-badge')).not.toBeInTheDocument();
+    // A bare `alerts?.length` guard would leak a 0 as a text child.
+    const strayText = [...row.childNodes].filter(
+      (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+    );
+    expect(strayText).toEqual([]);
+  });
+
+  it.each(['student-t', 'mann-whitney-u'] as const)(
+    'renders the id in a strip below the row (%s)',
+    async (testVersion) => {
+      renderWithAlerts([{ id: 227893, summary_id: 49145 }], testVersion);
+
+      const badge = await screen.findByTestId('alert-summary-badge');
+      expect(badge).toHaveTextContent('#49145');
+      expect(badge.closest('[role="cell"]')).toBeNull();
+      const strip = badge.parentElement as HTMLElement;
+      expect(getComputedStyle(strip).gridColumn).toBe('1 / -2');
+    },
+  );
+
+  it('spans the expand cell so the background does not leak', async () => {
+    renderWithAlerts([{ id: 227893, summary_id: 49145 }]);
+
+    const expandCell = (
+      await screen.findByTitle(Strings.components.expandableRow.title.expand)
+    ).closest('[role="cell"]') as HTMLElement;
+    expect(getComputedStyle(expandCell).gridRow).toBe('span 2');
+  });
+
+  it('links to the alert summary on Perfherder', async () => {
+    renderWithAlerts([{ id: 227893, summary_id: 49145 }]);
+
+    const badge = await screen.findByTestId('alert-summary-badge');
+    expect(badge).toHaveAttribute(
+      'href',
+      'https://treeherder.mozilla.org/perfherder/alerts?id=49145',
+    );
+    expect(badge).toHaveAttribute('target', '_blank');
+    // noreferrer also implies noopener, so the new tab can't reach us.
+    expect(badge).toHaveAttribute('rel', 'noreferrer');
+  });
+
+  it('deduplicates alerts sharing a summary', async () => {
+    renderWithAlerts([
+      { id: 278934, summary_id: 54799 },
+      { id: 279308, summary_id: 54799 },
+    ]);
+
+    expect(await screen.findAllByTestId('alert-summary-badge')).toHaveLength(1);
   });
 });

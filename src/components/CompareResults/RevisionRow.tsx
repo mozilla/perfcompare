@@ -7,6 +7,7 @@ import { IconButton, Box } from '@mui/material';
 import Tooltip from '@mui/material/Tooltip';
 import { style } from 'typestyle';
 
+import AlertSummaryBadge from './AlertSummaryBadge';
 import { RetriggerButton } from './Retrigger/RetriggerButton';
 import RevisionRowExpandable from './RevisionRowExpandable';
 import { compareView, compareOverTimeView } from '../../common/constants';
@@ -121,12 +122,29 @@ const revisionRow = style({
   },
 });
 
+// Inline padding on the badge strip. Predates the Spacing scale and has no
+// token, but the alert group's indent is derived from it below rather than
+// repeating the number.
+const BADGE_STRIP_INLINE_PADDING = 5;
+
+const BADGE_GAP = 6;
+
 const subtestCountsRow = style({
   display: 'flex',
-  gap: '6px',
+  gap: `${BADGE_GAP}px`,
   justifyContent: 'flex-end',
   gridColumn: '1 / -2',
-  padding: `0 5px ${Spacing.xSmall}px`,
+  flexWrap: 'wrap',
+  padding: `0 ${BADGE_STRIP_INLINE_PADDING}px ${Spacing.xSmall}px`,
+});
+
+const alertSummaryGroup = style({
+  display: 'flex',
+  gap: `${BADGE_GAP}px`,
+  flexWrap: 'wrap',
+  marginInlineEnd: 'auto',
+  // Matches .platform's indent, less the padding the strip already adds.
+  marginInlineStart: `${Spacing.xLarge - BADGE_STRIP_INLINE_PADDING}px`,
 });
 
 const loadingMessage = style({
@@ -175,6 +193,7 @@ function RevisionRow(props: RevisionRowProps) {
     new_app: newApp,
     new_runs_replicates: newRunsReplicates,
     base_runs_replicates: baseRunsReplicates,
+    alerts,
   } = result;
 
   const platformIcon = getPlatformIcon(platform);
@@ -325,7 +344,9 @@ function RevisionRow(props: RevisionRowProps) {
           role='cell'
           sx={{
             backgroundColor: 'background.default',
-            ...((subtestsLoading || subtestCounts !== null) && {
+            ...((subtestsLoading ||
+              subtestCounts !== null ||
+              Boolean(alerts?.length)) && {
               gridRow: 'span 2',
             }),
           }}
@@ -355,9 +376,14 @@ function RevisionRow(props: RevisionRowProps) {
             Fetching subtests regressions and improvements...
           </div>
         )}
-        {subtestCounts !== null && (
+        {(subtestCounts !== null || Boolean(alerts?.length)) && (
           <div className={subtestCountsRow}>
-            {subtestCounts.alertCount > 0 && (
+            {alerts?.length ? (
+              <div className={alertSummaryGroup}>
+                <AlertSummaryBadge alerts={alerts} className={alertPill} />
+              </div>
+            ) : null}
+            {(subtestCounts?.alertCount ?? 0) > 0 && (
               <Box
                 component='a'
                 href={subtestsCompareLink}
@@ -366,11 +392,11 @@ function RevisionRow(props: RevisionRowProps) {
                 sx={{ backgroundColor: 'status.alert' }}
                 className={alertPill}
               >
-                {subtestCounts.alertCount} subtest{' '}
-                {subtestCounts.alertCount === 1 ? 'alert' : 'alerts'}
+                {subtestCounts?.alertCount} subtest{' '}
+                {subtestCounts?.alertCount === 1 ? 'alert' : 'alerts'}
               </Box>
             )}
-            {subtestCounts.regressionCount > 0 && (
+            {(subtestCounts?.regressionCount ?? 0) > 0 && (
               <Box
                 component='a'
                 href={subtestsCompareLink}
@@ -379,13 +405,13 @@ function RevisionRow(props: RevisionRowProps) {
                 sx={{ backgroundColor: 'status.regression' }}
                 className={regressionPill}
               >
-                {subtestCounts.regressionCount} subtest{' '}
-                {subtestCounts.regressionCount === 1
+                {subtestCounts?.regressionCount} subtest{' '}
+                {subtestCounts?.regressionCount === 1
                   ? 'regression'
                   : 'regressions'}
               </Box>
             )}
-            {subtestCounts.improvementCount > 0 && (
+            {(subtestCounts?.improvementCount ?? 0) > 0 && (
               <Box
                 component='a'
                 href={subtestsCompareLink}
@@ -394,8 +420,8 @@ function RevisionRow(props: RevisionRowProps) {
                 sx={{ backgroundColor: 'status.improvement' }}
                 className={improvementPill}
               >
-                {subtestCounts.improvementCount} subtest{' '}
-                {subtestCounts.improvementCount === 1
+                {subtestCounts?.improvementCount} subtest{' '}
+                {subtestCounts?.improvementCount === 1
                   ? 'improvement'
                   : 'improvements'}
               </Box>
