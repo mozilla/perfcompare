@@ -360,7 +360,7 @@ exports[`Compare Over Time renders correctly in Search View: Initial state for t
                     autocapitalize="none"
                     autocomplete="off"
                     class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-9wexq8-MuiInputBase-input-MuiOutlinedInput-input"
-                    id="_r_n_"
+                    id="_r_m_"
                     placeholder="Search by revision ID or author email"
                     role="combobox"
                     spellcheck="false"
@@ -612,7 +612,7 @@ exports[`Compare Over Time renders correctly when there are no results: Initial 
         style="max-width: 430px;"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
         >
           try
         </span>
@@ -625,7 +625,7 @@ exports[`Compare Over Time renders correctly when there are no results: Initial 
           style="display: flex; justify-content: space-between;"
         >
           <span
-            class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
           >
             Last day
           </span>
@@ -673,7 +673,7 @@ exports[`Compare Over Time renders correctly when there are no results: Initial 
         style="max-width: 430px;"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
         >
           All data points
         </span>
@@ -739,13 +739,13 @@ exports[`Compare Over Time renders correctly when there are no results: Initial 
                 class="MuiListItemText-root MuiListItemText-multiline search-revision-item-text css-14ln1j6-MuiListItemText-root"
               >
                 <span
-                  class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-16woa5o-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-5xfs95-MuiTypography-root"
                 >
                   <span
-                    class="MuiTypography-root MuiTypography-body2 revision-hash css-1vhle6i-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 revision-hash css-1um7p2n-MuiTypography-root"
                   >
                     <a
-                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                       href="https://treeherder.mozilla.org/jobs?repo=try&revision=coconut"
                       target="_blank"
                       title="open treeherder view for coconut"
@@ -777,7 +777,7 @@ exports[`Compare Over Time renders correctly when there are no results: Initial 
                     </span>
                   </span>
                   <div
-                    class="MuiTypography-root MuiTypography-body2 info-caption css-191waww-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 info-caption css-3ezj4g-MuiTypography-root"
                   >
                     <div
                       class="info-caption-item item-author"
@@ -824,7 +824,7 @@ exports[`Compare Over Time renders correctly when there are no results: Initial 
                   </div>
                 </span>
                 <span
-                  class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-m0fks-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-1p30d0m-MuiTypography-root"
                 >
                   you've got no arms left! 
                 </span>
@@ -871,7 +871,7 @@ exports[`Compare Over Time selects and displays new time range when clicked 1`] 
 <ul
   aria-labelledby="select-timerange-label"
   class="MuiList-root MuiList-padding MuiMenu-list css-1toxriw-MuiList-root-MuiMenu-list"
-  id="_r_7u_"
+  id="_r_7m_"
   role="listbox"
   tabindex="-1"
 >
@@ -1026,7 +1026,7 @@ exports[`Compare Over Time selects and displays the number of data points when c
 <ul
   aria-labelledby="select-datapoints-label"
   class="MuiList-root MuiList-padding MuiMenu-list css-1toxriw-MuiList-root-MuiMenu-list"
-  id="_r_8t_"
+  id="_r_8k_"
   role="listbox"
   tabindex="-1"
 >
@@ -1490,7 +1490,7 @@ exports[`Compare Over Time should have an edit mode in Results View: After click
                     autocapitalize="none"
                     autocomplete="off"
                     class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-16cokj7-MuiInputBase-input-MuiOutlinedInput-input"
-                    id="_r_gd_"
+                    id="_r_g0_"
                     placeholder="Search by revision ID or author email"
                     role="combobox"
                     spellcheck="false"
@@ -1579,13 +1579,13 @@ exports[`Compare Over Time should have an edit mode in Results View: After click
                 class="MuiListItemText-root MuiListItemText-multiline search-revision-item-text css-14ln1j6-MuiListItemText-root"
               >
                 <span
-                  class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-16woa5o-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-5xfs95-MuiTypography-root"
                 >
                   <span
-                    class="MuiTypography-root MuiTypography-body2 revision-hash css-1vhle6i-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 revision-hash css-1um7p2n-MuiTypography-root"
                   >
                     <a
-                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                       href="https://treeherder.mozilla.org/jobs?repo=try&revision=coconut"
                       target="_blank"
                       title="open treeherder view for coconut"
@@ -1617,7 +1617,7 @@ exports[`Compare Over Time should have an edit mode in Results View: After click
                     </span>
                   </span>
                   <div
-                    class="MuiTypography-root MuiTypography-body2 info-caption css-191waww-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 info-caption css-3ezj4g-MuiTypography-root"
                   >
                     <div
                       class="info-caption-item item-author"
@@ -1664,7 +1664,7 @@ exports[`Compare Over Time should have an edit mode in Results View: After click
                   </div>
                 </span>
                 <span
-                  class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-m0fks-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-1p30d0m-MuiTypography-root"
                 >
                   you've got no arms left! 
                 </span>
@@ -1824,7 +1824,7 @@ exports[`Compare Over Time should have an edit mode in Results View: Initial sta
         style="max-width: 430px;"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
         >
           try
         </span>
@@ -1837,7 +1837,7 @@ exports[`Compare Over Time should have an edit mode in Results View: Initial sta
           style="display: flex; justify-content: space-between;"
         >
           <span
-            class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
           >
             Last day
           </span>
@@ -1885,7 +1885,7 @@ exports[`Compare Over Time should have an edit mode in Results View: Initial sta
         style="max-width: 430px;"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
         >
           All data points
         </span>
@@ -1951,13 +1951,13 @@ exports[`Compare Over Time should have an edit mode in Results View: Initial sta
                 class="MuiListItemText-root MuiListItemText-multiline search-revision-item-text css-14ln1j6-MuiListItemText-root"
               >
                 <span
-                  class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-16woa5o-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-5xfs95-MuiTypography-root"
                 >
                   <span
-                    class="MuiTypography-root MuiTypography-body2 revision-hash css-1vhle6i-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 revision-hash css-1um7p2n-MuiTypography-root"
                   >
                     <a
-                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                       href="https://treeherder.mozilla.org/jobs?repo=try&revision=coconut"
                       target="_blank"
                       title="open treeherder view for coconut"
@@ -1989,7 +1989,7 @@ exports[`Compare Over Time should have an edit mode in Results View: Initial sta
                     </span>
                   </span>
                   <div
-                    class="MuiTypography-root MuiTypography-body2 info-caption css-191waww-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 info-caption css-3ezj4g-MuiTypography-root"
                   >
                     <div
                       class="info-caption-item item-author"
@@ -2036,7 +2036,7 @@ exports[`Compare Over Time should have an edit mode in Results View: Initial sta
                   </div>
                 </span>
                 <span
-                  class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-m0fks-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-1p30d0m-MuiTypography-root"
                 >
                   you've got no arms left! 
                 </span>
@@ -2439,7 +2439,7 @@ exports[`Compare Over Time should remove the checked revision once X button is c
                     autocapitalize="none"
                     autocomplete="off"
                     class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-9wexq8-MuiInputBase-input-MuiOutlinedInput-input"
-                    id="_r_b1_"
+                    id="_r_am_"
                     placeholder="Search by revision ID or author email"
                     role="combobox"
                     spellcheck="false"
@@ -2711,7 +2711,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
         style="max-width: 430px;"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
         >
           autoland
         </span>
@@ -2724,7 +2724,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
           style="display: flex; justify-content: space-between;"
         >
           <span
-            class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
           >
             Last 2 days
           </span>
@@ -2772,7 +2772,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
         style="max-width: 430px;"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
         >
           25
         </span>
@@ -2838,13 +2838,13 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
                 class="MuiListItemText-root MuiListItemText-multiline search-revision-item-text css-14ln1j6-MuiListItemText-root"
               >
                 <span
-                  class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-16woa5o-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-5xfs95-MuiTypography-root"
                 >
                   <span
-                    class="MuiTypography-root MuiTypography-body2 revision-hash css-1vhle6i-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 revision-hash css-1um7p2n-MuiTypography-root"
                   >
                     <a
-                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                       href="https://treeherder.mozilla.org/jobs?repo=try&revision=coconut"
                       target="_blank"
                       title="open treeherder view for coconut"
@@ -2876,7 +2876,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
                     </span>
                   </span>
                   <div
-                    class="MuiTypography-root MuiTypography-body2 info-caption css-191waww-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 info-caption css-3ezj4g-MuiTypography-root"
                   >
                     <div
                       class="info-caption-item item-author"
@@ -2923,7 +2923,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
                   </div>
                 </span>
                 <span
-                  class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-m0fks-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-1p30d0m-MuiTypography-root"
                 >
                   you've got no arms left! 
                 </span>
@@ -2977,13 +2977,13 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
                 class="MuiListItemText-root MuiListItemText-multiline search-revision-item-text css-14ln1j6-MuiListItemText-root"
               >
                 <span
-                  class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-16woa5o-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-5xfs95-MuiTypography-root"
                 >
                   <span
-                    class="MuiTypography-root MuiTypography-body2 revision-hash css-1vhle6i-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 revision-hash css-1um7p2n-MuiTypography-root"
                   >
                     <a
-                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                       href="https://treeherder.mozilla.org/jobs?repo=autoland&revision=spamspamspamandeggs"
                       target="_blank"
                       title="open treeherder view for spamspamspam"
@@ -3015,7 +3015,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
                     </span>
                   </span>
                   <div
-                    class="MuiTypography-root MuiTypography-body2 info-caption css-191waww-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 info-caption css-3ezj4g-MuiTypography-root"
                   >
                     <div
                       class="info-caption-item item-author"
@@ -3062,7 +3062,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
                   </div>
                 </span>
                 <span
-                  class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-m0fks-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-1p30d0m-MuiTypography-root"
                 >
                   You've got two empty 'alves of coconuts and you're bangin' 'em togetha! 
                 </span>
@@ -3508,7 +3508,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
                     autocapitalize="none"
                     autocomplete="off"
                     class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-16cokj7-MuiInputBase-input-MuiOutlinedInput-input"
-                    id="_r_hn_"
+                    id="_r_ha_"
                     placeholder="Search by revision ID or author email"
                     role="combobox"
                     spellcheck="false"
@@ -3597,13 +3597,13 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
                 class="MuiListItemText-root MuiListItemText-multiline search-revision-item-text css-14ln1j6-MuiListItemText-root"
               >
                 <span
-                  class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-16woa5o-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-5xfs95-MuiTypography-root"
                 >
                   <span
-                    class="MuiTypography-root MuiTypography-body2 revision-hash css-1vhle6i-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 revision-hash css-1um7p2n-MuiTypography-root"
                   >
                     <a
-                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                       href="https://treeherder.mozilla.org/jobs?repo=try&revision=coconut"
                       target="_blank"
                       title="open treeherder view for coconut"
@@ -3635,7 +3635,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
                     </span>
                   </span>
                   <div
-                    class="MuiTypography-root MuiTypography-body2 info-caption css-191waww-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 info-caption css-3ezj4g-MuiTypography-root"
                   >
                     <div
                       class="info-caption-item item-author"
@@ -3682,7 +3682,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
                   </div>
                 </span>
                 <span
-                  class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-m0fks-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-1p30d0m-MuiTypography-root"
                 >
                   you've got no arms left! 
                 </span>
@@ -3842,7 +3842,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
         style="max-width: 430px;"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
         >
           try
         </span>
@@ -3855,7 +3855,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
           style="display: flex; justify-content: space-between;"
         >
           <span
-            class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
           >
             Last day
           </span>
@@ -3903,7 +3903,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
         style="max-width: 430px;"
       >
         <span
-          class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+          class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
         >
           All data points
         </span>
@@ -3969,13 +3969,13 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
                 class="MuiListItemText-root MuiListItemText-multiline search-revision-item-text css-14ln1j6-MuiListItemText-root"
               >
                 <span
-                  class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-16woa5o-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-5xfs95-MuiTypography-root"
                 >
                   <span
-                    class="MuiTypography-root MuiTypography-body2 revision-hash css-1vhle6i-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 revision-hash css-1um7p2n-MuiTypography-root"
                   >
                     <a
-                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                       href="https://treeherder.mozilla.org/jobs?repo=try&revision=coconut"
                       target="_blank"
                       title="open treeherder view for coconut"
@@ -4007,7 +4007,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
                     </span>
                   </span>
                   <div
-                    class="MuiTypography-root MuiTypography-body2 info-caption css-191waww-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 info-caption css-3ezj4g-MuiTypography-root"
                   >
                     <div
                       class="info-caption-item item-author"
@@ -4054,7 +4054,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
                   </div>
                 </span>
                 <span
-                  class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-m0fks-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-1p30d0m-MuiTypography-root"
                 >
                   you've got no arms left! 
                 </span>

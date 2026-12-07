@@ -96,12 +96,10 @@ describe('App', () => {
     });
 
     await user.click(darkModeButton);
-    expect(screen.getByLabelText('Switch to Light mode')).toBeInTheDocument();
+    expect(darkModeButton).toBeChecked();
 
     await user.click(darkModeButton);
-    expect(
-      screen.queryByLabelText('Switch to Light mode'),
-    ).not.toBeInTheDocument();
+    expect(darkModeButton).not.toBeChecked();
   });
 
   describe('CompareResults or CompareOverTime loader', () => {

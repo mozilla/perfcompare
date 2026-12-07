@@ -13,64 +13,76 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
       data-testid="beta-version-compare-overtime-results"
     >
       <div
-        class="MuiGrid-root MuiGrid-direction-xs-row header-container container_f16a4r9k css-k4qgqg-MuiGrid-root"
+        class="MuiGrid-root MuiGrid-direction-xs-row header-container css-ox26gl-MuiGrid-root"
       >
         <div
-          class="MuiBox-root css-nb2z2f"
+          class="MuiBox-root css-1lar6ba"
         >
           <div
-            class="toggle-dark-mode f1y1dem6 MuiBox-root css-0"
+            class="MuiBox-root css-o55hys"
           >
             <div
-              class="MuiFormGroup-root css-1mac7pt-MuiFormGroup-root"
+              class="toggle-dark-mode f1nbk7tx MuiBox-root css-0"
             >
-              <label
-                class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementStart toggle-text css-1lhdpr4-MuiFormControlLabel-root"
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1e1gk5v-MuiSvgIcon-root"
+                data-testid="LightModeOutlinedIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 9c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3m0-2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5M2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1m18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1M11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1m0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1M5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0z"
+                />
+              </svg>
+              <span
+                class="MuiSwitch-root MuiSwitch-sizeMedium toggle-switch toggle-dark-mode css-rehya9-MuiSwitch-root"
               >
                 <span
-                  class="MuiSwitch-root MuiSwitch-sizeMedium toggle-switch toggle-dark-mode css-rehya9-MuiSwitch-root"
+                  class="MuiButtonBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary PrivateSwitchBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary css-1jkkk7l-MuiButtonBase-root-MuiSwitchBase-root-MuiSwitch-switchBase"
                 >
+                  <input
+                    aria-label="Dark mode switch"
+                    class="PrivateSwitchBase-input MuiSwitch-input css-12xagqm-MuiSwitchBase-root"
+                    name="toggle-dark-mode"
+                    role="switch"
+                    type="checkbox"
+                  />
                   <span
-                    class="MuiButtonBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary PrivateSwitchBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary css-1jkkk7l-MuiButtonBase-root-MuiSwitchBase-root-MuiSwitch-switchBase"
-                  >
-                    <input
-                      aria-label="Dark mode switch"
-                      class="PrivateSwitchBase-input MuiSwitch-input css-12xagqm-MuiSwitchBase-root"
-                      id="Dark mode"
-                      name="toggle-dark-mode"
-                      role="switch"
-                      type="checkbox"
-                    />
-                    <span
-                      class="MuiSwitch-thumb css-1mw77bv-MuiSwitch-thumb"
-                    />
-                  </span>
-                  <span
-                    class="MuiSwitch-track css-1kf3qur-MuiSwitch-track"
+                    class="MuiSwitch-thumb css-1mw77bv-MuiSwitch-thumb"
                   />
                 </span>
                 <span
-                  class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
-                >
-                  Switch to Dark mode
-                </span>
-              </label>
+                  class="MuiSwitch-track css-1kf3qur-MuiSwitch-track"
+                />
+              </span>
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-17lujp8-MuiSvgIcon-root"
+                data-testid="DarkModeOutlinedIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9.37 5.51c-.18.64-.27 1.31-.27 1.99 0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1"
+                />
+              </svg>
             </div>
           </div>
           <h2
-            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1lhc7rx-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1h6hcmt-MuiTypography-root"
           >
             PerfCompare
           </h2>
           <div
-            class="nav-links MuiBox-root css-1cuyom4"
+            class="nav-links MuiBox-root css-cmbnxi"
           >
             <div
               class="MuiBox-root css-0"
             >
               <a
                 aria-label="Docs"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://firefox-source-docs.mozilla.org/testing/perfdocs/perfcompare.html"
                 target="_blank"
                 title="View the documentation"
@@ -91,7 +103,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
             >
               <a
                 aria-label="Source"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://github.com/mozilla/perfcompare"
                 target="_blank"
                 title="View the source code on GitHub"
@@ -112,7 +124,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
             >
               <a
                 aria-label="Matrix"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://matrix.to/#/#perfcompare:mozilla.org"
                 target="_blank"
                 title="Chat with us on Matrix"
@@ -133,7 +145,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
             >
               <a
                 aria-label="Bugzilla"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://bugzilla.mozilla.org/enter_bug.cgi?product=Testing&component=PerfCompare&status_whiteboard=[pcf]"
                 target="_blank"
                 title="Report an issue on Bugzilla"
@@ -153,14 +165,14 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
         </div>
       </div>
       <section
-        class="container_f13838vn"
+        class="container_f1vob2r2"
       >
         <div
           class="MuiBox-root css-i3pbo"
         >
           <a
             aria-label="link to home"
-            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-725yfl-MuiTypography-root-MuiLink-root"
+            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-r7a3te-MuiTypography-root-MuiLink-root"
             href="/"
           >
             <div
@@ -286,7 +298,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
                     style="max-width: 430px;"
                   >
                     <span
-                      class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+                      class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
                     >
                       try
                     </span>
@@ -299,7 +311,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
                       style="display: flex; justify-content: space-between;"
                     >
                       <span
-                        class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+                        class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
                       >
                         Last day
                       </span>
@@ -347,7 +359,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
                     style="max-width: 430px;"
                   >
                     <span
-                      class="MuiTypography-root MuiTypography-body2 css-vn4ej5-MuiTypography-root"
+                      class="MuiTypography-root MuiTypography-body2 css-6nzewv-MuiTypography-root"
                     >
                       All data points
                     </span>
@@ -413,13 +425,13 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
                             class="MuiListItemText-root MuiListItemText-multiline search-revision-item-text css-14ln1j6-MuiListItemText-root"
                           >
                             <span
-                              class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-16woa5o-MuiTypography-root"
+                              class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-5xfs95-MuiTypography-root"
                             >
                               <span
-                                class="MuiTypography-root MuiTypography-body2 revision-hash css-1vhle6i-MuiTypography-root"
+                                class="MuiTypography-root MuiTypography-body2 revision-hash css-1um7p2n-MuiTypography-root"
                               >
                                 <a
-                                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                                   href="https://treeherder.mozilla.org/jobs?repo=try&revision=coconut"
                                   target="_blank"
                                   title="open treeherder view for coconut"
@@ -451,7 +463,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
                                 </span>
                               </span>
                               <div
-                                class="MuiTypography-root MuiTypography-body2 info-caption css-191waww-MuiTypography-root"
+                                class="MuiTypography-root MuiTypography-body2 info-caption css-3ezj4g-MuiTypography-root"
                               >
                                 <div
                                   class="info-caption-item item-author"
@@ -498,7 +510,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
                               </div>
                             </span>
                             <span
-                              class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-m0fks-MuiTypography-root"
+                              class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-1p30d0m-MuiTypography-root"
                             >
                               you've got no arms left! 
                             </span>
@@ -615,7 +627,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
                     The Mann-Whitney comparison technique is still in the experimental stage. If you encounter any issues, have suggestions for improvements, or wish to provide feedback, please
                      
                     <a
-                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                       href="https://bugzilla.mozilla.org/enter_bug.cgi?product=Testing&component=PerfCompare&status_whiteboard=[pcf]"
                       target="_blank"
                     >
@@ -732,7 +744,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
                 class="MuiAlert-message css-zioonp-MuiAlert-message"
               >
                 <div
-                  class="MuiTypography-root MuiTypography-body1 MuiTypography-gutterBottom MuiAlertTitle-root css-4xzt87-MuiTypography-root-MuiAlertTitle-root"
+                  class="MuiTypography-root MuiTypography-body1 MuiTypography-gutterBottom MuiAlertTitle-root css-17jxe31-MuiTypography-root-MuiAlertTitle-root"
                 >
                   How to read the results
                 </div>
@@ -878,7 +890,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
                           </svg>
                         </span>
                         <span
-                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-uw5ul9-MuiTypography-root"
                         >
                           How to read the results
                         </span>
@@ -907,7 +919,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
                           </svg>
                         </span>
                         <span
-                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-uw5ul9-MuiTypography-root"
                         >
                           Expand all rows
                         </span>
@@ -960,7 +972,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
                                 aria-invalid="false"
                                 aria-label="Search by title, platform, revision or options"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-3v3un6-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_8r_"
+                                id="_r_8l_"
                                 placeholder="Filter results"
                                 type="search"
                                 value=""
@@ -1552,64 +1564,76 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
       data-testid="beta-version-compare-results"
     >
       <div
-        class="MuiGrid-root MuiGrid-direction-xs-row header-container container_f16a4r9k css-k4qgqg-MuiGrid-root"
+        class="MuiGrid-root MuiGrid-direction-xs-row header-container css-ox26gl-MuiGrid-root"
       >
         <div
-          class="MuiBox-root css-nb2z2f"
+          class="MuiBox-root css-1lar6ba"
         >
           <div
-            class="toggle-dark-mode f1y1dem6 MuiBox-root css-0"
+            class="MuiBox-root css-o55hys"
           >
             <div
-              class="MuiFormGroup-root css-1mac7pt-MuiFormGroup-root"
+              class="toggle-dark-mode f1nbk7tx MuiBox-root css-0"
             >
-              <label
-                class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementStart toggle-text css-1lhdpr4-MuiFormControlLabel-root"
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1e1gk5v-MuiSvgIcon-root"
+                data-testid="LightModeOutlinedIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 9c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3m0-2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5M2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1m18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1M11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1m0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1M5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0z"
+                />
+              </svg>
+              <span
+                class="MuiSwitch-root MuiSwitch-sizeMedium toggle-switch toggle-dark-mode css-rehya9-MuiSwitch-root"
               >
                 <span
-                  class="MuiSwitch-root MuiSwitch-sizeMedium toggle-switch toggle-dark-mode css-rehya9-MuiSwitch-root"
+                  class="MuiButtonBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary PrivateSwitchBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary css-1jkkk7l-MuiButtonBase-root-MuiSwitchBase-root-MuiSwitch-switchBase"
                 >
+                  <input
+                    aria-label="Dark mode switch"
+                    class="PrivateSwitchBase-input MuiSwitch-input css-12xagqm-MuiSwitchBase-root"
+                    name="toggle-dark-mode"
+                    role="switch"
+                    type="checkbox"
+                  />
                   <span
-                    class="MuiButtonBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary PrivateSwitchBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary css-1jkkk7l-MuiButtonBase-root-MuiSwitchBase-root-MuiSwitch-switchBase"
-                  >
-                    <input
-                      aria-label="Dark mode switch"
-                      class="PrivateSwitchBase-input MuiSwitch-input css-12xagqm-MuiSwitchBase-root"
-                      id="Dark mode"
-                      name="toggle-dark-mode"
-                      role="switch"
-                      type="checkbox"
-                    />
-                    <span
-                      class="MuiSwitch-thumb css-1mw77bv-MuiSwitch-thumb"
-                    />
-                  </span>
-                  <span
-                    class="MuiSwitch-track css-1kf3qur-MuiSwitch-track"
+                    class="MuiSwitch-thumb css-1mw77bv-MuiSwitch-thumb"
                   />
                 </span>
                 <span
-                  class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
-                >
-                  Switch to Dark mode
-                </span>
-              </label>
+                  class="MuiSwitch-track css-1kf3qur-MuiSwitch-track"
+                />
+              </span>
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-17lujp8-MuiSvgIcon-root"
+                data-testid="DarkModeOutlinedIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9.37 5.51c-.18.64-.27 1.31-.27 1.99 0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1"
+                />
+              </svg>
             </div>
           </div>
           <h2
-            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1lhc7rx-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1h6hcmt-MuiTypography-root"
           >
             PerfCompare
           </h2>
           <div
-            class="nav-links MuiBox-root css-1cuyom4"
+            class="nav-links MuiBox-root css-cmbnxi"
           >
             <div
               class="MuiBox-root css-0"
             >
               <a
                 aria-label="Docs"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://firefox-source-docs.mozilla.org/testing/perfdocs/perfcompare.html"
                 target="_blank"
                 title="View the documentation"
@@ -1630,7 +1654,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
             >
               <a
                 aria-label="Source"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://github.com/mozilla/perfcompare"
                 target="_blank"
                 title="View the source code on GitHub"
@@ -1651,7 +1675,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
             >
               <a
                 aria-label="Matrix"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://matrix.to/#/#perfcompare:mozilla.org"
                 target="_blank"
                 title="Chat with us on Matrix"
@@ -1672,7 +1696,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
             >
               <a
                 aria-label="Bugzilla"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://bugzilla.mozilla.org/enter_bug.cgi?product=Testing&component=PerfCompare&status_whiteboard=[pcf]"
                 target="_blank"
                 title="Report an issue on Bugzilla"
@@ -1692,14 +1716,14 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
         </div>
       </div>
       <section
-        class="container_f13838vn"
+        class="container_f1vob2r2"
       >
         <div
           class="MuiBox-root css-i3pbo"
         >
           <a
             aria-label="link to home"
-            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-725yfl-MuiTypography-root-MuiLink-root"
+            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-r7a3te-MuiTypography-root-MuiLink-root"
             href="/"
           >
             <div
@@ -1885,7 +1909,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                                 autocapitalize="none"
                                 autocomplete="off"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-16cokj7-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_75_"
+                                id="_r_6v_"
                                 placeholder="Search by revision ID or author email"
                                 role="combobox"
                                 spellcheck="false"
@@ -1975,13 +1999,13 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                             class="MuiListItemText-root MuiListItemText-multiline search-revision-item-text css-14ln1j6-MuiListItemText-root"
                           >
                             <span
-                              class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-16woa5o-MuiTypography-root"
+                              class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-5xfs95-MuiTypography-root"
                             >
                               <span
-                                class="MuiTypography-root MuiTypography-body2 revision-hash css-1vhle6i-MuiTypography-root"
+                                class="MuiTypography-root MuiTypography-body2 revision-hash css-1um7p2n-MuiTypography-root"
                               >
                                 <a
-                                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                                   href="https://treeherder.mozilla.org/jobs?repo=try&revision=coconut"
                                   target="_blank"
                                   title="open treeherder view for coconut"
@@ -2013,7 +2037,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                                 </span>
                               </span>
                               <div
-                                class="MuiTypography-root MuiTypography-body2 info-caption css-191waww-MuiTypography-root"
+                                class="MuiTypography-root MuiTypography-body2 info-caption css-3ezj4g-MuiTypography-root"
                               >
                                 <div
                                   class="info-caption-item item-author"
@@ -2060,7 +2084,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                               </div>
                             </span>
                             <span
-                              class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-m0fks-MuiTypography-root"
+                              class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-1p30d0m-MuiTypography-root"
                             >
                               you've got no arms left! 
                             </span>
@@ -2212,7 +2236,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                                 autocapitalize="none"
                                 autocomplete="off"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-16cokj7-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_7d_"
+                                id="_r_77_"
                                 placeholder="Search by revision ID or author email"
                                 role="combobox"
                                 spellcheck="false"
@@ -2302,13 +2326,13 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                             class="MuiListItemText-root MuiListItemText-multiline search-revision-item-text css-14ln1j6-MuiListItemText-root"
                           >
                             <span
-                              class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-16woa5o-MuiTypography-root"
+                              class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-5xfs95-MuiTypography-root"
                             >
                               <span
-                                class="MuiTypography-root MuiTypography-body2 revision-hash css-1vhle6i-MuiTypography-root"
+                                class="MuiTypography-root MuiTypography-body2 revision-hash css-1um7p2n-MuiTypography-root"
                               >
                                 <a
-                                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                                   href="https://treeherder.mozilla.org/jobs?repo=try&revision=coconut"
                                   target="_blank"
                                   title="open treeherder view for coconut"
@@ -2340,7 +2364,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                                 </span>
                               </span>
                               <div
-                                class="MuiTypography-root MuiTypography-body2 info-caption css-191waww-MuiTypography-root"
+                                class="MuiTypography-root MuiTypography-body2 info-caption css-3ezj4g-MuiTypography-root"
                               >
                                 <div
                                   class="info-caption-item item-author"
@@ -2387,7 +2411,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                               </div>
                             </span>
                             <span
-                              class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-m0fks-MuiTypography-root"
+                              class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-1p30d0m-MuiTypography-root"
                             >
                               you've got no arms left! 
                             </span>
@@ -2504,7 +2528,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                     The Mann-Whitney comparison technique is still in the experimental stage. If you encounter any issues, have suggestions for improvements, or wish to provide feedback, please
                      
                     <a
-                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                       href="https://bugzilla.mozilla.org/enter_bug.cgi?product=Testing&component=PerfCompare&status_whiteboard=[pcf]"
                       target="_blank"
                     >
@@ -2621,7 +2645,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                 class="MuiAlert-message css-zioonp-MuiAlert-message"
               >
                 <div
-                  class="MuiTypography-root MuiTypography-body1 MuiTypography-gutterBottom MuiAlertTitle-root css-4xzt87-MuiTypography-root-MuiAlertTitle-root"
+                  class="MuiTypography-root MuiTypography-body1 MuiTypography-gutterBottom MuiAlertTitle-root css-17jxe31-MuiTypography-root-MuiAlertTitle-root"
                 >
                   How to read the results
                 </div>
@@ -2767,7 +2791,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                           </svg>
                         </span>
                         <span
-                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-uw5ul9-MuiTypography-root"
                         >
                           How to read the results
                         </span>
@@ -2796,7 +2820,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                           </svg>
                         </span>
                         <span
-                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-uw5ul9-MuiTypography-root"
                         >
                           Expand all rows
                         </span>
@@ -2849,7 +2873,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                                 aria-invalid="false"
                                 aria-label="Search by title, platform, revision or options"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-3v3un6-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_7o_"
+                                id="_r_7i_"
                                 placeholder="Filter results"
                                 type="search"
                                 value=""
@@ -3441,64 +3465,76 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
       data-testid="beta-version-compare-results"
     >
       <div
-        class="MuiGrid-root MuiGrid-direction-xs-row header-container container_f16a4r9k css-k4qgqg-MuiGrid-root"
+        class="MuiGrid-root MuiGrid-direction-xs-row header-container css-ox26gl-MuiGrid-root"
       >
         <div
-          class="MuiBox-root css-nb2z2f"
+          class="MuiBox-root css-1lar6ba"
         >
           <div
-            class="toggle-dark-mode f1y1dem6 MuiBox-root css-0"
+            class="MuiBox-root css-o55hys"
           >
             <div
-              class="MuiFormGroup-root css-1mac7pt-MuiFormGroup-root"
+              class="toggle-dark-mode f1nbk7tx MuiBox-root css-0"
             >
-              <label
-                class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementStart toggle-text css-1lhdpr4-MuiFormControlLabel-root"
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1e1gk5v-MuiSvgIcon-root"
+                data-testid="LightModeOutlinedIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 9c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3m0-2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5M2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1m18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1M11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1m0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1M5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0z"
+                />
+              </svg>
+              <span
+                class="MuiSwitch-root MuiSwitch-sizeMedium toggle-switch toggle-dark-mode css-rehya9-MuiSwitch-root"
               >
                 <span
-                  class="MuiSwitch-root MuiSwitch-sizeMedium toggle-switch toggle-dark-mode css-rehya9-MuiSwitch-root"
+                  class="MuiButtonBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary PrivateSwitchBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary css-1jkkk7l-MuiButtonBase-root-MuiSwitchBase-root-MuiSwitch-switchBase"
                 >
+                  <input
+                    aria-label="Dark mode switch"
+                    class="PrivateSwitchBase-input MuiSwitch-input css-12xagqm-MuiSwitchBase-root"
+                    name="toggle-dark-mode"
+                    role="switch"
+                    type="checkbox"
+                  />
                   <span
-                    class="MuiButtonBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary PrivateSwitchBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary css-1jkkk7l-MuiButtonBase-root-MuiSwitchBase-root-MuiSwitch-switchBase"
-                  >
-                    <input
-                      aria-label="Dark mode switch"
-                      class="PrivateSwitchBase-input MuiSwitch-input css-12xagqm-MuiSwitchBase-root"
-                      id="Dark mode"
-                      name="toggle-dark-mode"
-                      role="switch"
-                      type="checkbox"
-                    />
-                    <span
-                      class="MuiSwitch-thumb css-1mw77bv-MuiSwitch-thumb"
-                    />
-                  </span>
-                  <span
-                    class="MuiSwitch-track css-1kf3qur-MuiSwitch-track"
+                    class="MuiSwitch-thumb css-1mw77bv-MuiSwitch-thumb"
                   />
                 </span>
                 <span
-                  class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
-                >
-                  Switch to Dark mode
-                </span>
-              </label>
+                  class="MuiSwitch-track css-1kf3qur-MuiSwitch-track"
+                />
+              </span>
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-17lujp8-MuiSvgIcon-root"
+                data-testid="DarkModeOutlinedIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9.37 5.51c-.18.64-.27 1.31-.27 1.99 0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1"
+                />
+              </svg>
             </div>
           </div>
           <h2
-            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1lhc7rx-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1h6hcmt-MuiTypography-root"
           >
             PerfCompare
           </h2>
           <div
-            class="nav-links MuiBox-root css-1cuyom4"
+            class="nav-links MuiBox-root css-cmbnxi"
           >
             <div
               class="MuiBox-root css-0"
             >
               <a
                 aria-label="Docs"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://firefox-source-docs.mozilla.org/testing/perfdocs/perfcompare.html"
                 target="_blank"
                 title="View the documentation"
@@ -3519,7 +3555,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
             >
               <a
                 aria-label="Source"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://github.com/mozilla/perfcompare"
                 target="_blank"
                 title="View the source code on GitHub"
@@ -3540,7 +3576,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
             >
               <a
                 aria-label="Matrix"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://matrix.to/#/#perfcompare:mozilla.org"
                 target="_blank"
                 title="Chat with us on Matrix"
@@ -3561,7 +3597,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
             >
               <a
                 aria-label="Bugzilla"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://bugzilla.mozilla.org/enter_bug.cgi?product=Testing&component=PerfCompare&status_whiteboard=[pcf]"
                 target="_blank"
                 title="Report an issue on Bugzilla"
@@ -3581,14 +3617,14 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
         </div>
       </div>
       <section
-        class="container_f13838vn"
+        class="container_f1vob2r2"
       >
         <div
           class="MuiBox-root css-i3pbo"
         >
           <a
             aria-label="link to home"
-            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-725yfl-MuiTypography-root-MuiLink-root"
+            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-r7a3te-MuiTypography-root-MuiLink-root"
             href="/"
           >
             <div
@@ -3774,7 +3810,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                                 autocapitalize="none"
                                 autocomplete="off"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-16cokj7-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_5p_"
+                                id="_r_5j_"
                                 placeholder="Search by revision ID or author email"
                                 role="combobox"
                                 spellcheck="false"
@@ -3864,13 +3900,13 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                             class="MuiListItemText-root MuiListItemText-multiline search-revision-item-text css-14ln1j6-MuiListItemText-root"
                           >
                             <span
-                              class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-16woa5o-MuiTypography-root"
+                              class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-5xfs95-MuiTypography-root"
                             >
                               <span
-                                class="MuiTypography-root MuiTypography-body2 revision-hash css-1vhle6i-MuiTypography-root"
+                                class="MuiTypography-root MuiTypography-body2 revision-hash css-1um7p2n-MuiTypography-root"
                               >
                                 <a
-                                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                                   href="https://treeherder.mozilla.org/jobs?repo=try&revision=coconut"
                                   target="_blank"
                                   title="open treeherder view for coconut"
@@ -3902,7 +3938,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                                 </span>
                               </span>
                               <div
-                                class="MuiTypography-root MuiTypography-body2 info-caption css-191waww-MuiTypography-root"
+                                class="MuiTypography-root MuiTypography-body2 info-caption css-3ezj4g-MuiTypography-root"
                               >
                                 <div
                                   class="info-caption-item item-author"
@@ -3949,7 +3985,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                               </div>
                             </span>
                             <span
-                              class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-m0fks-MuiTypography-root"
+                              class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-1p30d0m-MuiTypography-root"
                             >
                               you've got no arms left! 
                             </span>
@@ -4101,7 +4137,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                                 autocapitalize="none"
                                 autocomplete="off"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-16cokj7-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_61_"
+                                id="_r_5r_"
                                 placeholder="Search by revision ID or author email"
                                 role="combobox"
                                 spellcheck="false"
@@ -4191,13 +4227,13 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                             class="MuiListItemText-root MuiListItemText-multiline search-revision-item-text css-14ln1j6-MuiListItemText-root"
                           >
                             <span
-                              class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-16woa5o-MuiTypography-root"
+                              class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-5xfs95-MuiTypography-root"
                             >
                               <span
-                                class="MuiTypography-root MuiTypography-body2 revision-hash css-1vhle6i-MuiTypography-root"
+                                class="MuiTypography-root MuiTypography-body2 revision-hash css-1um7p2n-MuiTypography-root"
                               >
                                 <a
-                                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                                   href="https://treeherder.mozilla.org/jobs?repo=try&revision=coconut"
                                   target="_blank"
                                   title="open treeherder view for coconut"
@@ -4229,7 +4265,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                                 </span>
                               </span>
                               <div
-                                class="MuiTypography-root MuiTypography-body2 info-caption css-191waww-MuiTypography-root"
+                                class="MuiTypography-root MuiTypography-body2 info-caption css-3ezj4g-MuiTypography-root"
                               >
                                 <div
                                   class="info-caption-item item-author"
@@ -4276,7 +4312,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                               </div>
                             </span>
                             <span
-                              class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-m0fks-MuiTypography-root"
+                              class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-1p30d0m-MuiTypography-root"
                             >
                               you've got no arms left! 
                             </span>
@@ -4393,7 +4429,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                     The Mann-Whitney comparison technique is still in the experimental stage. If you encounter any issues, have suggestions for improvements, or wish to provide feedback, please
                      
                     <a
-                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                       href="https://bugzilla.mozilla.org/enter_bug.cgi?product=Testing&component=PerfCompare&status_whiteboard=[pcf]"
                       target="_blank"
                     >
@@ -4510,7 +4546,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                 class="MuiAlert-message css-zioonp-MuiAlert-message"
               >
                 <div
-                  class="MuiTypography-root MuiTypography-body1 MuiTypography-gutterBottom MuiAlertTitle-root css-4xzt87-MuiTypography-root-MuiAlertTitle-root"
+                  class="MuiTypography-root MuiTypography-body1 MuiTypography-gutterBottom MuiAlertTitle-root css-17jxe31-MuiTypography-root-MuiAlertTitle-root"
                 >
                   How to read the results
                 </div>
@@ -4656,7 +4692,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                           </svg>
                         </span>
                         <span
-                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-uw5ul9-MuiTypography-root"
                         >
                           How to read the results
                         </span>
@@ -4685,7 +4721,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                           </svg>
                         </span>
                         <span
-                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-uw5ul9-MuiTypography-root"
                         >
                           Expand all rows
                         </span>
@@ -4738,7 +4774,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                                 aria-invalid="false"
                                 aria-label="Search by title, platform, revision or options"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-3v3un6-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_6c_"
+                                id="_r_66_"
                                 placeholder="Filter results"
                                 type="search"
                                 value=""
@@ -5330,64 +5366,76 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
       data-testid="beta-version-compare-results"
     >
       <div
-        class="MuiGrid-root MuiGrid-direction-xs-row header-container container_f16a4r9k css-k4qgqg-MuiGrid-root"
+        class="MuiGrid-root MuiGrid-direction-xs-row header-container css-ox26gl-MuiGrid-root"
       >
         <div
-          class="MuiBox-root css-nb2z2f"
+          class="MuiBox-root css-1lar6ba"
         >
           <div
-            class="toggle-dark-mode f1y1dem6 MuiBox-root css-0"
+            class="MuiBox-root css-o55hys"
           >
             <div
-              class="MuiFormGroup-root css-1mac7pt-MuiFormGroup-root"
+              class="toggle-dark-mode f1nbk7tx MuiBox-root css-0"
             >
-              <label
-                class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementStart toggle-text css-1lhdpr4-MuiFormControlLabel-root"
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1e1gk5v-MuiSvgIcon-root"
+                data-testid="LightModeOutlinedIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M12 9c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3m0-2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5M2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1m18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1M11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1m0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1M5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0z"
+                />
+              </svg>
+              <span
+                class="MuiSwitch-root MuiSwitch-sizeMedium toggle-switch toggle-dark-mode css-rehya9-MuiSwitch-root"
               >
                 <span
-                  class="MuiSwitch-root MuiSwitch-sizeMedium toggle-switch toggle-dark-mode css-rehya9-MuiSwitch-root"
+                  class="MuiButtonBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary PrivateSwitchBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary css-1jkkk7l-MuiButtonBase-root-MuiSwitchBase-root-MuiSwitch-switchBase"
                 >
+                  <input
+                    aria-label="Dark mode switch"
+                    class="PrivateSwitchBase-input MuiSwitch-input css-12xagqm-MuiSwitchBase-root"
+                    name="toggle-dark-mode"
+                    role="switch"
+                    type="checkbox"
+                  />
                   <span
-                    class="MuiButtonBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary PrivateSwitchBase-root MuiSwitch-switchBase MuiSwitch-colorPrimary css-1jkkk7l-MuiButtonBase-root-MuiSwitchBase-root-MuiSwitch-switchBase"
-                  >
-                    <input
-                      aria-label="Dark mode switch"
-                      class="PrivateSwitchBase-input MuiSwitch-input css-12xagqm-MuiSwitchBase-root"
-                      id="Dark mode"
-                      name="toggle-dark-mode"
-                      role="switch"
-                      type="checkbox"
-                    />
-                    <span
-                      class="MuiSwitch-thumb css-1mw77bv-MuiSwitch-thumb"
-                    />
-                  </span>
-                  <span
-                    class="MuiSwitch-track css-1kf3qur-MuiSwitch-track"
+                    class="MuiSwitch-thumb css-1mw77bv-MuiSwitch-thumb"
                   />
                 </span>
                 <span
-                  class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
-                >
-                  Switch to Dark mode
-                </span>
-              </label>
+                  class="MuiSwitch-track css-1kf3qur-MuiSwitch-track"
+                />
+              </span>
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-17lujp8-MuiSvgIcon-root"
+                data-testid="DarkModeOutlinedIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M9.37 5.51c-.18.64-.27 1.31-.27 1.99 0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1"
+                />
+              </svg>
             </div>
           </div>
           <h2
-            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1lhc7rx-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1h6hcmt-MuiTypography-root"
           >
             PerfCompare
           </h2>
           <div
-            class="nav-links MuiBox-root css-1cuyom4"
+            class="nav-links MuiBox-root css-cmbnxi"
           >
             <div
               class="MuiBox-root css-0"
             >
               <a
                 aria-label="Docs"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://firefox-source-docs.mozilla.org/testing/perfdocs/perfcompare.html"
                 target="_blank"
                 title="View the documentation"
@@ -5408,7 +5456,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
             >
               <a
                 aria-label="Source"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://github.com/mozilla/perfcompare"
                 target="_blank"
                 title="View the source code on GitHub"
@@ -5429,7 +5477,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
             >
               <a
                 aria-label="Matrix"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://matrix.to/#/#perfcompare:mozilla.org"
                 target="_blank"
                 title="Chat with us on Matrix"
@@ -5450,7 +5498,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
             >
               <a
                 aria-label="Bugzilla"
-                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-husciy-MuiTypography-root-MuiLink-root"
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-fzuh88-MuiTypography-root-MuiLink-root"
                 href="https://bugzilla.mozilla.org/enter_bug.cgi?product=Testing&component=PerfCompare&status_whiteboard=[pcf]"
                 target="_blank"
                 title="Report an issue on Bugzilla"
@@ -5470,14 +5518,14 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
         </div>
       </div>
       <section
-        class="container_f13838vn"
+        class="container_f1vob2r2"
       >
         <div
           class="MuiBox-root css-i3pbo"
         >
           <a
             aria-label="link to home"
-            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-725yfl-MuiTypography-root-MuiLink-root"
+            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-r7a3te-MuiTypography-root-MuiLink-root"
             href="/"
           >
             <div
@@ -5663,7 +5711,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 autocapitalize="none"
                                 autocomplete="off"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-16cokj7-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_9k_"
+                                id="_r_9e_"
                                 placeholder="Search by revision ID or author email"
                                 role="combobox"
                                 spellcheck="false"
@@ -5753,13 +5801,13 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                             class="MuiListItemText-root MuiListItemText-multiline search-revision-item-text css-14ln1j6-MuiListItemText-root"
                           >
                             <span
-                              class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-16woa5o-MuiTypography-root"
+                              class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-5xfs95-MuiTypography-root"
                             >
                               <span
-                                class="MuiTypography-root MuiTypography-body2 revision-hash css-1vhle6i-MuiTypography-root"
+                                class="MuiTypography-root MuiTypography-body2 revision-hash css-1um7p2n-MuiTypography-root"
                               >
                                 <a
-                                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                                   href="https://treeherder.mozilla.org/jobs?repo=try&revision=coconut"
                                   target="_blank"
                                   title="open treeherder view for coconut"
@@ -5791,7 +5839,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 </span>
                               </span>
                               <div
-                                class="MuiTypography-root MuiTypography-body2 info-caption css-191waww-MuiTypography-root"
+                                class="MuiTypography-root MuiTypography-body2 info-caption css-3ezj4g-MuiTypography-root"
                               >
                                 <div
                                   class="info-caption-item item-author"
@@ -5838,7 +5886,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                               </div>
                             </span>
                             <span
-                              class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-m0fks-MuiTypography-root"
+                              class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-1p30d0m-MuiTypography-root"
                             >
                               you've got no arms left! 
                             </span>
@@ -5990,7 +6038,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 autocapitalize="none"
                                 autocomplete="off"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-16cokj7-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_9s_"
+                                id="_r_9m_"
                                 placeholder="Search by revision ID or author email"
                                 role="combobox"
                                 spellcheck="false"
@@ -6080,13 +6128,13 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                             class="MuiListItemText-root MuiListItemText-multiline search-revision-item-text css-14ln1j6-MuiListItemText-root"
                           >
                             <span
-                              class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-16woa5o-MuiTypography-root"
+                              class="MuiTypography-root MuiTypography-body1 MuiTypography-noWrap MuiListItemText-primary css-5xfs95-MuiTypography-root"
                             >
                               <span
-                                class="MuiTypography-root MuiTypography-body2 revision-hash css-1vhle6i-MuiTypography-root"
+                                class="MuiTypography-root MuiTypography-body2 revision-hash css-1um7p2n-MuiTypography-root"
                               >
                                 <a
-                                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                                   href="https://treeherder.mozilla.org/jobs?repo=try&revision=coconut"
                                   target="_blank"
                                   title="open treeherder view for coconut"
@@ -6118,7 +6166,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 </span>
                               </span>
                               <div
-                                class="MuiTypography-root MuiTypography-body2 info-caption css-191waww-MuiTypography-root"
+                                class="MuiTypography-root MuiTypography-body2 info-caption css-3ezj4g-MuiTypography-root"
                               >
                                 <div
                                   class="info-caption-item item-author"
@@ -6165,7 +6213,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                               </div>
                             </span>
                             <span
-                              class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-m0fks-MuiTypography-root"
+                              class="MuiTypography-root MuiTypography-body2 MuiTypography-noWrap MuiListItemText-secondary css-1p30d0m-MuiTypography-root"
                             >
                               you've got no arms left! 
                             </span>
@@ -6287,7 +6335,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                     The Mann-Whitney comparison technique is still in the experimental stage. If you encounter any issues, have suggestions for improvements, or wish to provide feedback, please
                      
                     <a
-                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-17o977x-MuiTypography-root-MuiLink-root"
+                      class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-kkkvi8-MuiTypography-root-MuiLink-root"
                       href="https://bugzilla.mozilla.org/enter_bug.cgi?product=Testing&component=PerfCompare&status_whiteboard=[pcf]"
                       target="_blank"
                     >
@@ -6404,7 +6452,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                 class="MuiAlert-message css-zioonp-MuiAlert-message"
               >
                 <div
-                  class="MuiTypography-root MuiTypography-body1 MuiTypography-gutterBottom MuiAlertTitle-root css-4xzt87-MuiTypography-root-MuiAlertTitle-root"
+                  class="MuiTypography-root MuiTypography-body1 MuiTypography-gutterBottom MuiAlertTitle-root css-17jxe31-MuiTypography-root-MuiAlertTitle-root"
                 >
                   How to read the results
                 </div>
@@ -6550,7 +6598,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                           </svg>
                         </span>
                         <span
-                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-uw5ul9-MuiTypography-root"
                         >
                           How to read the results
                         </span>
@@ -6579,7 +6627,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                           </svg>
                         </span>
                         <span
-                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-uw5ul9-MuiTypography-root"
                         >
                           Expand all rows
                         </span>
@@ -6632,7 +6680,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 aria-invalid="false"
                                 aria-label="Search by title, platform, revision or options"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-3v3un6-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_a7_"
+                                id="_r_a1_"
                                 placeholder="Filter results"
                                 type="search"
                                 value=""
@@ -7201,7 +7249,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                             <strong>
                               <a
                                 aria-label="link to suite documentation"
-                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-iewe1i-MuiTypography-root-MuiLink-root"
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-6hhiv7-MuiTypography-root-MuiLink-root"
                                 href="https://firefox-source-docs.mozilla.org/testing/perfdocs/talos.html#a11yr"
                                 target="_blank"
                                 title="Link to suite documentation  "
@@ -7215,7 +7263,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                               class="fsudoo"
                             >
                               <a
-                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways f1l733lh css-17o977x-MuiTypography-root-MuiLink-root"
+                                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways f1l733lh css-kkkvi8-MuiTypography-root-MuiLink-root"
                                 href="https://treeherder.mozilla.org/jobs?repo=mozilla-central&revision=spam"
                                 target="_blank"
                                 title="open treeherder view for spam"
@@ -7459,7 +7507,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 data-testid="expand-revision-button"
                               >
                                 <button
-                                  aria-controls="_r_as_"
+                                  aria-controls="_r_am_"
                                   aria-expanded="false"
                                   class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-1pgb59k-MuiButtonBase-root-MuiIconButton-root"
                                   tabindex="0"
@@ -7650,7 +7698,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 data-testid="expand-revision-button"
                               >
                                 <button
-                                  aria-controls="_r_b3_"
+                                  aria-controls="_r_at_"
                                   aria-expanded="false"
                                   class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-1pgb59k-MuiButtonBase-root-MuiIconButton-root"
                                   tabindex="0"
@@ -7841,7 +7889,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 data-testid="expand-revision-button"
                               >
                                 <button
-                                  aria-controls="_r_ba_"
+                                  aria-controls="_r_b4_"
                                   aria-expanded="false"
                                   class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-1pgb59k-MuiButtonBase-root-MuiIconButton-root"
                                   tabindex="0"
@@ -8032,7 +8080,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 data-testid="expand-revision-button"
                               >
                                 <button
-                                  aria-controls="_r_bh_"
+                                  aria-controls="_r_bb_"
                                   aria-expanded="false"
                                   class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-1pgb59k-MuiButtonBase-root-MuiIconButton-root"
                                   tabindex="0"
