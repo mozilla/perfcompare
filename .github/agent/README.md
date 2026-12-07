@@ -53,15 +53,16 @@ comment still show the risk of each package.
 
 - **Apply**: the CI checks fail. The agent changes the code until they pass.
   The workflow then runs every check itself and only pushes if they all pass
-  and the change only touches allowed files (`fix-paths.mjs`): `src/`,
-  `@types/`, `webpack/` and the ESLint, TypeScript, Jest and Babel
-  configuration. Never `package.json`, the lockfile, `.github/` or
-  `.circleci/`. The agent may push at most 2 fixes to a PR
+  and the change only touches allowed files (`fix-paths.mjs`): `src/` and
+  `@types/`, without deleting or skipping tests. Never the tool configuration
+  (`webpack/`, ESLint, TypeScript, Jest, Babel), which the checks themselves
+  read, nor `package.json`, the lockfile, `.github/` or `.circleci/`. The agent may push at most 2 fixes to a PR
   (`MAX_FIX_ATTEMPTS`).
 - **Propose**: the browser tests fail, or the CI checks still fail after 2
   fixes. The agent explains the cause and changes the code to fix it, and the
   comment shows the diff and whether the checks pass with it. Nothing is
-  pushed. A proposal may also change the browser tests in `e2e/`.
+  pushed. A proposal may also change the tool configuration and the browser
+  tests in `e2e/`.
 
 The instructions are in `.github/agent/dependency-pr-review.md`. The agent can
 edit only the allowed files, run only the project's npm scripts, `git diff`,

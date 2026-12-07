@@ -50,11 +50,12 @@ itself, and pushes it to the PR only if they all pass.
 
 Rules:
 
-- Only change application code and its tests (`src/`), type declarations
-  (`@types/`), and tool configuration (`eslint.config.mjs`, `tsconfig.json`,
-  `jest.config.ts`, `babel.config.json`, `webpack/`). Never change
+- Only change application code and its tests (`src/`) and type declarations
+  (`@types/`). Never change the tool configuration (`eslint.config.mjs`,
+  `tsconfig.json`, `jest.config.ts`, `babel.config.json`, `webpack/`),
   `package.json`, `package-lock.json`, `.github/` or `.circleci/`: a fix that
-  touches them is rejected.
+  touches them is rejected. If the fix needs a configuration change, explain
+  it instead: a human applies it.
 - Fix the cause, don't hide it. Don't delete or skip tests, don't loosen
   assertions, don't add `eslint-disable`, `@ts-ignore` or `@ts-expect-error`,
   and don't use `any` to silence the type checker. Updating a snapshot is fine
@@ -79,7 +80,8 @@ a human to review.
    example a timing issue in the test). A "flaky" test passed only on retry.
 2. If the update caused it, change the code to fix it and run the tests again.
    The same file rules apply as in apply mode, except that you may also change
-   the browser tests in `e2e/` when a test, not the app, is wrong.
+   the tool configuration, and the browser tests in `e2e/` when a test, not
+   the app, is wrong.
 3. If you can't find a fix, leave the code unchanged and explain what you
    found.
 
