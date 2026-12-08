@@ -6,6 +6,7 @@ describe('isProfilingRun', () => {
     'etw-profile fission webrender',
     'fission perf-profile webrender',
     'fission samply-profile webrender',
+    'fission simpleperf webrender',
   ])('detects "%s"', (extra_options) => {
     expect(isProfilingRun({ extra_options })).toBe(true);
   });
