@@ -181,6 +181,7 @@ export const Strings = {
       // e.g. "1 row hidden by filters" / "3 rows hidden by filters"
       summary: (count: number) =>
         `${count} ${count === 1 ? 'row' : 'rows'} hidden by filters`,
+      profilingRuns: 'Profiling runs',
     },
     comparisonRevisionDropdown: {
       allRevisions: {

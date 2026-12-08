@@ -912,6 +912,38 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
                           Expand all rows
                         </span>
                       </label>
+                      <label
+                        aria-label="Exclude runs made with a profiler enabled: its overhead skews their results"
+                        class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd css-1bsjtco-MuiFormControlLabel-root"
+                        data-mui-internal-clone-element="true"
+                      >
+                        <span
+                          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall css-1nff2up-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
+                        >
+                          <input
+                            checked=""
+                            class="PrivateSwitchBase-input css-12xagqm-MuiSwitchBase-root"
+                            data-indeterminate="false"
+                            type="checkbox"
+                          />
+                          <svg
+                            aria-hidden="true"
+                            class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-54rgmy-MuiSvgIcon-root"
+                            data-testid="CheckBoxIcon"
+                            focusable="false"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                            />
+                          </svg>
+                        </span>
+                        <span
+                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+                        >
+                          Hide profiling runs
+                        </span>
+                      </label>
                     </div>
                   </div>
                   <div
@@ -960,7 +992,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner fo
                                 aria-invalid="false"
                                 aria-label="Search by title, platform, revision or options"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-3v3un6-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_8r_"
+                                id="_r_8u_"
                                 placeholder="Filter results"
                                 type="search"
                                 value=""
@@ -1885,7 +1917,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                                 autocapitalize="none"
                                 autocomplete="off"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-16cokj7-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_75_"
+                                id="_r_76_"
                                 placeholder="Search by revision ID or author email"
                                 role="combobox"
                                 spellcheck="false"
@@ -2212,7 +2244,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                                 autocapitalize="none"
                                 autocomplete="off"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-16cokj7-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_7d_"
+                                id="_r_7e_"
                                 placeholder="Search by revision ID or author email"
                                 role="combobox"
                                 spellcheck="false"
@@ -2801,6 +2833,38 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                           Expand all rows
                         </span>
                       </label>
+                      <label
+                        aria-label="Exclude runs made with a profiler enabled: its overhead skews their results"
+                        class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd css-1bsjtco-MuiFormControlLabel-root"
+                        data-mui-internal-clone-element="true"
+                      >
+                        <span
+                          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall css-1nff2up-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
+                        >
+                          <input
+                            checked=""
+                            class="PrivateSwitchBase-input css-12xagqm-MuiSwitchBase-root"
+                            data-indeterminate="false"
+                            type="checkbox"
+                          />
+                          <svg
+                            aria-hidden="true"
+                            class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-54rgmy-MuiSvgIcon-root"
+                            data-testid="CheckBoxIcon"
+                            focusable="false"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                            />
+                          </svg>
+                        </span>
+                        <span
+                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+                        >
+                          Hide profiling runs
+                        </span>
+                      </label>
                     </div>
                   </div>
                   <div
@@ -2849,7 +2913,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                                 aria-invalid="false"
                                 aria-label="Search by title, platform, revision or options"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-3v3un6-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_7o_"
+                                id="_r_7q_"
                                 placeholder="Filter results"
                                 type="search"
                                 value=""
@@ -4690,6 +4754,38 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                           Expand all rows
                         </span>
                       </label>
+                      <label
+                        aria-label="Exclude runs made with a profiler enabled: its overhead skews their results"
+                        class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd css-1bsjtco-MuiFormControlLabel-root"
+                        data-mui-internal-clone-element="true"
+                      >
+                        <span
+                          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall css-1nff2up-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
+                        >
+                          <input
+                            checked=""
+                            class="PrivateSwitchBase-input css-12xagqm-MuiSwitchBase-root"
+                            data-indeterminate="false"
+                            type="checkbox"
+                          />
+                          <svg
+                            aria-hidden="true"
+                            class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-54rgmy-MuiSvgIcon-root"
+                            data-testid="CheckBoxIcon"
+                            focusable="false"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                            />
+                          </svg>
+                        </span>
+                        <span
+                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+                        >
+                          Hide profiling runs
+                        </span>
+                      </label>
                     </div>
                   </div>
                   <div
@@ -4738,7 +4834,7 @@ exports[`App CompareResults or CompareOverTime loader Should display a banner wh
                                 aria-invalid="false"
                                 aria-label="Search by title, platform, revision or options"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-3v3un6-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_6c_"
+                                id="_r_6d_"
                                 placeholder="Filter results"
                                 type="search"
                                 value=""
@@ -5663,7 +5759,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 autocapitalize="none"
                                 autocomplete="off"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-16cokj7-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_9k_"
+                                id="_r_9n_"
                                 placeholder="Search by revision ID or author email"
                                 role="combobox"
                                 spellcheck="false"
@@ -5990,7 +6086,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 autocapitalize="none"
                                 autocomplete="off"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-16cokj7-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_9s_"
+                                id="_r_9v_"
                                 placeholder="Search by revision ID or author email"
                                 role="combobox"
                                 spellcheck="false"
@@ -6584,6 +6680,38 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                           Expand all rows
                         </span>
                       </label>
+                      <label
+                        aria-label="Exclude runs made with a profiler enabled: its overhead skews their results"
+                        class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd css-1bsjtco-MuiFormControlLabel-root"
+                        data-mui-internal-clone-element="true"
+                      >
+                        <span
+                          class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall css-1nff2up-MuiButtonBase-root-MuiSwitchBase-root-MuiCheckbox-root"
+                        >
+                          <input
+                            checked=""
+                            class="PrivateSwitchBase-input css-12xagqm-MuiSwitchBase-root"
+                            data-indeterminate="false"
+                            type="checkbox"
+                          />
+                          <svg
+                            aria-hidden="true"
+                            class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-54rgmy-MuiSvgIcon-root"
+                            data-testid="CheckBoxIcon"
+                            focusable="false"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                            />
+                          </svg>
+                        </span>
+                        <span
+                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+                        >
+                          Hide profiling runs
+                        </span>
+                      </label>
                     </div>
                   </div>
                   <div
@@ -6632,7 +6760,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 aria-invalid="false"
                                 aria-label="Search by title, platform, revision or options"
                                 class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-3v3un6-MuiInputBase-input-MuiOutlinedInput-input"
-                                id="_r_a7_"
+                                id="_r_ab_"
                                 placeholder="Filter results"
                                 type="search"
                                 value=""
@@ -7459,7 +7587,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 data-testid="expand-revision-button"
                               >
                                 <button
-                                  aria-controls="_r_as_"
+                                  aria-controls="_r_b0_"
                                   aria-expanded="false"
                                   class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-1pgb59k-MuiButtonBase-root-MuiIconButton-root"
                                   tabindex="0"
@@ -7650,7 +7778,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 data-testid="expand-revision-button"
                               >
                                 <button
-                                  aria-controls="_r_b3_"
+                                  aria-controls="_r_b7_"
                                   aria-expanded="false"
                                   class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-1pgb59k-MuiButtonBase-root-MuiIconButton-root"
                                   tabindex="0"
@@ -7841,7 +7969,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 data-testid="expand-revision-button"
                               >
                                 <button
-                                  aria-controls="_r_ba_"
+                                  aria-controls="_r_be_"
                                   aria-expanded="false"
                                   class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-1pgb59k-MuiButtonBase-root-MuiIconButton-root"
                                   tabindex="0"
@@ -8032,7 +8160,7 @@ exports[`App CompareResults or CompareOverTime loader Should only list the faile
                                 data-testid="expand-revision-button"
                               >
                                 <button
-                                  aria-controls="_r_bh_"
+                                  aria-controls="_r_bl_"
                                   aria-expanded="false"
                                   class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorPrimary MuiIconButton-sizeSmall css-1pgb59k-MuiButtonBase-root-MuiIconButton-root"
                                   tabindex="0"
