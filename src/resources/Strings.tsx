@@ -160,6 +160,10 @@ export const Strings = {
       lower: 'Lower is better',
       higher: 'Higher is better',
     },
+    alertSummaryBadge: {
+      label: (summaryId: number) => `#${summaryId}`,
+      ariaLabel: (summaryId: number) => `Perfherder alert summary ${summaryId}`,
+    },
     expandableRow: {
       title: {
         expand: 'expand this row',

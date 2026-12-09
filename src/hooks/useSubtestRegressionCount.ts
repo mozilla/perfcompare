@@ -13,6 +13,7 @@ import type { TestVersion, TimeRange } from '../types/types';
 type SubtestCounts = {
   regressionCount: number;
   improvementCount: number;
+  alertCount: number;
 };
 
 // For a single result row that has subtests, fetch those subtests from the
@@ -97,11 +98,13 @@ export function useSubtestRegressionCount({
         if (cancelled) return;
         let regressionCount = 0;
         let improvementCount = 0;
+        let alertCount = 0;
         for (const subtestResult of subtestResults) {
           if (strategy.isRegression(subtestResult)) regressionCount++;
           else if (strategy.isImprovement(subtestResult)) improvementCount++;
+          if (subtestResult.alerts?.length) alertCount++;
         }
-        setCounts({ regressionCount, improvementCount });
+        setCounts({ regressionCount, improvementCount, alertCount });
         setIsLoading(false);
       })
       .catch(() => {

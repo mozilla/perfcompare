@@ -713,3 +713,217 @@ describe('Subtest link for the over time view', () => {
     expect(url.searchParams.get('numberOfDataPoints')).toBe('25');
   });
 });
+
+describe('Subtest alert pill', () => {
+  function renderWithCounts(counts: Record<string, number>) {
+    mockUseSubtestRegressionCount.mockReturnValue({
+      counts: { regressionCount: 0, improvementCount: 0, ...counts },
+      isLoading: false,
+    });
+    const {
+      testCompareData: [rowData],
+    } = getTestData();
+
+    renderWithRoute(
+      <RevisionRow
+        result={rowData}
+        view={compareView}
+        gridTemplateColumns='none'
+        replicates={false}
+        testVersion='mann-whitney-u'
+        expandAll={false}
+      />,
+    );
+  }
+
+  it.each([
+    { count: 1, label: '1 subtest alert' },
+    { count: 9, label: '9 subtest alerts' },
+  ])('displays "$label" for alertCount $count', async ({ count, label }) => {
+    renderWithCounts({ alertCount: count });
+
+    expect(await screen.findByText(label)).toBeInTheDocument();
+  });
+
+  it('shows no alert pill when no subtest alerted', async () => {
+    renderWithCounts({ alertCount: 0, regressionCount: 2 });
+
+    expect(
+      await screen.findByText('2 subtest regressions'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/subtest alert/)).not.toBeInTheDocument();
+  });
+
+  it('renders to the left of the regression and improvement pills', async () => {
+    renderWithCounts({
+      regressionCount: 2,
+      improvementCount: 1,
+      alertCount: 3,
+    });
+
+    const pills = await screen.findAllByRole('link', { name: /subtest/ });
+    expect(pills.map((pill) => pill.textContent)).toEqual([
+      '3 subtest alerts',
+      '2 subtest regressions',
+      '1 subtest improvement',
+    ]);
+  });
+
+  it('uses the themed alert colour, not an unresolved token', async () => {
+    renderWithCounts({ alertCount: 1 });
+
+    const pill = await screen.findByText('1 subtest alert');
+    // Colors.Background600. A mistyped theme path ('status.alerts') renders
+    // rgba(0, 0, 0, 0) rather than throwing, so assert the exact value.
+    expect(getComputedStyle(pill).backgroundColor).toBe('rgb(255, 244, 217)');
+  });
+});
+
+describe('Alert summary id pill', () => {
+  function renderWithAlerts(alerts: CompareResultsItem['alerts']) {
+    const {
+      testCompareData: [rowData],
+    } = getTestData();
+
+    renderWithRoute(
+      <RevisionRow
+        result={{ ...rowData, alerts }}
+        view={compareView}
+        gridTemplateColumns='none'
+        replicates={false}
+        testVersion='student-t'
+        expandAll={false}
+      />,
+    );
+  }
+
+  it.each([
+    ['absent', undefined],
+    ['null', null],
+    ['empty', []],
+  ])('renders nothing when alerts are %s', async (_label, alerts) => {
+    renderWithAlerts(alerts);
+
+    expect(await screen.findByRole('row')).toBeInTheDocument();
+    expect(screen.queryByTestId('alert-summary-badge')).not.toBeInTheDocument();
+  });
+
+  it('renders no stray "0" when a row has an empty alerts array', async () => {
+    // `{alerts?.length && ...}` would render the 0 as text. Most rows come
+    // back from Treeherder with alerts: [], so this hit nearly every row.
+    mockUseSubtestRegressionCount.mockReturnValue({
+      counts: null,
+      isLoading: false,
+    });
+    renderWithAlerts([]);
+
+    const row = await screen.findByRole('row');
+    // A regex over textContent is no good here: the stray 0 lands next to the
+    // run counts as "B:3N:30". Look for bare text children of the row instead.
+    const strayText = [...row.childNodes].filter(
+      (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+    );
+    expect(strayText).toEqual([]);
+  });
+
+  it('renders in the bottom strip, not inside a cell', async () => {
+    renderWithAlerts([{ id: 227893, summary_id: 49145 }]);
+
+    const badge = await screen.findByTestId('alert-summary-badge');
+    expect(badge).toHaveTextContent('#49145');
+    expect(badge.closest('[role="cell"]')).toBeNull();
+    const strip = badge.closest('div')?.parentElement as HTMLElement;
+    expect(getComputedStyle(strip).gridColumn).toBe('1 / -2');
+    // Grey, like AgreementChip's neutral state — not the red/green pills.
+    expect(getComputedStyle(badge).backgroundColor).toBe('rgba(0, 0, 0, 0.04)');
+  });
+
+  it('shares the strip with the subtest pills, sitting left of them', async () => {
+    mockUseSubtestRegressionCount.mockReturnValue({
+      counts: { regressionCount: 2, improvementCount: 0, alertCount: 0 },
+      isLoading: false,
+    });
+    renderWithAlerts([{ id: 227893, summary_id: 49145 }]);
+
+    const badge = await screen.findByTestId('alert-summary-badge');
+    const regression = await screen.findByText('2 subtest regressions');
+    // Same strip.
+    const strip = badge.closest('div')?.parentElement;
+    expect(strip?.contains(regression)).toBe(true);
+    // An auto end-margin keeps the ids left of the right-aligned pills.
+    const group = badge.parentElement as HTMLElement;
+    expect(getComputedStyle(group).marginInlineEnd).toBe('auto');
+    // Indented to line up under the platform name.
+    expect(getComputedStyle(group).marginInlineStart).toBe('27px');
+  });
+
+  it('spans the expand cell over both rows so the background does not leak', async () => {
+    mockUseSubtestRegressionCount.mockReturnValue({
+      counts: null,
+      isLoading: false,
+    });
+    renderWithAlerts([{ id: 227893, summary_id: 49145 }]);
+
+    // The last cell paints background.default; without the span, row 2's last
+    // column is unpainted and the row background shows through.
+    const expandCell = (
+      await screen.findByTestId('expand-revision-button')
+    ).closest('[role="cell"]') as HTMLElement;
+    expect(getComputedStyle(expandCell).gridRow).toBe('span 2');
+  });
+
+  it('renders the strip for an alert-only row with no subtest counts', async () => {
+    mockUseSubtestRegressionCount.mockReturnValue({
+      counts: null,
+      isLoading: false,
+    });
+    renderWithAlerts([{ id: 227893, summary_id: 49145 }]);
+
+    expect(await screen.findByTestId('alert-summary-badge')).toHaveTextContent(
+      '#49145',
+    );
+  });
+
+  it('links to the alert summary on Perfherder', async () => {
+    renderWithAlerts([{ id: 227893, summary_id: 49145 }]);
+
+    const badge = await screen.findByTestId('alert-summary-badge');
+    expect(badge).toHaveAttribute(
+      'href',
+      'https://treeherder.mozilla.org/perfherder/alerts?id=49145',
+    );
+    expect(badge).toHaveAttribute('target', '_blank');
+    // noreferrer also implies noopener, so the new tab can't reach us.
+    expect(badge).toHaveAttribute('rel', 'noreferrer');
+  });
+
+  it('deduplicates alerts sharing a summary', async () => {
+    renderWithAlerts([
+      { id: 278934, summary_id: 54799 },
+      { id: 279308, summary_id: 54799 },
+    ]);
+
+    expect(await screen.findAllByTestId('alert-summary-badge')).toHaveLength(1);
+  });
+
+  it('renders one id per distinct summary', async () => {
+    renderWithAlerts([
+      { id: 1, summary_id: 49145 },
+      { id: 2, summary_id: 54799 },
+    ]);
+
+    const badges = await screen.findAllByTestId('alert-summary-badge');
+    expect(badges.map((badge) => badge.textContent)).toEqual([
+      '#49145',
+      '#54799',
+    ]);
+  });
+
+  it('gives the id an accessible name', async () => {
+    renderWithAlerts([{ id: 227893, summary_id: 49145 }]);
+
+    expect(
+      await screen.findByLabelText('Perfherder alert summary 49145'),
+    ).toBeInTheDocument();
+  });
+});
