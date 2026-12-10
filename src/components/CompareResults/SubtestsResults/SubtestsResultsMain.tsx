@@ -1,6 +1,12 @@
-import { Suspense } from 'react';
+import { Suspense, useState } from 'react';
 
-import { Grid, Skeleton, Stack } from '@mui/material';
+import {
+  Checkbox,
+  FormControlLabel,
+  Grid,
+  Skeleton,
+  Stack,
+} from '@mui/material';
 import { Container } from '@mui/system';
 import { useLoaderData, Await } from 'react-router';
 import { style } from 'typestyle';
@@ -48,6 +54,9 @@ function SubtestsResultsHeader({
   initialSearchTerm,
   onSearchTermChange,
 }: SubtestsResultsHeaderProps) {
+  // TODO: not wired to anything yet — the checkbox toggles but doesn't filter.
+  const [showAlertingTests, setShowAlertingTests] = useState(false);
+
   if (!loadedResults.length) return null;
 
   const subtestsHeader: SubtestsRevisionsHeader = {
@@ -81,6 +90,18 @@ function SubtestsResultsHeader({
             defaultValue={initialSearchTerm}
             onChange={onSearchTermChange}
             strings={Strings.components.subtestsSearchResultsInput}
+          />
+        </Grid>
+        <Grid size='auto' sx={{ whiteSpace: 'nowrap' }}>
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={showAlertingTests}
+                onChange={(e) => setShowAlertingTests(e.target.checked)}
+                size='small'
+              />
+            }
+            label='Show Alerting Tests'
           />
         </Grid>
         <Grid size='auto'>
@@ -177,6 +198,12 @@ function SubtestsResultsMain({ view }: SubtestsResultsMainProps) {
                     defaultValue={initialSearchTerm}
                     onChange={onSearchTermChange}
                     strings={Strings.components.subtestsSearchResultsInput}
+                  />
+                </Grid>
+                <Grid size='auto' sx={{ whiteSpace: 'nowrap' }}>
+                  <FormControlLabel
+                    control={<Checkbox disabled size='small' />}
+                    label='Show Alerting Tests'
                   />
                 </Grid>
                 <Grid size='auto'>

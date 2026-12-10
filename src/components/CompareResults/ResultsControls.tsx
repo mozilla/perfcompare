@@ -57,6 +57,9 @@ export default function ResultsControls({
     dispatch(updateShowHowToRead(checked));
   };
 
+  // TODO: not wired to anything yet — the checkbox toggles but doesn't filter.
+  const [showAlertingTests, setShowAlertingTests] = useState(false);
+
   // Framework changes are staged locally and committed when the menu closes,
   // so selecting several frameworks results in a single results reload.
   const [draftFrameworkSelection, setDraftFrameworkSelection] =
@@ -97,6 +100,16 @@ export default function ResultsControls({
             whiteSpace: 'nowrap',
           }}
         >
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={showAlertingTests}
+                onChange={(e) => setShowAlertingTests(e.target.checked)}
+                size='small'
+              />
+            }
+            label='Show Alerting Tests'
+          />
           <Tooltip title='Show the "How to read the results" guide above the table'>
             <FormControlLabel
               control={
