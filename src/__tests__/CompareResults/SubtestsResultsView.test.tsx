@@ -955,3 +955,51 @@ describe('cookie persistence vs. shareable URLs (subtests)', () => {
     expect(params.get('filter_status')).toBe('regression');
   });
 });
+
+describe('Show Alerting Tests in the subtests view', () => {
+  const SEARCH =
+    '?baseRev=f49863193c13c1def4db2dd3ea9c5d6bd9d517a7&baseRepo=mozilla-central&newRev=2cb6128d7dca8c9a9266b3505d64d55ac1bcc8a8&newRepo=mozilla-central&framework=1&baseParentSignature=4774487&newParentSignature=4774487';
+
+  // Only the first subtest alerts, and on summary 49145.
+  function dataWithOneAlertingSubtest() {
+    const { subtestsResult } = getTestData();
+    const [first, ...rest] = subtestsResult;
+    return [
+      { ...first, alerts: [{ id: 227893, summary_id: 49145 }] },
+      ...rest.map((row) => ({ ...row, alerts: [] })),
+    ];
+  }
+
+  function render(search = SEARCH) {
+    setup({
+      element: (
+        <SubtestsResultsView title={Strings.metaData.pageTitle.subtests} />
+      ),
+      route: '/subtests-compare-results/',
+      search,
+      subtestsResult: dataWithOneAlertingSubtest(),
+    });
+  }
+
+  // The filter itself is covered on the results page and in alertFilter.test.ts;
+  // these two only check this page's own wiring of the shared hook.
+  it('is not offered without a usable id in the URL', async () => {
+    render();
+    await screen.findByText('dhtml.html');
+
+    expect(
+      screen.queryByRole('checkbox', { name: 'Show Alerting Tests' }),
+    ).not.toBeInTheDocument();
+    expect(summarizeVisibleRows().length).toBeGreaterThan(1);
+  });
+
+  it('starts checked and narrowed when the URL names a summary', async () => {
+    render(`${SEARCH}&alertSummaryId=49145`);
+    await screen.findByText('dhtml.html');
+
+    expect(
+      screen.getByRole('checkbox', { name: 'Show Alerting Tests' }),
+    ).toBeChecked();
+    expect(summarizeVisibleRows()).toHaveLength(1);
+  });
+});

@@ -55,7 +55,6 @@ export type SubtestsRevisionsHeader = {
   lower_is_better: boolean | null;
 };
 
-
 export type ResultAlert = {
   id: number;
   summary_id: number;

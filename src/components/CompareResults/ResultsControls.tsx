@@ -33,11 +33,14 @@ interface Props {
   resultsPromise: Promise<CombinedResultsItemType[][]>;
   expandAll: boolean;
   hideProfiling: boolean;
+  showAlertingTests: boolean;
+  alertSummaryIdInUrl: boolean;
   onSearchTermChange: (searchTerm: string) => unknown;
   onFrameworkChange: (selection: Framework['id'][]) => unknown;
   onTestVersionChange: (testType: TestVersion) => void;
   onExpandAllChange: (checked: boolean) => void;
   onHideProfilingChange: (checked: boolean) => void;
+  onShowAlertingTestsChange: (checked: boolean) => void;
 }
 export default function ResultsControls({
   initialSearchTerm,
@@ -46,11 +49,14 @@ export default function ResultsControls({
   resultsPromise,
   expandAll,
   hideProfiling,
+  showAlertingTests,
+  alertSummaryIdInUrl,
   onSearchTermChange,
   onFrameworkChange,
   onTestVersionChange,
   onExpandAllChange,
   onHideProfilingChange,
+  onShowAlertingTestsChange,
 }: Props) {
   const mode = useAppSelector((state) => state.theme.mode);
   const dispatch = useAppDispatch();
@@ -60,9 +66,6 @@ export default function ResultsControls({
   const onShowHowToReadChange = (checked: boolean) => {
     dispatch(updateShowHowToRead(checked));
   };
-
-  // TODO: not wired to anything yet — the checkbox toggles but doesn't filter.
-  const [showAlertingTests, setShowAlertingTests] = useState(false);
 
   // Framework changes are staged locally and committed when the menu closes,
   // so selecting several frameworks results in a single results reload.
@@ -104,16 +107,18 @@ export default function ResultsControls({
             whiteSpace: 'nowrap',
           }}
         >
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={showAlertingTests}
-                onChange={(e) => setShowAlertingTests(e.target.checked)}
-                size='small'
-              />
-            }
-            label='Show Alerting Tests'
-          />
+          {alertSummaryIdInUrl && (
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={showAlertingTests}
+                  onChange={(e) => onShowAlertingTestsChange(e.target.checked)}
+                  size='small'
+                />
+              }
+              label='Show Alerting Tests'
+            />
+          )}
           <Tooltip title='Show the "How to read the results" guide above the table'>
             <FormControlLabel
               control={
