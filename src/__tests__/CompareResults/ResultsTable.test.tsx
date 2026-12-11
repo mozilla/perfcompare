@@ -1931,3 +1931,88 @@ describe('Cross-platform link', () => {
     expect(links[1]).toHaveAttribute('href', links[0].getAttribute('href'));
   });
 });
+
+describe('Show Alerting Tests', () => {
+  // Only the first fixture row alerts, and on summary 49145.
+  function dataWithOneAlertingRow() {
+    const { testCompareData } = getTestData();
+    const [first, ...rest] = testCompareData;
+    return [
+      { ...first, alerts: [{ id: 227893, summary_id: 49145 }] },
+      ...rest.map((row) => ({ ...row, alerts: [] })),
+    ];
+  }
+
+  function checkbox() {
+    return screen.getByRole('checkbox', { name: 'Show Alerting Tests' });
+  }
+
+  function dataRows() {
+    return summarizeVisibleRows().filter((line) => line.startsWith('  - '));
+  }
+
+  // parseAlertSummaryId's own edge cases are covered in alertFilter.test.ts;
+  // this only checks the wiring, that an unusable id offers no control.
+  it('is not offered without a usable id in the URL', async () => {
+    setupAndRenderAsPageLoad(dataWithOneAlertingRow(), 'alertSummaryId=abc');
+    await screen.findAllByRole('rowgroup');
+
+    expect(
+      screen.queryByRole('checkbox', { name: 'Show Alerting Tests' }),
+    ).not.toBeInTheDocument();
+    expect(dataRows().length).toBeGreaterThan(1);
+    expect(
+      screen.queryByTestId('filtered-rows-notice'),
+    ).not.toBeInTheDocument();
+  });
+
+  it('starts checked and narrowed when the URL names a summary', async () => {
+    setupAndRenderAsPageLoad(dataWithOneAlertingRow(), 'alertSummaryId=49145');
+    await screen.findAllByRole('rowgroup');
+
+    expect(checkbox()).toBeChecked();
+    expect(dataRows()).toHaveLength(1);
+  });
+
+  it('narrows to that summary, not merely to rows that alerted', async () => {
+    // The row alerts, but on 49145 — not the 99999 the URL names.
+    setupAndRenderAsPageLoad(dataWithOneAlertingRow(), 'alertSummaryId=99999');
+
+    expect(await screen.findByText(/No results found/i)).toBeInTheDocument();
+    expect(checkbox()).toBeChecked();
+  });
+
+  it('unticks and reticks, restoring the rows, the id and the URL', async () => {
+    setupAndRenderAsPageLoad(dataWithOneAlertingRow(), 'alertSummaryId=49145');
+    await screen.findAllByRole('rowgroup');
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+
+    await user.click(checkbox());
+    await waitFor(() => expect(dataRows().length).toBeGreaterThan(1));
+    expect(
+      new URLSearchParams(window.location.search).has('alertSummaryId'),
+    ).toBe(false);
+    // Still offered, so the filter can be switched back on.
+    expect(checkbox()).toBeInTheDocument();
+
+    await user.click(checkbox());
+    await waitFor(() => expect(dataRows()).toHaveLength(1));
+    expect(
+      new URLSearchParams(window.location.search).get('alertSummaryId'),
+    ).toBe('49145');
+  });
+
+  it('names the summary in the in-table notice, with a Perfherder link', async () => {
+    setupAndRenderAsPageLoad(dataWithOneAlertingRow(), 'alertSummaryId=49145');
+    await screen.findAllByRole('rowgroup');
+
+    const notice = screen.getByTestId('filtered-rows-notice');
+    expect(notice).toHaveTextContent(
+      'Showing only the tests in Perfherder alert summary 49145.',
+    );
+    expect(within(notice).getByRole('link')).toHaveAttribute(
+      'href',
+      'https://treeherder.mozilla.org/perfherder/alerts?id=49145',
+    );
+  });
+});

@@ -13,6 +13,7 @@ import { MANN_WHITNEY_U } from '../../common/constants';
 import useInitializeTableStateFromCookies from '../../hooks/useInitializeTableStateFromCookies';
 import useSearchTermParam from '../../hooks/useSearchTermParam';
 import useSeededAdvancedColumns from '../../hooks/useSeededAdvancedColumns';
+import useShowAlertingTestsParam from '../../hooks/useShowAlertingTestsParam';
 import useTableFilters from '../../hooks/useTableFilters';
 import useTableSort from '../../hooks/useTableSort';
 import { Framework, TestVersion } from '../../types/types';
@@ -73,6 +74,12 @@ export default function ResultsTable() {
     testVersion ?? MANN_WHITNEY_U,
   );
   const [expandAll, setExpandAll] = useState(false);
+  const {
+    showAlertingTests,
+    alertSummaryId,
+    alertSummaryIdInUrl,
+    onShowAlertingTestsChange,
+  } = useShowAlertingTestsParam();
 
   // These writers build from the *live* URL (currentUrlParams) rather than a
   // render-time snapshot, so they preserve params written out-of-band — most
@@ -116,10 +123,13 @@ export default function ResultsTable() {
           testType={testVersionVal}
           resultsPromise={resultsPromise}
           expandAll={expandAll}
+          showAlertingTests={showAlertingTests}
+          alertSummaryIdInUrl={alertSummaryIdInUrl}
           onSearchTermChange={onSearchTermChange}
           onFrameworkChange={onFrameworkChange}
           onTestVersionChange={onTestVersionChange}
           onExpandAllChange={setExpandAll}
+          onShowAlertingTestsChange={onShowAlertingTestsChange}
         />
         <TableHeader
           columnsConfiguration={columnsConfig}
@@ -163,6 +173,8 @@ export default function ResultsTable() {
               sortDirection={sortDirection}
               testVersion={testVersion ?? MANN_WHITNEY_U}
               expandAll={expandAll}
+              showAlertingTests={showAlertingTests}
+              alertSummaryId={alertSummaryId}
             />
           )}
         </Await>

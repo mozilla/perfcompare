@@ -185,6 +185,9 @@ export const Strings = {
       // e.g. "1 row hidden by filters" / "3 rows hidden by filters"
       summary: (count: number) =>
         `${count} ${count === 1 ? 'row' : 'rows'} hidden by filters`,
+      alertSummary: (alertSummaryId: number) =>
+        `Showing only the tests in Perfherder alert summary ${alertSummaryId}.`,
+      alertSummaryLink: 'View the alert in Perfherder',
     },
     comparisonRevisionDropdown: {
       allRevisions: {

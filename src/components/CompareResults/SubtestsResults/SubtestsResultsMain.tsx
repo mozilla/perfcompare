@@ -1,4 +1,4 @@
-import { Suspense, useState } from 'react';
+import { Suspense } from 'react';
 
 import {
   Checkbox,
@@ -27,6 +27,7 @@ import {
 } from '../../../common/constants';
 import { useAppSelector } from '../../../hooks/app';
 import useSearchTermParam from '../../../hooks/useSearchTermParam';
+import useShowAlertingTestsParam from '../../../hooks/useShowAlertingTestsParam';
 import { Strings } from '../../../resources/Strings';
 import { Colors, Spacing } from '../../../styles';
 import type {
@@ -45,18 +46,21 @@ type SubtestsResultsHeaderProps = {
   loadedResults: CompareResultsItem[];
   view: typeof subtestsView | typeof subtestsOverTimeView;
   initialSearchTerm: string;
+  showAlertingTests: boolean;
+  alertSummaryIdInUrl: boolean;
   onSearchTermChange: (term: string) => void;
+  onShowAlertingTestsChange: (checked: boolean) => void;
 };
 
 function SubtestsResultsHeader({
   loadedResults,
   view,
   initialSearchTerm,
+  showAlertingTests,
+  alertSummaryIdInUrl,
   onSearchTermChange,
+  onShowAlertingTestsChange,
 }: SubtestsResultsHeaderProps) {
-  // TODO: not wired to anything yet — the checkbox toggles but doesn't filter.
-  const [showAlertingTests, setShowAlertingTests] = useState(false);
-
   if (!loadedResults.length) return null;
 
   const subtestsHeader: SubtestsRevisionsHeader = {
@@ -92,18 +96,20 @@ function SubtestsResultsHeader({
             strings={Strings.components.subtestsSearchResultsInput}
           />
         </Grid>
-        <Grid size='auto' sx={{ whiteSpace: 'nowrap' }}>
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={showAlertingTests}
-                onChange={(e) => setShowAlertingTests(e.target.checked)}
-                size='small'
-              />
-            }
-            label='Show Alerting Tests'
-          />
-        </Grid>
+        {alertSummaryIdInUrl && (
+          <Grid size='auto' sx={{ whiteSpace: 'nowrap' }}>
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={showAlertingTests}
+                  onChange={(e) => onShowAlertingTestsChange(e.target.checked)}
+                  size='small'
+                />
+              }
+              label='Show Alerting Tests'
+            />
+          </Grid>
+        )}
         <Grid size='auto'>
           <DownloadButton resultsPromise={[loadedResults]} />
         </Grid>
@@ -131,6 +137,12 @@ function SubtestsResultsMain({ view }: SubtestsResultsMainProps) {
 
   const { initialSearchTerm, searchTerm, onSearchTermChange } =
     useSearchTermParam();
+  const {
+    showAlertingTests,
+    alertSummaryId,
+    alertSummaryIdInUrl,
+    onShowAlertingTestsChange,
+  } = useShowAlertingTestsParam();
 
   const themeColor100 =
     themeMode === 'light' ? Colors.Background300 : Colors.Background100Dark;
@@ -200,12 +212,20 @@ function SubtestsResultsMain({ view }: SubtestsResultsMainProps) {
                     strings={Strings.components.subtestsSearchResultsInput}
                   />
                 </Grid>
-                <Grid size='auto' sx={{ whiteSpace: 'nowrap' }}>
-                  <FormControlLabel
-                    control={<Checkbox disabled size='small' />}
-                    label='Show Alerting Tests'
-                  />
-                </Grid>
+                {alertSummaryIdInUrl && (
+                  <Grid size='auto' sx={{ whiteSpace: 'nowrap' }}>
+                    <FormControlLabel
+                      control={
+                        <Checkbox
+                          disabled
+                          checked={showAlertingTests}
+                          size='small'
+                        />
+                      }
+                      label='Show Alerting Tests'
+                    />
+                  </Grid>
+                )}
                 <Grid size='auto'>
                   <DisabledDownloadButton />
                 </Grid>
@@ -222,7 +242,10 @@ function SubtestsResultsMain({ view }: SubtestsResultsMainProps) {
                 loadedResults={loadedResults}
                 view={view}
                 initialSearchTerm={initialSearchTerm}
+                showAlertingTests={showAlertingTests}
+                alertSummaryIdInUrl={alertSummaryIdInUrl}
                 onSearchTermChange={onSearchTermChange}
+                onShowAlertingTestsChange={onShowAlertingTestsChange}
               />
             )}
           </Await>
@@ -230,6 +253,8 @@ function SubtestsResultsMain({ view }: SubtestsResultsMainProps) {
       </header>
       <SubtestsResultsTable
         filteringSearchTerm={searchTerm}
+        showAlertingTests={showAlertingTests}
+        alertSummaryId={alertSummaryId}
         resultsPromise={results}
         replicates={replicates}
         testVersion={testVersion}
