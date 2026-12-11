@@ -19,6 +19,7 @@ import type {
   MannWhitneyResultsItem,
 } from '../../types/state';
 import type { TableConfig, TestVersion } from '../../types/types';
+import { rowHasAlert } from '../../utils/alertFilter';
 import { isProfilingRun } from '../../utils/profilingRuns';
 import { buildCrossPlatformLinks } from '../../utils/subtestsLinks';
 
@@ -163,6 +164,8 @@ type Props = {
   rowGridTemplateColumns: string;
   // Filtering properties
   filteringSearchTerm: string;
+  showAlertingTests: boolean;
+  alertSummaryId: number | null;
   tableFilters: Map<string, Set<string>>; // ColumnID -> Set<Values to remove>
   // Sort properties
   sortColumn: null | string;
@@ -179,6 +182,8 @@ function TableContent({
   view,
   rowGridTemplateColumns,
   filteringSearchTerm,
+  showAlertingTests,
+  alertSummaryId,
   tableFilters,
   sortColumn,
   sortDirection,
@@ -204,17 +209,33 @@ function TableContent({
     ],
   );
 
+  // Narrowed before filtering, and reused by getFilterHiddenSummary below:
+  // that computes searchOnlyResults.length - filteredCount, so scoping only
+  // one side would make FilteredRowsNotice blame column filters for rows this
+  // hid. buildCrossPlatformLinks deliberately keeps the unscoped rows.
+  const alertingResults = useMemo(
+    () =>
+      showAlertingTests
+        ? resultsForCurrentComparison.filter((row) =>
+            rowHasAlert(row, alertSummaryId),
+          )
+        : resultsForCurrentComparison,
+    [resultsForCurrentComparison, showAlertingTests, alertSummaryId],
+  );
+
+  // Split after the alert filter, so a profiling run the alert filter already
+  // removed isn't counted again as hidden by this checkbox.
   const { visibleResults, profilingRuns } = useMemo(() => {
     if (!hideProfiling) {
-      return { visibleResults: resultsForCurrentComparison, profilingRuns: [] };
+      return { visibleResults: alertingResults, profilingRuns: [] };
     }
     const visibleResults: CombinedResultsItemType[] = [];
     const profilingRuns: CombinedResultsItemType[] = [];
-    for (const result of resultsForCurrentComparison) {
+    for (const result of alertingResults) {
       (isProfilingRun(result) ? profilingRuns : visibleResults).push(result);
     }
     return { visibleResults, profilingRuns };
-  }, [resultsForCurrentComparison, hideProfiling]);
+  }, [alertingResults, hideProfiling]);
 
   const filteredResults = useMemo(() => {
     return filterResults(
@@ -287,16 +308,17 @@ function TableContent({
     return processResults(sortedResults);
   }, [sortedResults]);
 
-  // Gate on the count here (rather than only inside FilteredRowsNotice) so that
-  // when nothing is hidden no element enters the tree — otherwise its slot would
+  // Gate here (rather than only inside FilteredRowsNotice) so that when there
+  // is nothing to say no element enters the tree — otherwise its slot would
   // shift the React-generated ids of the rows below it.
   const hiddenCount = hiddenByFilters + hiddenProfilingCount;
   const notice =
-    hiddenCount > 0 ? (
+    hiddenCount > 0 || alertSummaryId !== null ? (
       <FilteredRowsNotice
         hiddenCount={hiddenCount}
         activeFilters={activeFilters}
         profilingRunsHidden={hiddenProfilingCount > 0}
+        alertSummaryId={alertSummaryId}
       />
     ) : null;
 
