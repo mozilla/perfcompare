@@ -7,6 +7,7 @@ import NoResultsFound from './NoResultsFound';
 import TableRevisionContent from './TableRevisionContent';
 import { compareView, type compareOverTimeView } from '../../common/constants';
 import { useAppSelector } from '../../hooks/app';
+import { useRowsWithAlertingSubtests } from '../../hooks/useRowsWithAlertingSubtests';
 import {
   filterResults,
   getFilterHiddenSummary,
@@ -209,6 +210,18 @@ function TableContent({
     ],
   );
 
+  // Rows whose own alerts are empty but whose subtests alerted under this
+  // summary. Without them the filter hides the only pointer to those alerts.
+  const { rows: rowsWithAlertingSubtests, isLoading: checkingSubtests } =
+    useRowsWithAlertingSubtests({
+      results: resultsForCurrentComparison,
+      view,
+      replicates,
+      testVersion,
+      alertSummaryId,
+      enabled: showAlertingTests,
+    });
+
   // Narrowed before filtering, and reused by getFilterHiddenSummary below:
   // that computes searchOnlyResults.length - filteredCount, so scoping only
   // one side would make FilteredRowsNotice blame column filters for rows this
@@ -216,11 +229,18 @@ function TableContent({
   const alertingResults = useMemo(
     () =>
       showAlertingTests
-        ? resultsForCurrentComparison.filter((row) =>
-            rowHasAlert(row, alertSummaryId),
+        ? resultsForCurrentComparison.filter(
+            (row) =>
+              rowHasAlert(row, alertSummaryId) ||
+              rowsWithAlertingSubtests.has(row),
           )
         : resultsForCurrentComparison,
-    [resultsForCurrentComparison, showAlertingTests, alertSummaryId],
+    [
+      resultsForCurrentComparison,
+      showAlertingTests,
+      alertSummaryId,
+      rowsWithAlertingSubtests,
+    ],
   );
 
   // Split after the alert filter, so a profiling run the alert filter already
@@ -319,6 +339,7 @@ function TableContent({
         activeFilters={activeFilters}
         profilingRunsHidden={hiddenProfilingCount > 0}
         alertSummaryId={alertSummaryId}
+        checkingSubtests={checkingSubtests}
       />
     ) : null;
 
@@ -355,6 +376,9 @@ function TableContent({
             testVersion={testVersion}
             expandAll={expandAll}
             crossPlatformLinks={crossPlatformLinks}
+            // Only while the table is narrowed to a summary: then the subtest
+            // pill counts that summary's alerting subtests, not every one.
+            alertSummaryId={showAlertingTests ? alertSummaryId : null}
           />
         )}
       />

@@ -189,6 +189,7 @@ export const Strings = {
       alertSummary: (alertSummaryId: number) =>
         `Showing only the tests in Perfherder alert summary ${alertSummaryId}.`,
       alertSummaryLink: 'View the alert in Perfherder',
+      checkingSubtests: 'Still checking subtests, so more rows may appear.',
     },
     comparisonRevisionDropdown: {
       allRevisions: {

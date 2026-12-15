@@ -41,6 +41,24 @@ describe('FilteredRowsNotice', () => {
     );
   });
 
+  it('warns that more rows may appear while subtests are being checked', () => {
+    render(
+      <FilteredRowsNotice
+        hiddenCount={0}
+        activeFilters={[]}
+        alertSummaryId={55241}
+        checkingSubtests
+      />,
+    );
+    const notice = screen.getByTestId('filtered-rows-notice');
+    expect(notice).toHaveTextContent(
+      'Showing only the tests in Perfherder alert summary 55241.',
+    );
+    expect(notice).toHaveTextContent(
+      'Still checking subtests, so more rows may appear.',
+    );
+  });
+
   it('lists hidden profiling runs as a reason', () => {
     render(
       <FilteredRowsNotice

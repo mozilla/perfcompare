@@ -14,6 +14,8 @@ interface FilteredRowsNoticeProps {
   // Set when the table is narrowed to one Perfherder alert summary. Null when
   // "Show Alerting Tests" is off, or on without a specific summary.
   alertSummaryId?: number | null;
+  // True while the rows whose subtests alerted are still being looked up.
+  checkingSubtests?: boolean;
 }
 
 // Tells the user why the table is showing fewer rows than the comparison holds
@@ -24,6 +26,7 @@ function FilteredRowsNotice({
   activeFilters,
   profilingRunsHidden = false,
   alertSummaryId = null,
+  checkingSubtests = false,
 }: FilteredRowsNoticeProps) {
   if (hiddenCount <= 0 && alertSummaryId === null) {
     return null;
@@ -62,6 +65,9 @@ function FilteredRowsNotice({
           {Strings.components.filteredRowsNotice.summary(hiddenCount)}
           {reasons ? ` — ${reasons}` : ''}
         </>
+      )}
+      {checkingSubtests && (
+        <> {Strings.components.filteredRowsNotice.checkingSubtests}</>
       )}
     </Alert>
   );

@@ -2015,6 +2015,64 @@ describe('Show Alerting Tests', () => {
       'https://treeherder.mozilla.org/perfherder/alerts?id=49145',
     );
   });
+
+  // An alert attaches to the signature that fired and parents don't inherit,
+  // so a row whose subtests alerted arrives with `alerts: []`. Filtering on
+  // the row alone would hide the only pointer to that alert.
+  describe('rows whose subtests alerted', () => {
+    // The first row has subtests and no alerts of its own; nothing in the
+    // main response matches the summary.
+    function dataWithSubtestsAndNoRowAlerts() {
+      const { testCompareData } = getTestData();
+      const [first, ...rest] = testCompareData;
+      return [
+        { ...first, has_subtests: true, alerts: [] },
+        ...rest.map((row) => ({ ...row, has_subtests: false, alerts: [] })),
+      ];
+    }
+
+    // Answers the per-row subtests request, which is the only place the
+    // alert exists. Registered before setupAndRender's catch-all so it wins.
+    function mockSubtestsAlertingUnder(summaryId: number) {
+      const { testCompareData } = getTestData();
+      fetchMock.get(
+        ({ url }) => new URL(url).searchParams.has('base_parent_signature'),
+        [{ ...testCompareData[1], alerts: [{ id: 1, summary_id: summaryId }] }],
+      );
+    }
+
+    it('keeps the row and shows its subtest alert pill', async () => {
+      mockSubtestsAlertingUnder(49145);
+      setupAndRenderAsPageLoad(
+        dataWithSubtestsAndNoRowAlerts(),
+        'alertSummaryId=49145',
+      );
+
+      expect(
+        await screen.findByRole('link', { name: '1 subtest alert' }),
+      ).toBeInTheDocument();
+      // Only that row survives, even though its own alerts array is empty.
+      await waitFor(() => expect(dataRows()).toHaveLength(1));
+    });
+
+    it('drops the row when its subtests alerted under another summary', async () => {
+      mockSubtestsAlertingUnder(54797);
+      setupAndRenderAsPageLoad(
+        dataWithSubtestsAndNoRowAlerts(),
+        'alertSummaryId=49145',
+      );
+      await screen.findByTestId('filtered-rows-notice');
+
+      // No rowgroup at all once the only candidate is filtered out, so this
+      // can't go through summarizeVisibleRows.
+      await waitFor(() =>
+        expect(screen.queryAllByRole('rowgroup')).toHaveLength(0),
+      );
+      expect(screen.getByText('No results found')).toBeInTheDocument();
+      // The pill would advertise a summary this table isn't showing.
+      expect(screen.queryByText(/subtest alert/)).not.toBeInTheDocument();
+    });
+  });
 });
 
 // Last in the file so that its React ids don't shift the snapshots above.

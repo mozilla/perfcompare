@@ -182,6 +182,7 @@ function RevisionRow(props: RevisionRowProps) {
     replicates,
     testVersion,
     expandAll,
+    alertSummaryId = null,
   } = props;
   const {
     platform,
@@ -215,7 +216,13 @@ function RevisionRow(props: RevisionRowProps) {
   }, [expandAll]);
 
   const { counts: subtestCounts, isLoading: subtestsLoading } =
-    useSubtestRegressionCount({ result, view, replicates, testVersion });
+    useSubtestRegressionCount({
+      result,
+      view,
+      replicates,
+      testVersion,
+      alertSummaryId,
+    });
 
   const toggleIsExpanded = () => {
     setExpanded(!expanded);
@@ -458,6 +465,9 @@ interface RevisionRowProps {
   replicates: boolean;
   testVersion: TestVersion;
   expandAll: boolean;
+  // Set while the table is narrowed to one Perfherder alert summary: the
+  // subtest alert pill then counts only that summary's alerting subtests.
+  alertSummaryId?: number | null;
 }
 
 export default RevisionRow;
