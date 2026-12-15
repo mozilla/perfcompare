@@ -510,6 +510,30 @@ describe('useSubtestRegressionCount alert counting', () => {
     });
   });
 
+  it('counts only the named summary when the table is narrowed to one', async () => {
+    mockedFetchCompare.mockResolvedValue([
+      makeStudentTSubtest({ alerts: [{ id: 1, summary_id: 55471 }] }),
+      makeStudentTSubtest({ alerts: [{ id: 2, summary_id: 55365 }] }),
+      makeStudentTSubtest({ alerts: [{ id: 3, summary_id: 55471 }] }),
+    ]);
+
+    const { result: hookResult } = renderHook(() =>
+      useSubtestRegressionCount({
+        result: baseResult,
+        view: compareView,
+        replicates: false,
+        testVersion: 'student-t',
+        alertSummaryId: 55471,
+      }),
+    );
+
+    await waitFor(() => {
+      // The subtest alerting under 55365 is another summary's business.
+      expect(hookResult.current.counts?.alertCount).toBe(2);
+      expect(hookResult.current.counts?.alertSummaryIds).toEqual([55471]);
+    });
+  });
+
   it('collects every distinct summary the subtests alerted under', async () => {
     mockedFetchCompare.mockResolvedValue([
       makeStudentTSubtest({ alerts: [{ id: 1, summary_id: 54797 }] }),
