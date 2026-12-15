@@ -117,7 +117,12 @@ describe('Subtest count pills', () => {
     'displays "$label" for regressionCount $count',
     async ({ count, label }) => {
       mockUseSubtestRegressionCount.mockReturnValue({
-        counts: { regressionCount: count, improvementCount: 0 },
+        counts: {
+          regressionCount: count,
+          improvementCount: 0,
+          alertCount: 0,
+          alertSummaryIds: [],
+        },
         isLoading: false,
       });
       const {
@@ -146,7 +151,12 @@ describe('Subtest count pills', () => {
     'displays "$label" for improvementCount $count',
     async ({ count, label }) => {
       mockUseSubtestRegressionCount.mockReturnValue({
-        counts: { regressionCount: 0, improvementCount: count },
+        counts: {
+          regressionCount: 0,
+          improvementCount: count,
+          alertCount: 0,
+          alertSummaryIds: [],
+        },
         isLoading: false,
       });
       const {
@@ -715,9 +725,19 @@ describe('Subtest link for the over time view', () => {
 });
 
 describe('Subtest alert pill', () => {
-  function renderWithCounts(counts: Record<string, number>) {
+  function renderWithCounts(counts: {
+    regressionCount?: number;
+    improvementCount?: number;
+    alertCount?: number;
+    alertSummaryIds?: number[];
+  }) {
     mockUseSubtestRegressionCount.mockReturnValue({
-      counts: { regressionCount: 0, improvementCount: 0, ...counts },
+      counts: {
+        regressionCount: 0,
+        improvementCount: 0,
+        alertSummaryIds: [],
+        ...counts,
+      },
       isLoading: false,
     });
     const {
@@ -767,6 +787,32 @@ describe('Subtest alert pill', () => {
       '2 subtest regressions',
       '1 subtest improvement',
     ]);
+  });
+
+  it('links to the subtests narrowed to the one summary that alerted', async () => {
+    renderWithCounts({ alertCount: 3, alertSummaryIds: [54797] });
+
+    const pill = await screen.findByRole('link', { name: '3 subtest alerts' });
+    const url = new URL(
+      pill.getAttribute('href') as string,
+      'http://localhost',
+    );
+    expect(url.pathname).toBe('/subtests-compare-results');
+    expect(url.searchParams.get('alertSummaryId')).toBe('54797');
+    // The other parameters still have to reach the subtests page.
+    expect(url.searchParams.get('baseParentSignature')).not.toBeNull();
+  });
+
+  it('leaves the link unnarrowed when the subtests alerted under several summaries', async () => {
+    renderWithCounts({ alertCount: 4, alertSummaryIds: [54797, 54785] });
+
+    const pill = await screen.findByRole('link', { name: '4 subtest alerts' });
+    const url = new URL(
+      pill.getAttribute('href') as string,
+      'http://localhost',
+    );
+    // One id can't stand for both, and naming one would hide the other's rows.
+    expect(url.searchParams.has('alertSummaryId')).toBe(false);
   });
 
   it('uses the themed alert colour, not an unresolved token', async () => {
@@ -840,7 +886,12 @@ describe('Alert summary id pill', () => {
 
   it('shares the strip with the subtest pills, sitting left of them', async () => {
     mockUseSubtestRegressionCount.mockReturnValue({
-      counts: { regressionCount: 2, improvementCount: 0, alertCount: 0 },
+      counts: {
+        regressionCount: 2,
+        improvementCount: 0,
+        alertCount: 0,
+        alertSummaryIds: [],
+      },
       isLoading: false,
     });
     renderWithAlerts([{ id: 227893, summary_id: 49145 }]);

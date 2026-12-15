@@ -158,6 +158,7 @@ describe('useSubtestRegressionCount', () => {
         regressionCount: 2,
         improvementCount: 1,
         alertCount: 0,
+        alertSummaryIds: [],
       });
       expect(hookResult.current.isLoading).toBe(false);
     });
@@ -185,6 +186,7 @@ describe('useSubtestRegressionCount', () => {
         regressionCount: 2,
         improvementCount: 1,
         alertCount: 0,
+        alertSummaryIds: [],
       });
       expect(hookResult.current.isLoading).toBe(false);
     });
@@ -502,7 +504,32 @@ describe('useSubtestRegressionCount alert counting', () => {
         regressionCount: 1,
         improvementCount: 0,
         alertCount: 2,
+        // Three alerts, one summary: deduped, so the pill can link to it.
+        alertSummaryIds: [54797],
       });
+    });
+  });
+
+  it('collects every distinct summary the subtests alerted under', async () => {
+    mockedFetchCompare.mockResolvedValue([
+      makeStudentTSubtest({ alerts: [{ id: 1, summary_id: 54797 }] }),
+      makeStudentTSubtest({ alerts: [{ id: 2, summary_id: 54785 }] }),
+      makeStudentTSubtest({ alerts: [{ id: 3, summary_id: 54797 }] }),
+    ]);
+
+    const { result: hookResult } = renderHook(() =>
+      useSubtestRegressionCount({
+        result: baseResult,
+        view: compareView,
+        replicates: false,
+        testVersion: 'student-t',
+      }),
+    );
+
+    await waitFor(() => {
+      expect(hookResult.current.counts?.alertSummaryIds).toEqual([
+        54797, 54785,
+      ]);
     });
   });
 });
