@@ -70,6 +70,16 @@ export const getSubtestsCompareWithBaseLink = (
     expandedRow,
   );
 
+// Narrows an existing subtests link to one Perfherder alert summary. The
+// subtests page reads alertSummaryId, ticks "Show Alerting Tests" and shows
+// only the rows that alerted under that summary.
+export const withAlertSummaryId = (link: string, alertSummaryId: number) => {
+  const [path, query = ''] = link.split('?');
+  const params = new URLSearchParams(query);
+  params.set('alertSummaryId', String(alertSummaryId));
+  return `${path}?${params.toString()}`;
+};
+
 export const getSubtestsCompareOverTimeLink = (
   result: CombinedResultsItemType,
   testVersion: TestVersion,

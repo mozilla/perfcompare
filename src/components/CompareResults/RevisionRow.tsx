@@ -28,6 +28,7 @@ import { determineSign } from '../../utils/revisionRowHelpers';
 import {
   getSubtestsCompareOverTimeLink,
   getSubtestsCompareWithBaseLink,
+  withAlertSummaryId,
 } from '../../utils/subtestsLinks';
 import { getPlatformIcon } from '../Shared/Icons/platformIcons';
 import SubtestsIcon from '../Shared/Icons/SubtestsIcon';
@@ -236,6 +237,16 @@ function RevisionRow(props: RevisionRowProps) {
           expandedRow,
         );
 
+  // Only when every alerting subtest belongs to the same summary: the
+  // parameter names one, so with several the link would hide the rest.
+  const subtestAlertsLink =
+    subtestCounts?.alertSummaryIds.length === 1
+      ? withAlertSummaryId(
+          subtestsCompareLink,
+          subtestCounts.alertSummaryIds[0],
+        )
+      : subtestsCompareLink;
+
   return (
     <>
       <Box
@@ -386,7 +397,7 @@ function RevisionRow(props: RevisionRowProps) {
             {(subtestCounts?.alertCount ?? 0) > 0 && (
               <Box
                 component='a'
-                href={subtestsCompareLink}
+                href={subtestAlertsLink}
                 target='_blank'
                 rel='noreferrer'
                 sx={{ backgroundColor: 'status.alert' }}

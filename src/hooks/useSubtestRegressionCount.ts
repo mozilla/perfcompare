@@ -14,6 +14,9 @@ type SubtestCounts = {
   regressionCount: number;
   improvementCount: number;
   alertCount: number;
+  // The distinct Perfherder summaries the alerting subtests belong to. Usually
+  // one, but a parent's subtests can alert under several summaries.
+  alertSummaryIds: number[];
 };
 
 // For a single result row that has subtests, fetch those subtests from the
@@ -99,12 +102,23 @@ export function useSubtestRegressionCount({
         let regressionCount = 0;
         let improvementCount = 0;
         let alertCount = 0;
+        const alertSummaryIds = new Set<number>();
         for (const subtestResult of subtestResults) {
           if (strategy.isRegression(subtestResult)) regressionCount++;
           else if (strategy.isImprovement(subtestResult)) improvementCount++;
-          if (subtestResult.alerts?.length) alertCount++;
+          if (subtestResult.alerts?.length) {
+            alertCount++;
+            for (const alert of subtestResult.alerts) {
+              alertSummaryIds.add(alert.summary_id);
+            }
+          }
         }
-        setCounts({ regressionCount, improvementCount, alertCount });
+        setCounts({
+          regressionCount,
+          improvementCount,
+          alertCount,
+          alertSummaryIds: [...alertSummaryIds],
+        });
         setIsLoading(false);
       })
       .catch(() => {
