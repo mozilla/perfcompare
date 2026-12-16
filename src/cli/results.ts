@@ -1,9 +1,6 @@
 import { frameworkMap, MANN_WHITNEY_U } from '../common/constants';
-import {
-  checkDistributionNormality,
-  mannWhitneySummary,
-} from '../common/testVersions/mannWhitneySummary';
-import { studentTSummary } from '../common/testVersions/studentTSummary';
+import { checkDistributionNormality } from '../common/testVersions/mannWhitneySummary';
+import { getSummary } from '../common/testVersions/summaries';
 import type {
   CombinedResultsItemType,
   CompareResultsItem,
@@ -23,7 +20,7 @@ export function summarize(
   replicates: boolean,
 ) {
   const isMannWhitney = test === MANN_WHITNEY_U;
-  const strategy = isMannWhitney ? mannWhitneySummary : studentTSummary;
+  const strategy = getSummary(test);
   const { baseAvg, newAvg } = strategy.getAvgValues(result);
   const baseTrials =
     (replicates ? result.base_runs_replicates : result.base_runs)?.length ?? 0;
@@ -232,7 +229,5 @@ export function resultModes(result: CombinedResultsItemType) {
 }
 
 export function formatDelta(delta: number, test: TestVersion) {
-  const strategy =
-    test === MANN_WHITNEY_U ? mannWhitneySummary : studentTSummary;
-  return strategy.formatDeltaPct(delta);
+  return getSummary(test).formatDeltaPct(delta);
 }
