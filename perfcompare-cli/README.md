@@ -99,8 +99,10 @@ can differ. The website's normality check on run scores appears as
 - **Links:** revision, Lando and subtest comparison URLs all work. Lando job IDs
   are resolved, and the link's repositories, frameworks, test, search and sort
   are used. Filters apply for the columns visible in the linked table, including
-  advanced columns. Unsupported filters and sorts produce notes. Browser cookies
-  are not read.
+  advanced columns. A suite link's search and filters select the suite rows when
+  drilling into subtests. Unsupported filters and sorts produce notes. Browser
+  cookies are not read, and generated links ignore the recipient's saved table
+  settings.
 - **Revisions:** full hashes or unambiguous prefixes. Both repositories default
   to `try`, and all frameworks are queried unless `--framework` is repeated.
 - **Matching:** `--suite`, `--platform` and `--subtest` match substrings,

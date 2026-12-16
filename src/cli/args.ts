@@ -327,7 +327,15 @@ export function parseCommand(args: string[]) {
   );
   const notes = filters.notes;
   const requestedSort = values.sort ?? link?.params.get('sort') ?? 'changes';
-  const [key, direction, extra] = requestedSort.split('|');
+  const [requestedKey, direction, extra] = requestedSort.split('|');
+  // The website's Mann-Whitney CD (`delta`) and CLES (`effects`) columns rank
+  // like magnitude; the CLI's own `delta` is the percentage change.
+  const key =
+    values.sort === undefined &&
+    test === MANN_WHITNEY_U &&
+    (requestedKey === 'delta' || requestedKey === 'effects')
+      ? 'magnitude'
+      : requestedKey;
   const sortKey = sortKeys.find(
     (value) =>
       value === key &&

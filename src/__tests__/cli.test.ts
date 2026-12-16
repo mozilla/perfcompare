@@ -612,3 +612,100 @@ it('matches full names without changing default substring filters or the sp3 ali
   expect(() => command('--exact')).toThrow('--suite');
   expect(() => command('--subtest', ' ')).toThrow('nonempty');
 });
+
+const site = `https://perf.compare/compare-results?baseRev=${base}&newRev=${head}&framework=13`;
+
+function parseLink(link: string, ...args: string[]) {
+  const parsed = parseCommand([link, ...args]);
+  if ('message' in parsed) throw new Error('Expected a comparison command');
+  return parsed;
+}
+
+function mockTwoPlatformSuite() {
+  const { testCompareMannWhitneyData } = getTestData();
+  const template = {
+    ...testCompareMannWhitneyData[0],
+    framework_id: 13,
+    suite: 'speedometer3',
+    has_subtests: true,
+    extra_options: '',
+    direction_of_change: 'improvement',
+    mann_whitney_test: { interpretation: 'significant', pvalue: 0.01 },
+  };
+  const windows = {
+    ...template,
+    platform: 'windows11-64',
+    base_signature_id: 1,
+    new_signature_id: 1,
+  };
+  const linux = {
+    ...template,
+    platform: 'linux64',
+    base_signature_id: 2,
+    new_signature_id: 2,
+  };
+  fetchMock
+    .get(queryFor({ no_subtests: 'true' }), [windows, linux])
+    .get(queryFor({ base_parent_signature: '1' }), [{ ...windows, test: 'A' }])
+    .get(queryFor({ base_parent_signature: '2' }), [{ ...linux, test: 'A' }]);
+}
+
+it("reads the website's Mann-Whitney CD and CLES sorts as magnitude", () => {
+  const cd = parseLink(
+    `${site}&advanced_columns=cliffs_delta&sort=delta%7Casc`,
+  );
+  expect(cd.sort).toEqual({ key: 'magnitude', direction: 'asc' });
+  expect(parseLink(`${site}&sort=effects%7Cdesc`).sort.key).toBe('magnitude');
+  expect(
+    parseLink(`${site}&sort=delta%7Cdesc&test_version=student-t`).sort.key,
+  ).toBe('delta');
+  expect(parseLink(`${site}&sort=delta`, '--sort', 'delta').sort.key).toBe(
+    'delta',
+  );
+});
+
+it("applies an overview link's search to suite rows when drilling into subtests", async () => {
+  mockTwoPlatformSuite();
+  const output = await compare(
+    parseLink(`${site}&search=linux64`, '--suite', 'sp3', '--matrix', '--all'),
+  );
+  expect(output.matrix?.tests).toHaveLength(1);
+  expect(output.matrix?.columns).toHaveLength(1);
+});
+
+it('links a multi-platform matrix to the cross-platform subtests view', async () => {
+  mockTwoPlatformSuite();
+  const output = await compare(
+    command('--suite', 'sp3', '--matrix', '--subtest', 'A'),
+  );
+  const url = new URL(output.url);
+  expect(url.pathname).toBe('/subtests-cross-platform-results');
+  expect(url.searchParams.get('sigs')).toBe('1.2');
+  expect(url.searchParams.get('baseRev')).toBe(base);
+  expect(url.searchParams.get('search')).toBe('a');
+});
+
+it('marks every generated link as initialized', async () => {
+  mockTwoPlatformSuite();
+  const output = await compare(command('--suite', 'sp3'));
+  expect(new URL(output.url).searchParams.get('initialized')).toBe('1');
+});
+
+it('writes the magnitude sort as the column the linked layout shows', async () => {
+  mockTwoPlatformSuite();
+  const sortFor = async (columns: string) =>
+    new URL(
+      (
+        await compare(
+          parseLink(
+            `${site}&advanced_columns=${columns}`,
+            '--sort',
+            'magnitude',
+          ),
+        )
+      ).url,
+    ).searchParams.get('sort');
+  expect(await sortFor('cliffs_delta')).toBe('delta|desc');
+  expect(await sortFor('cles')).toBe('effects|desc');
+  expect(await sortFor('significance')).toBe('magnitude|desc');
+});

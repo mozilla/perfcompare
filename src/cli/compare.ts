@@ -17,9 +17,12 @@ import {
   fetchSubtestsCompareResults,
 } from '../logic/treeherder';
 import type { CombinedResultsItemType } from '../types/state';
-import type { Framework } from '../types/types';
+import type { AdvancedColumns, Framework } from '../types/types';
+import { parseAdvancedColumns } from '../utils/advancedColumnsUrl';
 import { isProfilingRun, SHOW_PROFILING_PARAM } from '../utils/profilingRuns';
 import type { PlatformSubtestResults } from '../utils/subtestMatrix';
+import { getCrossPlatformSubtestsLink } from '../utils/subtestsLinks';
+import { INITIALIZED_PARAM } from '../utils/tableStatePersistence';
 
 const requestTimeout = () => AbortSignal.timeout(30_000);
 
@@ -160,6 +163,11 @@ function parentKey(parent: Parent) {
   return `${parent.framework}/${parent.baseParentSignature}/${parent.newParentSignature}`;
 }
 
+// The website hides Magnitude while CD or CLES shows; both rank rows the same.
+function magnitudeColumn({ cliffsDelta, cles }: AdvancedColumns) {
+  return cliffsDelta ? 'delta' : cles ? 'effects' : 'magnitude';
+}
+
 function ordered(command: CompareCommand, a: Summary, b: Summary) {
   const { key, direction } = command.sort;
   const delta = (row: Summary) =>
@@ -285,7 +293,7 @@ export async function compare(
                 id === String(row.base_signature_id) ||
                 id === String(row.new_signature_id),
             )) &&
-          (command.subtests || matchesSearch(row, command.search, false)),
+          matchesSearch(row, command.search, false),
       );
   const unprofiled = scope.filter(
     (row) => command.showProfiling || !isProfilingRun(row),
@@ -319,7 +327,8 @@ export async function compare(
           (row) =>
             includesRow(row) &&
             matchesName(row.test, command.subtest) &&
-            matchesSearch(row, command.search, true) &&
+            (!command.directSubtests ||
+              matchesSearch(row, command.search, true)) &&
             (!command.directSubtests ||
               !command.signatures.length ||
               command.signatures.includes(String(row.base_signature_id)) ||
@@ -389,47 +398,63 @@ export async function compare(
   const counts = countResults(matching.map(({ summary }) => summary));
 
   const linkParent = parents.length === 1 ? parents[0] : undefined;
+  const crossPlatformLink =
+    command.matrix && parents.length > 1
+      ? getCrossPlatformSubtestsLink(visible, test)
+      : null;
   const url = new URL(
-    linkParent ? 'subtests-compare-results' : compareView,
+    crossPlatformLink ??
+      (linkParent ? 'subtests-compare-results' : compareView),
     'https://perf.compare',
   );
-  url.search = new URLSearchParams({
-    baseRev,
-    baseRepo,
-    newRev,
-    newRepo,
-    test_version: test,
-  }).toString();
-  if (!linkParent || command.directSubtests) {
-    for (const [key, value] of command.filters.applied)
+  if (crossPlatformLink) {
+    for (const [key, value] of Object.entries({
+      baseRev,
+      baseRepo,
+      newRev,
+      newRepo,
+    }))
       url.searchParams.set(key, value);
-    if (command.advancedColumns)
-      url.searchParams.set('advanced_columns', command.advancedColumns);
-    if (command.filters.applied.size) url.searchParams.set('initialized', '1');
-  }
-  if (replicates) url.searchParams.set('replicates', '');
-  if (command.showProfiling) url.searchParams.set(SHOW_PROFILING_PARAM, '');
-  const search = linkParent
-    ? [command.subtest, command.search]
-    : [
-        command.suite,
-        command.platform,
-        command.subtests ? undefined : command.search,
-      ];
-  if (search.some(Boolean))
-    url.searchParams.set('search', search.filter(Boolean).join(' '));
-  if (command.sort.key === 'magnitude') {
-    url.searchParams.set('sort', `magnitude|${command.sort.direction}`);
-    url.searchParams.set('initialized', '1');
-  }
-  if (linkParent) {
-    url.searchParams.set('framework', String(linkParent.framework));
-    url.searchParams.set('baseParentSignature', linkParent.baseParentSignature);
-    url.searchParams.set('newParentSignature', linkParent.newParentSignature);
+    if (command.subtest) url.searchParams.set('search', command.subtest);
   } else {
-    for (const id of frameworkIds)
-      url.searchParams.append('framework', String(id));
+    url.search = new URLSearchParams({
+      baseRev,
+      baseRepo,
+      newRev,
+      newRepo,
+      test_version: test,
+    }).toString();
+    if (!linkParent || command.directSubtests) {
+      for (const [key, value] of command.filters.applied)
+        url.searchParams.set(key, value);
+      if (command.advancedColumns)
+        url.searchParams.set('advanced_columns', command.advancedColumns);
+    }
+    if (replicates) url.searchParams.set('replicates', '');
+    if (command.showProfiling) url.searchParams.set(SHOW_PROFILING_PARAM, '');
+    const search = linkParent
+      ? [command.subtest, command.directSubtests ? command.search : undefined]
+      : [command.suite, command.platform, command.search];
+    if (search.some(Boolean))
+      url.searchParams.set('search', search.filter(Boolean).join(' '));
+    if (command.sort.key === 'magnitude') {
+      const column = magnitudeColumn(parseAdvancedColumns(url.searchParams));
+      url.searchParams.set('sort', `${column}|${command.sort.direction}`);
+    }
+    if (linkParent) {
+      url.searchParams.set('framework', String(linkParent.framework));
+      url.searchParams.set(
+        'baseParentSignature',
+        linkParent.baseParentSignature,
+      );
+      url.searchParams.set('newParentSignature', linkParent.newParentSignature);
+    } else {
+      for (const id of frameworkIds)
+        url.searchParams.append('framework', String(id));
+    }
   }
+  // Otherwise the website seeds the recipient's saved filters and sort.
+  url.searchParams.set(INITIALIZED_PARAM, '1');
 
   return {
     base: {
