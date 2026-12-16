@@ -1982,24 +1982,42 @@ describe('Show Alerting Tests', () => {
     expect(checkbox()).toBeChecked();
   });
 
-  it('unticks and reticks, restoring the rows, the id and the URL', async () => {
+  it('unticks and reticks, restoring the rows, and keeps the id in the URL', async () => {
     setupAndRenderAsPageLoad(dataWithOneAlertingRow(), 'alertSummaryId=49145');
     await screen.findAllByRole('rowgroup');
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const urlBefore = window.location.search;
 
     await user.click(checkbox());
     await waitFor(() => expect(dataRows().length).toBeGreaterThan(1));
-    expect(
-      new URLSearchParams(window.location.search).has('alertSummaryId'),
-    ).toBe(false);
+    // The toggle is local: the hook writes no part of the URL, so the id
+    // survives and every other parameter is left exactly as it was.
+    expect(window.location.search).toBe(urlBefore);
     // Still offered, so the filter can be switched back on.
     expect(checkbox()).toBeInTheDocument();
 
     await user.click(checkbox());
     await waitFor(() => expect(dataRows()).toHaveLength(1));
+    expect(window.location.search).toBe(urlBefore);
     expect(
       new URLSearchParams(window.location.search).get('alertSummaryId'),
     ).toBe('49145');
+  });
+
+  it('stops naming the summary in the notice once unticked', async () => {
+    setupAndRenderAsPageLoad(dataWithOneAlertingRow(), 'alertSummaryId=49145');
+    await screen.findAllByRole('rowgroup');
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+
+    await user.click(checkbox());
+
+    // The id is still in the URL, but nothing is being filtered by it, so the
+    // notice must not claim otherwise.
+    await waitFor(() =>
+      expect(
+        screen.queryByTestId('filtered-rows-notice'),
+      ).not.toBeInTheDocument(),
+    );
   });
 
   it('names the summary in the in-table notice, with a Perfherder link', async () => {

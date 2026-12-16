@@ -244,7 +244,11 @@ function RevisionRow(props: RevisionRowProps) {
           expandedRow,
         );
 
-  // Only when every alerting subtest belongs to the same summary: the
+  // Only the alerting pill carries alertSummaryId, deliberately: the subtests
+  // icon and the regression/improvement pills are about the subtests at large,
+  // and narrowing those to one summary would hide the very rows they count.
+  //
+  // And only when every alerting subtest belongs to the same summary: the
   // parameter names one, so with several the link would hide the rest.
   const subtestAlertsLink =
     subtestCounts?.alertSummaryIds.length === 1
