@@ -58,18 +58,7 @@ export function compareModes(
 
   // Single-mode-on-both-sides: the Δ-median alert already covers it.
   const single = bModes.peakLocs.length === 1 && nModes.peakLocs.length === 1;
-  if (single) {
-    if (!includeSingleMode) return null;
-    return {
-      baseModes: bModes,
-      newModes: nModes,
-      pairs: [],
-      improvements: [],
-      regressions: [],
-      unmatchedBase: [],
-      unmatchedNew: [],
-    };
-  }
+  if (single && !includeSingleMode) return null;
 
   const m = matchModes(
     bModes.peakLocs,

@@ -7,11 +7,12 @@ import { getPlatformAndVersion, getPlatformShortName } from './platform';
 import { stringComparisonCollator } from './sortFunctions';
 import {
   CROSS_PLATFORM_MAX_WIDTH,
-  MANN_WHITNEY_U,
   tooltipAgreement,
 } from '../common/constants';
-import { mannWhitneySummary } from '../common/testVersions/mannWhitneySummary';
-import { studentTSummary } from '../common/testVersions/studentTSummary';
+import {
+  getSummary,
+  type TestVersionSummary,
+} from '../common/testVersions/summaries';
 import { Spacing } from '../styles/Spacing';
 import type { CombinedResultsItemType } from '../types/state';
 import type { TableConfig, TestVersion } from '../types/types';
@@ -107,7 +108,7 @@ const MIN_CONSISTENT_PLATFORMS = 2;
 // Takes the strategy, so that it's looked up once per matrix.
 function cellStatus(
   result: CombinedResultsItemType,
-  strategy: typeof mannWhitneySummary | typeof studentTSummary,
+  strategy: TestVersionSummary,
 ): MatrixCellStatus {
   // Noise first so the buckets stay mutually exclusive, like the Status filter.
   if (strategy.isNoise(result)) return 'noise';
@@ -329,8 +330,7 @@ export function buildSubtestMatrix(
   allPlatformResults: PlatformSubtestResults[],
   testVersion: TestVersion,
 ): SubtestMatrix {
-  const strategy =
-    testVersion === MANN_WHITNEY_U ? mannWhitneySummary : studentTSummary;
+  const strategy = getSummary(testVersion);
   const { kept, hiddenPlatforms } = withComparableData(allPlatformResults);
   const variantPerPlatform = platformVariants(kept);
   const sortedColumns = sortColumns(kept, variantPerPlatform);

@@ -2,18 +2,15 @@ import type { ReactNode } from 'react';
 
 import { mannWhitneyStrategy } from './mannWhitney';
 import { studentTStrategy } from './studentT';
+import type { TestVersionSummary } from './summaries';
 import { CombinedResultsItemType } from '../../types/state';
 import { AdvancedColumns, TableConfig, TestVersion } from '../../types/types';
 
-export interface TestVersionStrategy {
+export interface TestVersionStrategy extends TestVersionSummary {
   getColumns(
     isSubtestTable: boolean,
     advancedColumns: AdvancedColumns,
   ): TableConfig;
-  getAvgValues(result: CombinedResultsItemType): {
-    baseAvg: number | null;
-    newAvg: number | null;
-  };
   renderColumns(
     result: CombinedResultsItemType,
     advancedColumns: AdvancedColumns,
@@ -24,22 +21,13 @@ export interface TestVersionStrategy {
     advancedColumns: AdvancedColumns,
   ): ReactNode;
   renderExpandedLeft(result: CombinedResultsItemType): ReactNode;
-  getComparisonResult(result: CombinedResultsItemType): string;
-  isRegression(result: CombinedResultsItemType): boolean;
-  isImprovement(result: CombinedResultsItemType): boolean;
-  // True when the change isn't statistically meaningful (Mann-Whitney-U only).
-  isNoise(result: CombinedResultsItemType): boolean;
-  // The change in percent shown in the rows, and how the rows format it.
-  getDeltaPct(result: CombinedResultsItemType): number | null;
-  formatDeltaPct(pct: number): string;
-  needsMoreRuns(result: CombinedResultsItemType): boolean;
   renderExpandedRight(result: CombinedResultsItemType): ReactNode;
   renderExpandedBottom(result: CombinedResultsItemType): ReactNode;
 }
 
 // Registry mapping each TestVersion to its concrete strategy.
-// To add a new test version: create a strategy file, add it here,
-// and extend the TestVersion union type in types/types.ts.
+// To add a new test version: create a strategy file, add it here and in
+// summaries.ts, and extend the TestVersion union type in types/types.ts.
 const registry: Record<TestVersion, TestVersionStrategy> = {
   'student-t': studentTStrategy,
   'mann-whitney-u': mannWhitneyStrategy,
