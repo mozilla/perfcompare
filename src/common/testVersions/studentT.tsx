@@ -5,13 +5,19 @@ import ThumbDownIcon from '@mui/icons-material/ThumbDown';
 import ThumbUpIcon from '@mui/icons-material/ThumbUp';
 import Box from '@mui/material/Box';
 
+import {
+  platformFilter,
+  studentTStatusFilter,
+  confidenceFilter,
+} from './columnFilters';
+import { studentTSummary } from './studentTSummary';
 import Distribution from '../../components/CompareResults/Distribution';
 import { Strings } from '../../resources/Strings';
 import { FontSize } from '../../styles';
 import { CombinedResultsItemType, CompareResultsItem } from '../../types/state';
 import { AdvancedColumns, TableConfig } from '../../types/types';
 import { formatDelta, formatNumber } from '../../utils/format';
-import { getBrowserDisplay, getPlatformShortName } from '../../utils/platform';
+import { getBrowserDisplay } from '../../utils/platform';
 import {
   determineSign,
   determineStatus,
@@ -26,14 +32,6 @@ import {
   tooltipTotalRuns,
 } from '../constants';
 
-const PLATFORM_FILTER_VALUES = [
-  { label: 'Windows', key: 'windows' },
-  { label: 'macOS', key: 'osx' },
-  { label: 'Linux', key: 'linux' },
-  { label: 'Android', key: 'android' },
-  { label: 'iOS', key: 'ios' },
-];
-
 const confidenceIcons: Record<'Low' | 'Medium' | 'High', React.ReactNode> = {
   Low: <KeyboardArrowDownIcon sx={{ color: 'icons.error' }} />,
   Medium: <DragHandleIcon sx={{ color: 'text.secondary' }} />,
@@ -41,6 +39,7 @@ const confidenceIcons: Record<'Low' | 'Medium' | 'High', React.ReactNode> = {
 };
 
 export const studentTStrategy = {
+  ...studentTSummary,
   getColumns(
     isSubtestTable: boolean,
     _advancedColumns: AdvancedColumns,
@@ -57,13 +56,7 @@ export const studentTStrategy = {
           filter: true,
           key: 'platform',
           gridWidth: '2fr',
-          possibleValues: PLATFORM_FILTER_VALUES,
-          matchesFunction(result: CompareResultsItem, valueKey: string) {
-            const label = this.possibleValues.find(
-              ({ key }) => key === valueKey,
-            )?.label;
-            return getPlatformShortName(result.platform) === label;
-          },
+          ...platformFilter,
         };
 
     const colWidthMultiply = isSubtestTable ? 1 : 3.5;
@@ -79,21 +72,7 @@ export const studentTStrategy = {
         filter: true,
         key: 'status',
         gridWidth: '1.5fr',
-        possibleValues: [
-          { label: 'No changes', key: 'none' },
-          { label: 'Improvement', key: 'improvement' },
-          { label: 'Regression', key: 'regression' },
-        ],
-        matchesFunction(result: CompareResultsItem, valueKey: string) {
-          switch (valueKey) {
-            case 'improvement':
-              return result.is_improvement;
-            case 'regression':
-              return result.is_regression;
-            default:
-              return !result.is_improvement && !result.is_regression;
-          }
-        },
+        ...studentTStatusFilter,
       },
       {
         name: 'Delta',
@@ -113,24 +92,7 @@ export const studentTStrategy = {
         key: 'confidence',
         gridWidth: confidenceGridWidth,
         tooltip: tooltipConfidence,
-        possibleValues: [
-          { label: 'No value', key: 'none' },
-          { label: 'Low', key: 'low' },
-          { label: 'Medium', key: 'medium' },
-          { label: 'High', key: 'high' },
-        ],
-        matchesFunction(result: CompareResultsItem, valueKey: string) {
-          switch (valueKey) {
-            case 'none':
-              return !result.confidence_text;
-            default: {
-              const label = this.possibleValues.find(
-                ({ key }) => key === valueKey,
-              )?.label;
-              return result.confidence_text === label;
-            }
-          }
-        },
+        ...confidenceFilter,
         sortFunction(resultA: CompareResultsItem, resultB: CompareResultsItem) {
           const confidenceA =
             resultA.confidence_text && resultA.confidence !== null
@@ -152,14 +114,6 @@ export const studentTStrategy = {
       { key: 'buttons', gridWidth: `calc(${colWidthMultiply} * 34px)` },
       { key: 'expand', gridWidth: '34px' },
     ] as TableConfig;
-  },
-
-  getAvgValues(result: CombinedResultsItemType) {
-    const resultItem = result as CompareResultsItem;
-    return {
-      baseAvg: resultItem.base_avg_value,
-      newAvg: resultItem.new_avg_value,
-    };
   },
 
   renderSubtestColumns(
@@ -233,34 +187,6 @@ export const studentTStrategy = {
 
   renderExpandedLeft(result: CombinedResultsItemType) {
     return <Distribution result={result as CompareResultsItem} />;
-  },
-
-  getComparisonResult(result: CombinedResultsItemType) {
-    return (result as CompareResultsItem).new_is_better ? 'better' : 'worse';
-  },
-
-  isRegression(result: CombinedResultsItemType): boolean {
-    return (result as CompareResultsItem).is_regression === true;
-  },
-
-  isImprovement(result: CombinedResultsItemType): boolean {
-    return (result as CompareResultsItem).is_improvement === true;
-  },
-
-  isNoise(): boolean {
-    return false;
-  },
-
-  getDeltaPct(result: CombinedResultsItemType): number | null {
-    return (result as CompareResultsItem).delta_percentage ?? null;
-  },
-
-  formatDeltaPct(pct: number): string {
-    return `${formatDelta(pct)} %`;
-  },
-
-  needsMoreRuns(result: CombinedResultsItemType): boolean {
-    return (result as CompareResultsItem).more_runs_are_needed === true;
   },
 
   renderExpandedRight(result: CombinedResultsItemType) {

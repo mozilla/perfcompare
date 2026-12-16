@@ -16,6 +16,7 @@ import {
 // same grid so that overlay markers (chart) and mode-bucket bootstrap CIs
 // (blurb) are computed against an identical curve resolution.
 export const KDE_GRID_POINTS = 1024;
+export const DEFAULT_VALLEY_THRESHOLD = 0.5;
 
 /**
  * Per-side mode summary: peaks, their boundary x-values (used to bucket raw
@@ -94,6 +95,19 @@ export function bandwidthFor(
   } catch {
     return silvermansRule(values);
   }
+}
+
+export function sharedBandwidthFor(
+  base: number[],
+  head: number[],
+  isSubtest: boolean,
+): number | undefined {
+  return (
+    Math.max(
+      bandwidthFor(base, isSubtest) ?? 0,
+      bandwidthFor(head, isSubtest) ?? 0,
+    ) || undefined
+  );
 }
 
 /**
