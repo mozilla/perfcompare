@@ -15,13 +15,20 @@ const ALERT_SUMMARY_ID_PARAM = 'alertSummaryId';
 // URL: the parameter is set by whoever linked here and the checkbox only
 // switches the filter on and off locally. Filtering is entirely client-side,
 // so nothing here triggers a loader refetch.
+// Two readers of the same URL, on purpose. useRawSearchParams gives a value
+// that only changes when the component re-renders, which is what decides
+// whether the checkbox is offered at all — a live read there would make the
+// control flicker on any unrelated history.replaceState. currentUrlParams()
+// reads window.location at the moment of the click, which is what the retick
+// needs: other controls may have rewritten the query since this render.
 const useShowAlertingTestsParam = () => {
   const [rawSearchParams] = useRawSearchParams();
-  const initialValue = rawSearchParams.get(ALERT_SUMMARY_ID_PARAM);
 
   // A usable id is what makes the filter meaningful, so an absent, empty or
   // malformed value all leave the feature switched off entirely.
-  const initialId = parseAlertSummaryId(initialValue);
+  const initialId = parseAlertSummaryId(
+    rawSearchParams.get(ALERT_SUMMARY_ID_PARAM),
+  );
   const [showAlertingTests, setShowAlertingTests] = useState(
     initialId !== null,
   );
