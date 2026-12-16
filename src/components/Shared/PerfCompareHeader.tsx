@@ -61,13 +61,12 @@ function PerfCompareHeader({ isHome }: PerfCompareHeaderProps) {
           <Typography
             variant='h2'
             className='perfcompare-header'
-            sx={(theme) => ({
+            sx={{
               marginBottom: '0 !important',
               fontFamily: 'Zilla Slab',
-              order: { xs: 1, md: 0 },
-              paddingBottom: { xs: `${Spacing.Medium}px`, md: 0 },
-              [theme.breakpoints.down('sm')]: { fontSize: phoneTitleSize },
-            })}
+              order: { xs: 1, [rowFrom]: 0 },
+              paddingBottom: { xs: `${Spacing.Medium}px`, [rowFrom]: 0 },
+            }}
           >
             {strings.title}
           </Typography>

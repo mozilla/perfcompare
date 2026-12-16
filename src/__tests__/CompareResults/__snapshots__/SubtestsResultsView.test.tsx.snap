@@ -405,7 +405,7 @@ exports[`SubtestsResultsView Component Tests should render the subtests results 
             </div>
           </div>
           <h2
-            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1h6hcmt-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1i5hwo1-MuiTypography-root"
           >
             PerfCompare
           </h2>
@@ -2306,7 +2306,7 @@ exports[`SubtestsViewCompareOverTime Component Tests in mann-whitney-u testVersi
             </div>
           </div>
           <h2
-            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1h6hcmt-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1i5hwo1-MuiTypography-root"
           >
             PerfCompare
           </h2>
@@ -3856,7 +3856,7 @@ exports[`SubtestsViewCompareOverTime Component Tests in mann-whitney-u testVersi
             </div>
           </div>
           <h2
-            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1h6hcmt-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1i5hwo1-MuiTypography-root"
           >
             PerfCompare
           </h2>
@@ -5406,7 +5406,7 @@ exports[`SubtestsViewCompareOverTime Component Tests renders over-time view when
             </div>
           </div>
           <h2
-            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1h6hcmt-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1i5hwo1-MuiTypography-root"
           >
             PerfCompare
           </h2>
@@ -6956,7 +6956,7 @@ exports[`SubtestsViewCompareOverTime Component Tests should render the subtests 
             </div>
           </div>
           <h2
-            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1h6hcmt-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1i5hwo1-MuiTypography-root"
           >
             PerfCompare
           </h2>

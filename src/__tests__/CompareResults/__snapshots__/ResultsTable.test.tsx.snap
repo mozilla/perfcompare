@@ -65,7 +65,7 @@ exports[`Results Table Should match snapshot 1`] = `
             </div>
           </div>
           <h2
-            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1h6hcmt-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1i5hwo1-MuiTypography-root"
           >
             PerfCompare
           </h2>
@@ -160,7 +160,7 @@ exports[`Results Table Should match snapshot 1`] = `
         </div>
       </div>
       <section
-        class="container_f1vob2r2"
+        class="container_famc77z"
       >
         <div
           class="MuiBox-root css-i3pbo"
@@ -1238,7 +1238,7 @@ exports[`Results Table Should match snapshot 1`] = `
                           </svg>
                         </span>
                         <span
-                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-uw5ul9-MuiTypography-root"
                         >
                           Hide profiling runs
                         </span>
@@ -3157,7 +3157,7 @@ exports[`Results Table for MannWhitneyResultsItem for mann-whitney-u testVersion
             </div>
           </div>
           <h2
-            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1h6hcmt-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-h2 perfcompare-header css-1i5hwo1-MuiTypography-root"
           >
             PerfCompare
           </h2>
@@ -3252,7 +3252,7 @@ exports[`Results Table for MannWhitneyResultsItem for mann-whitney-u testVersion
         </div>
       </div>
       <section
-        class="container_f1vob2r2"
+        class="container_famc77z"
       >
         <div
           class="MuiBox-root css-i3pbo"
@@ -4330,7 +4330,7 @@ exports[`Results Table for MannWhitneyResultsItem for mann-whitney-u testVersion
                           </svg>
                         </span>
                         <span
-                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-n290n7-MuiTypography-root"
+                          class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-uw5ul9-MuiTypography-root"
                         >
                           Hide profiling runs
                         </span>

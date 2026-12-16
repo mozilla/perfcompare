@@ -177,7 +177,7 @@ exports[`Search View renders correctly when there are no results 1`] = `
         </div>
       </div>
       <section
-        class="container_f17c4mxe"
+        class="container_f6zwdm7"
         data-testid="search-section"
       >
         <span

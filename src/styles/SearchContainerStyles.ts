@@ -10,6 +10,7 @@ export const SearchContainerStyles = (isHome: boolean) => {
        ***/
       maxWidth: '973px',
       margin: '0 auto',
+      marginTop: isHome ? `${Spacing.layoutLarge + 20}px` : '0px',
       marginBottom: isHome ? '0px' : `${Spacing.xxLarge}px`,
       display: 'flex',
       justifyContent: 'center',
