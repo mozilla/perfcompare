@@ -10,6 +10,10 @@ const landoInstances = {
 
 export type LandoInstance = keyof typeof landoInstances;
 
+export function isLandoInstance(value: string): value is LandoInstance {
+  return Object.hasOwn(landoInstances, value);
+}
+
 export type LandoRevision = LandoToCommit & { commit_id: string };
 
 const PENDING_STATUSES = new Set([
@@ -48,8 +52,8 @@ export function messageForMissingLandoRevision(
   return Strings.errors.lando.landedWithoutRevision(landoid, status);
 }
 
-async function fetchFromLando(url: string) {
-  const response = await fetch(url);
+async function fetchFromLando(url: string, signal?: AbortSignal) {
+  const response = signal ? await fetch(url, { signal }) : await fetch(url);
   if (!response.ok) {
     throw new Error(
       `Error when requesting lando: (${response.status}) ${response.statusText}`,
@@ -61,10 +65,11 @@ async function fetchFromLando(url: string) {
 export async function fetchRevisionFromLandoId(
   landoid: string,
   instance: LandoInstance = 'lando-prod',
+  signal?: AbortSignal,
 ): Promise<LandoRevision> {
   const host = landoInstances[instance] ?? landoInstances['lando-prod'];
   const url = `https://${host}/landing_jobs/${landoid}`;
-  const response = await fetchFromLando(url);
+  const response = await fetchFromLando(url, signal);
   const job = (await response.json()) as LandoToCommit;
 
   if (!hasCommitId(job)) {

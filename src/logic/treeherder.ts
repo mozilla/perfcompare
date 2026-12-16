@@ -27,6 +27,7 @@ type FetchProps = {
   framework: Framework['id'];
   replicates: boolean;
   testVersion?: TestVersion;
+  signal?: AbortSignal;
 };
 
 type FetchOverTimeProps = {
@@ -50,6 +51,7 @@ type FetchSubtestsProps = {
   newParentSignature: string;
   replicates: boolean;
   testVersion?: TestVersion;
+  signal?: AbortSignal;
 };
 
 type FetchSubtestsOverTimeProps = {
@@ -127,14 +129,14 @@ export function preserveFakeDataParam(params: URLSearchParams) {
   return params;
 }
 
-async function fetchFromTreeherder(url: string) {
+async function fetchFromTreeherder(url: string, signal?: AbortSignal) {
   let response: Response;
   if (useFakeTreeherder) {
     // Loaded lazily so that it's not part of the main bundle.
     const { fakeTreeherderFetch } = await import('./fakeTreeherder');
     response = await fakeTreeherderFetch(url);
   } else {
-    response = await fetch(url);
+    response = signal ? await fetch(url, { signal }) : await fetch(url);
   }
   if (!response.ok) {
     if (response.status === 400) {
@@ -161,6 +163,7 @@ export async function fetchCompareResults({
   framework,
   replicates,
   testVersion,
+  signal,
 }: FetchProps) {
   const searchParams = new URLSearchParams({
     base_repository: baseRepo,
@@ -173,7 +176,7 @@ export async function fetchCompareResults({
     test_version: testVersion ?? STUDENT_T,
   });
   const url = `${treeherderBaseURL}/api/perfcompare/results/?${searchParams.toString()}`;
-  const response = await fetchFromTreeherder(url);
+  const response = await fetchFromTreeherder(url, signal);
 
   return response.json() as Promise<CompareResultsItem[]>;
 }
@@ -221,6 +224,7 @@ export async function fetchSubtestsCompareResults({
   newParentSignature,
   replicates,
   testVersion,
+  signal,
 }: FetchSubtestsProps) {
   const searchParams = new URLSearchParams({
     base_repository: baseRepo,
@@ -235,7 +239,7 @@ export async function fetchSubtestsCompareResults({
   });
 
   const url = `${treeherderBaseURL}/api/perfcompare/results/?${searchParams.toString()}`;
-  const response = await fetchFromTreeherder(url);
+  const response = await fetchFromTreeherder(url, signal);
 
   return response.json() as Promise<CompareResultsItem[]>;
 }
@@ -310,9 +314,12 @@ function computeUrlFromSearchTermAndRepository({
 
 // This fetches the recent revisions on a specific repository, optionally
 // filtering by hash or author, using the Treeherder API /api/project.
-export async function fetchRecentRevisions(params: RecentRevisionsParams) {
+export async function fetchRecentRevisions(
+  params: RecentRevisionsParams,
+  signal?: AbortSignal,
+) {
   const url = computeUrlFromSearchTermAndRepository(params);
-  const response = await fetchFromTreeherder(url);
+  const response = await fetchFromTreeherder(url, signal);
 
   const json = (await response.json()) as { results: Changeset[] };
   return json.results;
