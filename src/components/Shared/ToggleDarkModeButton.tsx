@@ -1,23 +1,22 @@
-import { FormControlLabel, FormGroup } from '@mui/material';
+import DarkModeOutlined from '@mui/icons-material/DarkModeOutlined';
+import LightModeOutlined from '@mui/icons-material/LightModeOutlined';
 import Box from '@mui/material/Box';
 import Switch from '@mui/material/Switch';
 import { style } from 'typestyle';
 
 import { useAppSelector, useAppDispatch } from '../../hooks/app';
 import { updateThemeMode } from '../../reducers/ThemeSlice';
-import { Strings } from '../../resources/Strings';
-import { Spacing, FontsRaw, SwitchRaw } from '../../styles';
-
-const strings = Strings.components.header;
+import { Spacing, SwitchRaw } from '../../styles';
 
 function ToggleDarkMode() {
   const dispatch = useAppDispatch();
   const theme = useAppSelector((state) => state.theme.mode);
+  const isDark = theme == 'dark';
 
-  const switchStyle = SwitchRaw(theme === 'light' ? 'light' : 'dark');
+  const switchStyle = SwitchRaw(isDark ? 'dark' : 'light');
 
   const toggleColorMode = () => {
-    const themeMode = theme === 'light' ? 'dark' : 'light';
+    const themeMode = isDark ? 'light' : 'dark';
     dispatch(updateThemeMode(themeMode));
     localStorage.setItem('theme', themeMode);
   };
@@ -26,40 +25,25 @@ function ToggleDarkMode() {
     box: style({
       display: 'flex',
       alignItems: 'center',
-      padding: `${Spacing.xLarge}px`,
+      gap: `${Spacing.Small}px`,
       margin: 0,
       $nest: {
-        '.toggle-text': {
-          ...FontsRaw.BodyDefault,
-          margin: 0,
-        },
-        '.toggle-switch': {
-          ...switchStyle.stylesRaw,
-          marginLeft: `${Spacing.xxLarge}px`,
-        },
+        '.toggle-switch': switchStyle.stylesRaw,
       },
     }),
   };
 
   return (
     <Box className={`toggle-dark-mode ${styles.box}`}>
-      <FormGroup>
-        <FormControlLabel
-          className='toggle-text'
-          labelPlacement='start'
-          control={
-            <Switch
-              checked={theme == 'dark'}
-              onChange={toggleColorMode}
-              className='toggle-switch toggle-dark-mode'
-              name='toggle-dark-mode'
-              slotProps={{ input: { 'aria-label': 'Dark mode switch' } }}
-              id={theme == 'light' ? strings.darkMode : strings.lightMode}
-            />
-          }
-          label={`Switch to ${theme == 'light' ? strings.darkMode : strings.lightMode}`}
-        />
-      </FormGroup>
+      <LightModeOutlined sx={{ opacity: isDark ? 0.5 : 1 }} />
+      <Switch
+        checked={isDark}
+        onChange={toggleColorMode}
+        className='toggle-switch toggle-dark-mode'
+        name='toggle-dark-mode'
+        slotProps={{ input: { 'aria-label': 'Dark mode switch' } }}
+      />
+      <DarkModeOutlined sx={{ opacity: isDark ? 1 : 0.5 }} />
     </Box>
   );
 }
