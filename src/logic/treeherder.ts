@@ -136,7 +136,7 @@ async function fetchFromTreeherder(url: string, signal?: AbortSignal) {
     const { fakeTreeherderFetch } = await import('./fakeTreeherder');
     response = await fakeTreeherderFetch(url);
   } else {
-    response = signal ? await fetch(url, { signal }) : await fetch(url);
+    response = await fetch(url, { signal });
   }
   if (!response.ok) {
     if (response.status === 400) {

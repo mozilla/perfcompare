@@ -53,7 +53,7 @@ export function messageForMissingLandoRevision(
 }
 
 async function fetchFromLando(url: string, signal?: AbortSignal) {
-  const response = signal ? await fetch(url, { signal }) : await fetch(url);
+  const response = await fetch(url, { signal });
   if (!response.ok) {
     throw new Error(
       `Error when requesting lando: (${response.status}) ${response.statusText}`,
