@@ -1,8 +1,9 @@
 import type { CombinedResultsItemType } from '../types/state';
 
-// The `alertSummaryId` URL param, when it names a usable id. An empty or
-// malformed value still switches the "Show Alerting Tests" checkbox on — its
-// presence is what does that — but leaves the filter unnarrowed.
+// The `alertSummaryId` URL param, when it names a usable id. An absent, empty
+// or malformed value returns null, which switches the feature off entirely:
+// the "Show Alerting Tests" checkbox isn't even offered, because there would
+// be no summary to narrow to.
 export function parseAlertSummaryId(value: string | null): number | null {
   if (value === null || !/^\d+$/.test(value)) {
     return null;
