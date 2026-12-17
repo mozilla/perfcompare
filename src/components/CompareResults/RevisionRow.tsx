@@ -7,6 +7,7 @@ import { IconButton, Box } from '@mui/material';
 import Tooltip from '@mui/material/Tooltip';
 import { style } from 'typestyle';
 
+import AlertSummaryBadge from './AlertSummaryBadge';
 import { RetriggerButton } from './Retrigger/RetriggerButton';
 import RevisionRowExpandable from './RevisionRowExpandable';
 import { compareView, compareOverTimeView } from '../../common/constants';
@@ -27,6 +28,7 @@ import { determineSign } from '../../utils/revisionRowHelpers';
 import {
   getSubtestsCompareOverTimeLink,
   getSubtestsCompareWithBaseLink,
+  withAlertSummaryId,
 } from '../../utils/subtestsLinks';
 import { getPlatformIcon } from '../Shared/Icons/platformIcons';
 import SubtestsIcon from '../Shared/Icons/SubtestsIcon';
@@ -121,12 +123,29 @@ const revisionRow = style({
   },
 });
 
+// Inline padding on the badge strip. Predates the Spacing scale and has no
+// token, but the alert group's indent is derived from it below rather than
+// repeating the number.
+const BADGE_STRIP_INLINE_PADDING = 5;
+
+const BADGE_GAP = 6;
+
 const subtestCountsRow = style({
   display: 'flex',
-  gap: '6px',
+  gap: `${BADGE_GAP}px`,
   justifyContent: 'flex-end',
   gridColumn: '1 / -2',
-  padding: `0 5px ${Spacing.xSmall}px`,
+  flexWrap: 'wrap',
+  padding: `0 ${BADGE_STRIP_INLINE_PADDING}px ${Spacing.xSmall}px`,
+});
+
+const alertSummaryGroup = style({
+  display: 'flex',
+  gap: `${BADGE_GAP}px`,
+  flexWrap: 'wrap',
+  marginInlineEnd: 'auto',
+  // Matches .platform's indent, less the padding the strip already adds.
+  marginInlineStart: `${Spacing.xLarge - BADGE_STRIP_INLINE_PADDING}px`,
 });
 
 const loadingMessage = style({
@@ -151,6 +170,8 @@ const regressionPill = style(pillStyle);
 
 const improvementPill = style(pillStyle);
 
+const alertPill = style(pillStyle);
+
 function RevisionRow(props: RevisionRowProps) {
   const id = useId();
 
@@ -161,6 +182,7 @@ function RevisionRow(props: RevisionRowProps) {
     replicates,
     testVersion,
     expandAll,
+    alertSummaryId = null,
   } = props;
   const {
     platform,
@@ -173,6 +195,7 @@ function RevisionRow(props: RevisionRowProps) {
     new_app: newApp,
     new_runs_replicates: newRunsReplicates,
     base_runs_replicates: baseRunsReplicates,
+    alerts,
   } = result;
 
   const platformIcon = getPlatformIcon(platform);
@@ -193,7 +216,13 @@ function RevisionRow(props: RevisionRowProps) {
   }, [expandAll]);
 
   const { counts: subtestCounts, isLoading: subtestsLoading } =
-    useSubtestRegressionCount({ result, view, replicates, testVersion });
+    useSubtestRegressionCount({
+      result,
+      view,
+      replicates,
+      testVersion,
+      alertSummaryId,
+    });
 
   const toggleIsExpanded = () => {
     setExpanded(!expanded);
@@ -214,6 +243,25 @@ function RevisionRow(props: RevisionRowProps) {
           advancedColumns,
           expandedRow,
         );
+
+  // Full-width rows added under the data row: the loading message and the
+  // strip of badges and subtest pills. Both can be present at once.
+  const showSubtestStrip = subtestCounts !== null || Boolean(alerts?.length);
+  const extraGridRows = (subtestsLoading ? 1 : 0) + (showSubtestStrip ? 1 : 0);
+
+  // Only the alerting pill carries alertSummaryId, deliberately: the subtests
+  // icon and the regression/improvement pills are about the subtests at large,
+  // and narrowing those to one summary would hide the very rows they count.
+  //
+  // And only when every alerting subtest belongs to the same summary: the
+  // parameter names one, so with several the link would hide the rest.
+  const subtestAlertsLink =
+    subtestCounts?.alertSummaryIds.length === 1
+      ? withAlertSummaryId(
+          subtestsCompareLink,
+          subtestCounts.alertSummaryIds[0],
+        )
+      : subtestsCompareLink;
 
   return (
     <>
@@ -323,8 +371,13 @@ function RevisionRow(props: RevisionRowProps) {
           role='cell'
           sx={{
             backgroundColor: 'background.default',
-            ...((subtestsLoading || subtestCounts !== null) && {
-              gridRow: 'span 2',
+            // Span every row the grid actually has. While the subtests are
+            // being fetched a row with its own alert shows both the loading
+            // message and the badge strip, so a fixed span of 2 left the last
+            // column of the third row uncovered and the row background
+            // showing through on the right.
+            ...(extraGridRows > 0 && {
+              gridRow: `span ${1 + extraGridRows}`,
             }),
           }}
         >
@@ -353,9 +406,27 @@ function RevisionRow(props: RevisionRowProps) {
             Fetching subtests regressions and improvements...
           </div>
         )}
-        {subtestCounts !== null && (
+        {showSubtestStrip && (
           <div className={subtestCountsRow}>
-            {subtestCounts.regressionCount > 0 && (
+            {alerts?.length ? (
+              <div className={alertSummaryGroup}>
+                <AlertSummaryBadge alerts={alerts} className={alertPill} />
+              </div>
+            ) : null}
+            {(subtestCounts?.alertCount ?? 0) > 0 && (
+              <Box
+                component='a'
+                href={subtestAlertsLink}
+                target='_blank'
+                rel='noreferrer'
+                sx={{ backgroundColor: 'status.alert' }}
+                className={alertPill}
+              >
+                {subtestCounts?.alertCount} subtest{' '}
+                {subtestCounts?.alertCount === 1 ? 'alert' : 'alerts'}
+              </Box>
+            )}
+            {(subtestCounts?.regressionCount ?? 0) > 0 && (
               <Box
                 component='a'
                 href={subtestsCompareLink}
@@ -364,13 +435,13 @@ function RevisionRow(props: RevisionRowProps) {
                 sx={{ backgroundColor: 'status.regression' }}
                 className={regressionPill}
               >
-                {subtestCounts.regressionCount} subtest{' '}
-                {subtestCounts.regressionCount === 1
+                {subtestCounts?.regressionCount} subtest{' '}
+                {subtestCounts?.regressionCount === 1
                   ? 'regression'
                   : 'regressions'}
               </Box>
             )}
-            {subtestCounts.improvementCount > 0 && (
+            {(subtestCounts?.improvementCount ?? 0) > 0 && (
               <Box
                 component='a'
                 href={subtestsCompareLink}
@@ -379,8 +450,8 @@ function RevisionRow(props: RevisionRowProps) {
                 sx={{ backgroundColor: 'status.improvement' }}
                 className={improvementPill}
               >
-                {subtestCounts.improvementCount} subtest{' '}
-                {subtestCounts.improvementCount === 1
+                {subtestCounts?.improvementCount} subtest{' '}
+                {subtestCounts?.improvementCount === 1
                   ? 'improvement'
                   : 'improvements'}
               </Box>
@@ -406,6 +477,9 @@ interface RevisionRowProps {
   replicates: boolean;
   testVersion: TestVersion;
   expandAll: boolean;
+  // Set while the table is narrowed to one Perfherder alert summary: the
+  // subtest alert pill then counts only that summary's alerting subtests.
+  alertSummaryId?: number | null;
 }
 
 export default RevisionRow;

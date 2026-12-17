@@ -18,6 +18,7 @@ import useTableFilters, {
 import useTableSort, { sortResults } from '../../../hooks/useTableSort';
 import type { CombinedResultsItemType } from '../../../types/state';
 import type { TestVersion } from '../../../types/types';
+import { rowHasAlert } from '../../../utils/alertFilter';
 import { getColumnsConfiguration } from '../../../utils/rowTemplateColumns';
 
 type SubtestsResults = {
@@ -72,6 +73,8 @@ function resultMatchesSearchTerm(
 
 type ResultsTableProps = {
   filteringSearchTerm: string;
+  showAlertingTests: boolean;
+  alertSummaryId: number | null;
   resultsPromise:
     | CombinedResultsItemType[]
     | Promise<CombinedResultsItemType[]>;
@@ -81,6 +84,8 @@ type ResultsTableProps = {
 
 function SubtestsResultsTable({
   filteringSearchTerm,
+  showAlertingTests,
+  alertSummaryId,
   resultsPromise,
   replicates,
   testVersion,
@@ -138,15 +143,25 @@ function SubtestsResultsTable({
       >
         <Await resolve={resultsPromise}>
           {(results: CombinedResultsItemType[]) => {
+            // Narrowed before filtering, and reused by getFilterHiddenSummary
+            // below so it doesn't blame column filters for rows this hid.
+            const alertingResults = useMemo(
+              () =>
+                showAlertingTests
+                  ? results.filter((row) => rowHasAlert(row, alertSummaryId))
+                  : results,
+              [results, showAlertingTests, alertSummaryId],
+            );
+
             const filteredResults = useMemo(() => {
               return filterResults(
                 columnsConfiguration,
-                results,
+                alertingResults,
                 filteringSearchTerm,
                 tableFilters,
                 resultMatchesSearchTerm,
               );
-            }, [results, filteringSearchTerm, tableFilters]);
+            }, [alertingResults, filteringSearchTerm, tableFilters]);
 
             const filteredAndSortedResults = useMemo(() => {
               return sortResults(
@@ -167,22 +182,23 @@ function SubtestsResultsTable({
             const { activeFilters, hiddenCount: hiddenByFilters } =
               getFilterHiddenSummary(
                 columnsConfiguration,
-                results,
+                alertingResults,
                 filteringSearchTerm,
                 tableFilters,
                 resultMatchesSearchTerm,
                 filteredResults.length,
               );
 
-            // Gate on the count here (rather than only inside
-            // FilteredRowsNotice) so that when nothing is hidden no element
-            // enters the tree — otherwise its slot would shift the React-
-            // generated ids of the rows below it.
+            // Gate here (rather than only inside FilteredRowsNotice) so
+            // that when there is nothing to say no element enters the tree —
+            // otherwise its slot would shift the React-generated ids of the
+            // rows below it.
             const notice =
-              hiddenByFilters > 0 ? (
+              hiddenByFilters > 0 || alertSummaryId !== null ? (
                 <FilteredRowsNotice
                   hiddenCount={hiddenByFilters}
                   activeFilters={activeFilters}
+                  alertSummaryId={alertSummaryId}
                 />
               ) : null;
 

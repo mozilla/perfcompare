@@ -33,11 +33,14 @@ interface Props {
   resultsPromise: Promise<CombinedResultsItemType[][]>;
   expandAll: boolean;
   hideProfiling: boolean;
+  showAlertingTests: boolean;
+  alertSummaryIdInUrl: boolean;
   onSearchTermChange: (searchTerm: string) => unknown;
   onFrameworkChange: (selection: Framework['id'][]) => unknown;
   onTestVersionChange: (testType: TestVersion) => void;
   onExpandAllChange: (checked: boolean) => void;
   onHideProfilingChange: (checked: boolean) => void;
+  onShowAlertingTestsChange: (checked: boolean) => void;
 }
 export default function ResultsControls({
   initialSearchTerm,
@@ -46,11 +49,14 @@ export default function ResultsControls({
   resultsPromise,
   expandAll,
   hideProfiling,
+  showAlertingTests,
+  alertSummaryIdInUrl,
   onSearchTermChange,
   onFrameworkChange,
   onTestVersionChange,
   onExpandAllChange,
   onHideProfilingChange,
+  onShowAlertingTestsChange,
 }: Props) {
   const mode = useAppSelector((state) => state.theme.mode);
   const dispatch = useAppDispatch();
@@ -101,6 +107,28 @@ export default function ResultsControls({
             whiteSpace: 'nowrap',
           }}
         >
+          {alertSummaryIdInUrl && (
+            <Tooltip
+              title='Show only the tests in the Perfherder alert summary this link came from, including those that alerted in their subtests'
+              placement='top'
+            >
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showAlertingTests}
+                    onChange={(e) =>
+                      onShowAlertingTestsChange(e.target.checked)
+                    }
+                    size='small'
+                    slotProps={{
+                      input: { 'aria-label': 'Show Alerting Tests' },
+                    }}
+                  />
+                }
+                label='Show Alerting Tests'
+              />
+            </Tooltip>
+          )}
           <Tooltip title='Show the "How to read the results" guide above the table'>
             <FormControlLabel
               control={

@@ -160,6 +160,10 @@ export const Strings = {
       lower: 'Lower is better',
       higher: 'Higher is better',
     },
+    alertSummaryBadge: {
+      label: (summaryId: number) => `#${summaryId}`,
+      ariaLabel: (summaryId: number) => `Perfherder alert summary ${summaryId}`,
+    },
     expandableRow: {
       title: {
         expand: 'expand this row',
@@ -182,6 +186,10 @@ export const Strings = {
       summary: (count: number) =>
         `${count} ${count === 1 ? 'row' : 'rows'} hidden by filters`,
       profilingRuns: 'Profiling runs',
+      alertSummary: (alertSummaryId: number) =>
+        `Showing only the tests in Perfherder alert summary ${alertSummaryId}.`,
+      alertSummaryLink: 'View the alert in Perfherder',
+      checkingSubtests: 'Still checking subtests, so more rows may appear.',
     },
     comparisonRevisionDropdown: {
       allRevisions: {

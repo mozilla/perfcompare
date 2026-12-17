@@ -157,6 +157,8 @@ describe('useSubtestRegressionCount', () => {
       expect(hookResult.current.counts).toEqual({
         regressionCount: 2,
         improvementCount: 1,
+        alertCount: 0,
+        alertSummaryIds: [],
       });
       expect(hookResult.current.isLoading).toBe(false);
     });
@@ -183,6 +185,8 @@ describe('useSubtestRegressionCount', () => {
       expect(hookResult.current.counts).toEqual({
         regressionCount: 2,
         improvementCount: 1,
+        alertCount: 0,
+        alertSummaryIds: [],
       });
       expect(hookResult.current.isLoading).toBe(false);
     });
@@ -465,5 +469,91 @@ describe('memoizedFetchSubtestsCompareOverTimeResults', () => {
     const promise2 = realMemoized(makeParams());
 
     expect(promise1).not.toBe(promise2);
+  });
+});
+
+describe('useSubtestRegressionCount alert counting', () => {
+  it('counts how many subtests carry an alert, not how many alerts there are', async () => {
+    mockedFetchCompare.mockResolvedValue([
+      makeStudentTSubtest({
+        is_regression: true,
+        alerts: [{ id: 1, summary_id: 54797 }],
+      }),
+      // Two alerts on one subtest still counts as one alerting subtest.
+      makeStudentTSubtest({
+        alerts: [
+          { id: 2, summary_id: 54797 },
+          { id: 3, summary_id: 54797 },
+        ],
+      }),
+      makeStudentTSubtest({ alerts: [] }),
+      makeStudentTSubtest(),
+    ]);
+
+    const { result: hookResult } = renderHook(() =>
+      useSubtestRegressionCount({
+        result: baseResult,
+        view: compareView,
+        replicates: false,
+        testVersion: 'student-t',
+      }),
+    );
+
+    await waitFor(() => {
+      expect(hookResult.current.counts).toEqual({
+        regressionCount: 1,
+        improvementCount: 0,
+        alertCount: 2,
+        // Three alerts, one summary: deduped, so the pill can link to it.
+        alertSummaryIds: [54797],
+      });
+    });
+  });
+
+  it('counts only the named summary when the table is narrowed to one', async () => {
+    mockedFetchCompare.mockResolvedValue([
+      makeStudentTSubtest({ alerts: [{ id: 1, summary_id: 55471 }] }),
+      makeStudentTSubtest({ alerts: [{ id: 2, summary_id: 55365 }] }),
+      makeStudentTSubtest({ alerts: [{ id: 3, summary_id: 55471 }] }),
+    ]);
+
+    const { result: hookResult } = renderHook(() =>
+      useSubtestRegressionCount({
+        result: baseResult,
+        view: compareView,
+        replicates: false,
+        testVersion: 'student-t',
+        alertSummaryId: 55471,
+      }),
+    );
+
+    await waitFor(() => {
+      // The subtest alerting under 55365 is another summary's business.
+      expect(hookResult.current.counts?.alertCount).toBe(2);
+      expect(hookResult.current.counts?.alertSummaryIds).toEqual([55471]);
+    });
+  });
+
+  it('collects every distinct summary the subtests alerted under', async () => {
+    mockedFetchCompare.mockResolvedValue([
+      makeStudentTSubtest({ alerts: [{ id: 1, summary_id: 54797 }] }),
+      makeStudentTSubtest({ alerts: [{ id: 2, summary_id: 54785 }] }),
+      makeStudentTSubtest({ alerts: [{ id: 3, summary_id: 54797 }] }),
+    ]);
+
+    const { result: hookResult } = renderHook(() =>
+      useSubtestRegressionCount({
+        result: baseResult,
+        view: compareView,
+        replicates: false,
+        testVersion: 'student-t',
+      }),
+    );
+
+    await waitFor(() => {
+      expect(hookResult.current.counts?.alertSummaryIds).toEqual([
+        54797, 54785,
+      ]);
+    });
   });
 });
