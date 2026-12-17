@@ -244,6 +244,11 @@ function RevisionRow(props: RevisionRowProps) {
           expandedRow,
         );
 
+  // Full-width rows added under the data row: the loading message and the
+  // strip of badges and subtest pills. Both can be present at once.
+  const showSubtestStrip = subtestCounts !== null || Boolean(alerts?.length);
+  const extraGridRows = (subtestsLoading ? 1 : 0) + (showSubtestStrip ? 1 : 0);
+
   // Only the alerting pill carries alertSummaryId, deliberately: the subtests
   // icon and the regression/improvement pills are about the subtests at large,
   // and narrowing those to one summary would hide the very rows they count.
@@ -366,10 +371,13 @@ function RevisionRow(props: RevisionRowProps) {
           role='cell'
           sx={{
             backgroundColor: 'background.default',
-            ...((subtestsLoading ||
-              subtestCounts !== null ||
-              Boolean(alerts?.length)) && {
-              gridRow: 'span 2',
+            // Span every row the grid actually has. While the subtests are
+            // being fetched a row with its own alert shows both the loading
+            // message and the badge strip, so a fixed span of 2 left the last
+            // column of the third row uncovered and the row background
+            // showing through on the right.
+            ...(extraGridRows > 0 && {
+              gridRow: `span ${1 + extraGridRows}`,
             }),
           }}
         >
@@ -398,7 +406,7 @@ function RevisionRow(props: RevisionRowProps) {
             Fetching subtests regressions and improvements...
           </div>
         )}
-        {(subtestCounts !== null || Boolean(alerts?.length)) && (
+        {showSubtestStrip && (
           <div className={subtestCountsRow}>
             {alerts?.length ? (
               <div className={alertSummaryGroup}>
