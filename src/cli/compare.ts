@@ -21,7 +21,10 @@ import type { AdvancedColumns, Framework } from '../types/types';
 import { parseAdvancedColumns } from '../utils/advancedColumnsUrl';
 import { isProfilingRun, SHOW_PROFILING_PARAM } from '../utils/profilingRuns';
 import type { PlatformSubtestResults } from '../utils/subtestMatrix';
-import { getCrossPlatformSubtestsLink } from '../utils/subtestsLinks';
+import {
+  CROSS_PLATFORM_SIGNATURES_PARAM,
+  encodeParentSignatures,
+} from '../utils/subtestsLinks';
 import { INITIALIZED_PARAM } from '../utils/tableStatePersistence';
 
 const requestTimeout = () => AbortSignal.timeout(30_000);
@@ -282,7 +285,7 @@ export async function compare(
   const includesRow = (row: ResultRow) =>
     matchesName(row.suite, command.suite) &&
     matchesName(row.platform, command.platform);
-  const scope = command.directSubtests
+  const scope = command.directParents
     ? []
     : (await fetchParents()).filter(
         (row) =>
@@ -293,7 +296,7 @@ export async function compare(
                 id === String(row.base_signature_id) ||
                 id === String(row.new_signature_id),
             )) &&
-          matchesSearch(row, command.search, false),
+          matchesSearch(row, command.parentSearch, false),
       );
   const unprofiled = scope.filter(
     (row) => command.showProfiling || !isProfilingRun(row),
@@ -310,11 +313,11 @@ export async function compare(
   ) {
     throw new Error('Select a single suite, test and framework for --matrix.');
   }
-  const parents = command.directSubtests
-    ? [command.directSubtests]
-    : command.subtests
+  const parents =
+    command.directParents ??
+    (command.subtests
       ? visible.map(parentFor).filter((parent) => parent !== null)
-      : [];
+      : []);
 
   const matrixPlatforms: PlatformSubtestResults[] = [];
   let rows = visible.map((row) => ({ row, parent: null as Parent | null }));
@@ -327,9 +330,8 @@ export async function compare(
           (row) =>
             includesRow(row) &&
             matchesName(row.test, command.subtest) &&
-            (!command.directSubtests ||
-              matchesSearch(row, command.search, true)) &&
-            (!command.directSubtests ||
+            matchesSearch(row, command.childSearch, true) &&
+            (!command.directParents ||
               !command.signatures.length ||
               command.signatures.includes(String(row.base_signature_id)) ||
               command.signatures.includes(String(row.new_signature_id))),
@@ -340,7 +342,7 @@ export async function compare(
       ({ row }) => command.showProfiling || !isProfilingRun(row),
     );
     hiddenProfiling = matches.length - rows.length;
-    if (command.directSubtests)
+    if (command.directParents)
       rows = rows.filter(({ row }) => command.filters.matches(row));
     if (command.matrix) {
       const byParent = new Map<string, PlatformSubtestResults>();
@@ -355,12 +357,15 @@ export async function compare(
           error: subtests.has(key) ? undefined : 'Fetch failed',
         });
       }
-      if (command.directSubtests && rows.length)
-        byParent.set(parentKey(command.directSubtests), {
-          ...command.directSubtests,
-          platform: rows[0].row.platform,
-          results: [],
-        });
+      for (const parent of command.directParents ?? []) {
+        const first = rows.find((match) => match.parent === parent);
+        if (first)
+          byParent.set(parentKey(parent), {
+            ...parent,
+            platform: first.row.platform,
+            results: [],
+          });
+      }
       for (const { row, parent } of rows)
         if (parent) byParent.get(parentKey(parent))?.results.push(row);
       matrixPlatforms.push(...byParent.values());
@@ -397,34 +402,38 @@ export async function compare(
   );
   const counts = countResults(matching.map(({ summary }) => summary));
 
+  const crossPlatform =
+    parents.length > 1 && (command.matrix || command.directParents);
   const linkParent = parents.length === 1 ? parents[0] : undefined;
-  const crossPlatformLink =
-    command.matrix && parents.length > 1
-      ? getCrossPlatformSubtestsLink(visible, test)
-      : null;
   const url = new URL(
-    crossPlatformLink ??
-      (linkParent ? 'subtests-compare-results' : compareView),
+    crossPlatform
+      ? 'subtests-cross-platform-results'
+      : linkParent
+        ? 'subtests-compare-results'
+        : compareView,
     'https://perf.compare',
   );
-  if (crossPlatformLink) {
-    for (const [key, value] of Object.entries({
-      baseRev,
-      baseRepo,
-      newRev,
-      newRepo,
-    }))
-      url.searchParams.set(key, value);
-    if (command.subtest) url.searchParams.set('search', command.subtest);
+  url.search = new URLSearchParams({
+    baseRev,
+    baseRepo,
+    newRev,
+    newRepo,
+    test_version: test,
+  }).toString();
+  const search =
+    crossPlatform || linkParent
+      ? [command.subtest, command.childSearch]
+      : [command.suite, command.platform, command.parentSearch];
+  if (search.some(Boolean))
+    url.searchParams.set('search', search.filter(Boolean).join(' '));
+  if (crossPlatform) {
+    url.searchParams.set('framework', String(parents[0].framework));
+    url.searchParams.set(
+      CROSS_PLATFORM_SIGNATURES_PARAM,
+      encodeParentSignatures(parents),
+    );
   } else {
-    url.search = new URLSearchParams({
-      baseRev,
-      baseRepo,
-      newRev,
-      newRepo,
-      test_version: test,
-    }).toString();
-    if (!linkParent || command.directSubtests) {
+    if (!linkParent || command.directParents) {
       for (const [key, value] of command.filters.applied)
         url.searchParams.set(key, value);
       if (command.advancedColumns)
@@ -432,11 +441,6 @@ export async function compare(
     }
     if (replicates) url.searchParams.set('replicates', '');
     if (command.showProfiling) url.searchParams.set(SHOW_PROFILING_PARAM, '');
-    const search = linkParent
-      ? [command.subtest, command.directSubtests ? command.search : undefined]
-      : [command.suite, command.platform, command.search];
-    if (search.some(Boolean))
-      url.searchParams.set('search', search.filter(Boolean).join(' '));
     if (command.sort.key === 'magnitude') {
       const column = magnitudeColumn(parseAdvancedColumns(url.searchParams));
       url.searchParams.set('sort', `${column}|${command.sort.direction}`);
@@ -478,7 +482,7 @@ export async function compare(
       ...counts,
       hiddenProfiling,
       ...(command.subtests &&
-        !command.directSubtests && { hiddenProfilingParents: hiddenParents }),
+        !command.directParents && { hiddenProfilingParents: hiddenParents }),
     },
     changesOnly: command.changesOnly,
     matrix,

@@ -19,19 +19,23 @@ type Filter = {
 export function websiteFilters(
   params: URLSearchParams,
   test: TestVersion,
-  directSubtests: boolean,
+  table: 'results' | 'subtests' | 'crossPlatform',
 ) {
   const advanced = parseAdvancedColumns(params);
   const columns = new Map<string, Filter>();
-  if (!directSubtests) columns.set('platform', platformFilter);
-  if (test === MANN_WHITNEY_U) {
-    columns.set('status', mannWhitneyStatusFilter);
-    if (!advanced.cliffsDelta && !advanced.cles)
-      columns.set('magnitude', magnitudeFilter);
-    if (advanced.significance) columns.set('significance', significanceFilter);
-  } else {
-    columns.set('status', studentTStatusFilter);
-    columns.set('confidence', confidenceFilter);
+  if (table === 'results') columns.set('platform', platformFilter);
+  // The cross-platform table's columns are platforms, so its filters don't map.
+  if (table !== 'crossPlatform') {
+    if (test === MANN_WHITNEY_U) {
+      columns.set('status', mannWhitneyStatusFilter);
+      if (!advanced.cliffsDelta && !advanced.cles)
+        columns.set('magnitude', magnitudeFilter);
+      if (advanced.significance)
+        columns.set('significance', significanceFilter);
+    } else {
+      columns.set('status', studentTStatusFilter);
+      columns.set('confidence', confidenceFilter);
+    }
   }
   const notes: string[] = [];
   const applied = new Map<string, string>();

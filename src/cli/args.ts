@@ -11,6 +11,10 @@ import {
 } from '../common/constants';
 import { isLandoInstance } from '../logic/lando';
 import { SHOW_PROFILING_PARAM } from '../utils/profilingRuns';
+import {
+  CROSS_PLATFORM_SIGNATURES_PARAM,
+  decodeParentSignatures,
+} from '../utils/subtestsLinks';
 
 const testVersions = [MANN_WHITNEY_U, STUDENT_T];
 const revisionPattern = /^[a-f\d]{1,40}$/i;
@@ -29,10 +33,11 @@ function comparisonLink(value: string) {
       '/compare-results',
       '/compare-lando-results',
       '/subtests-compare-results',
+      '/subtests-cross-platform-results',
     ].includes(route)
   ) {
     throw new Error(
-      'Use a PerfCompare revision, Lando, or subtest comparison URL.',
+      'Use a PerfCompare revision, Lando, subtest or cross-platform comparison URL.',
     );
   }
   const params = url.searchParams;
@@ -273,42 +278,52 @@ export function parseCommand(args: string[]) {
     throw new Error('Use --exact with --suite, --subtest or --platform.');
   const suite = values.suite?.trim().toLowerCase();
   const subtest = values.subtest?.trim().toLowerCase();
-  const directSubtests =
-    link?.route === '/subtests-compare-results'
-      ? {
-          framework: frameworkIds[0],
+  const isSubtestLink = link?.route === '/subtests-compare-results';
+  const isCrossPlatformLink =
+    link?.route === '/subtests-cross-platform-results';
+  const directParents = isSubtestLink
+    ? [
+        {
           baseParentSignature: link.params.get('baseParentSignature') ?? '',
           newParentSignature: link.params.get('newParentSignature') ?? '',
-        }
+        },
+      ]
+    : isCrossPlatformLink
+      ? decodeParentSignatures(
+          link.params.get(CROSS_PLATFORM_SIGNATURES_PARAM) ?? '',
+        )
       : undefined;
   if (
-    directSubtests &&
+    directParents &&
     (frameworkIds.length !== 1 ||
-      !idPattern.test(directSubtests.baseParentSignature) ||
-      !idPattern.test(directSubtests.newParentSignature))
+      directParents.some(
+        (parent) =>
+          !idPattern.test(parent.baseParentSignature) ||
+          !idPattern.test(parent.newParentSignature),
+      ))
   ) {
     throw new Error(
       'A subtest URL must specify one framework and both parent signatures.',
     );
   }
-  const matrix = values.matrix ?? false;
-  if (
-    matrix &&
-    (values.raw ||
-      values.details ||
-      values.modes ||
-      values.spread ||
-      values.sensitivity ||
-      values['job-check'])
-  ) {
+  const diagnostics = Boolean(
+    values.raw ||
+    values.details ||
+    values.modes ||
+    values.spread ||
+    values.sensitivity ||
+    values['job-check'],
+  );
+  const matrix = values.matrix ?? (isCrossPlatformLink && !diagnostics);
+  if (matrix && diagnostics) {
     throw new Error(
       'For individual diagnostics use --subtest NAME without --matrix.',
     );
   }
   const subtests = Boolean(
-    matrix || values.subtests || subtest || directSubtests,
+    matrix || values.subtests || subtest || directParents,
   );
-  if (subtests && !directSubtests && !suite && !signatures.length) {
+  if (subtests && !directParents && !suite && !signatures.length) {
     throw new Error(
       'Scope subtests with --suite or --signature for the parent result.',
     );
@@ -319,11 +334,17 @@ export function parseCommand(args: string[]) {
   if (values.all && values['changes-only']) {
     throw new Error('Choose --all or --changes-only.');
   }
+  // A link's search applies to the table it came from: suite rows, or the
+  // subtests of a subtest or cross-platform link.
   const search = link?.params.get('search')?.trim() ?? '';
   const filters = websiteFilters(
     link?.params ?? new URLSearchParams(),
     test,
-    Boolean(directSubtests),
+    isCrossPlatformLink
+      ? 'crossPlatform'
+      : isSubtestLink
+        ? 'subtests'
+        : 'results',
   );
   const notes = filters.notes;
   const requestedSort = values.sort ?? link?.params.get('sort') ?? 'changes';
@@ -401,8 +422,12 @@ export function parseCommand(args: string[]) {
     matrix,
     subtests,
     subtest,
-    directSubtests,
-    search,
+    directParents: directParents?.map((parent) => ({
+      framework: frameworkIds[0],
+      ...parent,
+    })),
+    parentSearch: directParents ? '' : search,
+    childSearch: directParents ? search : '',
     sort,
     notes,
     changesOnly:

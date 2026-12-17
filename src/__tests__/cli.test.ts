@@ -709,3 +709,52 @@ it('writes the magnitude sort as the column the linked layout shows', async () =
   expect(await sortFor('cles')).toBe('effects|desc');
   expect(await sortFor('significance')).toBe('magnitude|desc');
 });
+
+it('round-trips a cross-platform matrix link', async () => {
+  mockTwoPlatformSuite();
+  const first = await compare(
+    command('--suite', 'sp3', '--matrix', '--subtest', 'A'),
+  );
+  const parsed = parseLink(first.url);
+  expect(parsed).toMatchObject({
+    matrix: true,
+    childSearch: 'a',
+    parentSearch: '',
+    directParents: [
+      { framework: 13, baseParentSignature: '1', newParentSignature: '1' },
+      { framework: 13, baseParentSignature: '2', newParentSignature: '2' },
+    ],
+  });
+  const second = await compare(parsed);
+  expect(second.url).toBe(first.url);
+  expect(second.matrix?.columns).toEqual(first.matrix?.columns);
+  expect(second.matrix?.tests).toEqual(first.matrix?.tests);
+});
+
+it('parses cross-platform links', () => {
+  const link = `https://perf.compare/subtests-cross-platform-results?baseRev=${base}&newRev=${head}&framework=13&sigs=1.2_3`;
+  expect(parseLink(link).directParents).toEqual([
+    { framework: 13, baseParentSignature: '1', newParentSignature: '1' },
+    { framework: 13, baseParentSignature: '2', newParentSignature: '3' },
+  ]);
+  expect(parseLink(link, '--subtest', 'A', '--details').matrix).toBe(false);
+  expect(parseLink(`${link}&filter_status=regression`).notes).toContain(
+    'Inactive or unsupported website filter "filter_status" was ignored.',
+  );
+  expect(() => parseLink(link.replace('1.2_3', '1.x'))).toThrow('sigs');
+  expect(() => parseLink(`${link}&framework=1`)).toThrow('one framework');
+});
+
+it("keeps a link's search scoped to the table it came from", () => {
+  expect(
+    parseLink(`${site}&search=linux64`, '--suite', 'sp3', '--matrix'),
+  ).toMatchObject({
+    parentSearch: 'linux64',
+    childSearch: '',
+  });
+  expect(
+    parseLink(
+      `https://perf.compare/subtests-compare-results?baseRev=${base}&newRev=${head}&framework=13&baseParentSignature=1&newParentSignature=1&search=todo`,
+    ),
+  ).toMatchObject({ parentSearch: '', childSearch: 'todo' });
+});

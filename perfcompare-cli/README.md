@@ -96,8 +96,9 @@ can differ. The website's normality check on run scores appears as
 
 ## How links and flags map
 
-- **Links:** revision, Lando and subtest comparison URLs all work. Lando job IDs
-  are resolved, and the link's repositories, frameworks, test, search and sort
+- **Links:** revision, Lando, subtest and cross-platform comparison URLs all
+  work, including the links the CLI prints. A cross-platform link shows the
+  matrix by default. Lando job IDs are resolved, and the link's repositories, frameworks, test, search and sort
   are used. Filters apply for the columns visible in the linked table, including
   advanced columns. A suite link's search and filters select the suite rows when
   drilling into subtests. Unsupported filters and sorts produce notes. Browser
