@@ -366,6 +366,7 @@ export const platformMap: Record<Platform, string> = {
 
 export const MANN_WHITNEY_U = 'mann-whitney-u' as TestVersion;
 export const STUDENT_T = 'student-t' as TestVersion;
+export const DEFAULT_TEST_VERSION = MANN_WHITNEY_U;
 
 // The results table locks to this width so the column headers never shrink
 // below their controls and collide. On narrower screens the page scrolls

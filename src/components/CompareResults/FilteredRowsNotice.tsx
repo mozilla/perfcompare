@@ -8,6 +8,7 @@ interface FilteredRowsNoticeProps {
   hiddenCount: number;
   // The columns doing the hiding, with the value labels they exclude.
   activeFilters: ActiveColumnFilter[];
+  profilingRunsHidden?: boolean;
 }
 
 // Tells the user that column filters are hiding rows, and which ones — so a
@@ -16,14 +17,20 @@ interface FilteredRowsNoticeProps {
 function FilteredRowsNotice({
   hiddenCount,
   activeFilters,
+  profilingRunsHidden = false,
 }: FilteredRowsNoticeProps) {
   if (hiddenCount <= 0) {
     return null;
   }
 
-  const reasons = activeFilters
-    .map((filter) => `${filter.name}: ${filter.excludedLabels.join(', ')}`)
-    .join(' • ');
+  const reasons = [
+    ...activeFilters.map(
+      (filter) => `${filter.name}: ${filter.excludedLabels.join(', ')}`,
+    ),
+    ...(profilingRunsHidden
+      ? [Strings.components.filteredRowsNotice.profilingRuns]
+      : []),
+  ].join(' • ');
 
   return (
     <Alert

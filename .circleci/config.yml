@@ -1,7 +1,7 @@
 version: 2.1
 orbs:
   node: circleci/node@5.1.0
-  codecov: codecov/codecov@6.0.0
+  codecov: codecov/codecov@6.1.0
 
 executors:
   node:
@@ -14,6 +14,9 @@ jobs:
     steps:
       - checkout
       - node/install-packages
+      - run:
+          name: CLI build and offline tests
+          command: npm run test:cli
       - run:
           name: accessibility
           command: npm run test:a11y || true
@@ -35,6 +38,9 @@ jobs:
       - run:
           name: prettier
           command: npm run format:check
+      - run:
+          name: dependency PR agent scripts
+          command: npm run test:agent-scripts
 
   typescript:
     executor: node

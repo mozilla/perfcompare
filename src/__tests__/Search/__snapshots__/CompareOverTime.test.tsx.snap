@@ -871,7 +871,7 @@ exports[`Compare Over Time selects and displays new time range when clicked 1`] 
 <ul
   aria-labelledby="select-timerange-label"
   class="MuiList-root MuiList-padding MuiMenu-list css-1toxriw-MuiList-root-MuiMenu-list"
-  id="_r_7u_"
+  id="_r_7v_"
   role="listbox"
   tabindex="-1"
 >
@@ -1026,7 +1026,7 @@ exports[`Compare Over Time selects and displays the number of data points when c
 <ul
   aria-labelledby="select-datapoints-label"
   class="MuiList-root MuiList-padding MuiMenu-list css-1toxriw-MuiList-root-MuiMenu-list"
-  id="_r_8t_"
+  id="_r_8u_"
   role="listbox"
   tabindex="-1"
 >
@@ -1490,7 +1490,7 @@ exports[`Compare Over Time should have an edit mode in Results View: After click
                     autocapitalize="none"
                     autocomplete="off"
                     class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-16cokj7-MuiInputBase-input-MuiOutlinedInput-input"
-                    id="_r_gd_"
+                    id="_r_gg_"
                     placeholder="Search by revision ID or author email"
                     role="combobox"
                     spellcheck="false"
@@ -2439,7 +2439,7 @@ exports[`Compare Over Time should remove the checked revision once X button is c
                     autocapitalize="none"
                     autocomplete="off"
                     class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-9wexq8-MuiInputBase-input-MuiOutlinedInput-input"
-                    id="_r_b1_"
+                    id="_r_b2_"
                     placeholder="Search by revision ID or author email"
                     role="combobox"
                     spellcheck="false"
@@ -3508,7 +3508,7 @@ exports[`Compare Over Time should update base repo, revisions and time-range aft
                     autocapitalize="none"
                     autocomplete="off"
                     class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd MuiAutocomplete-input MuiAutocomplete-inputFocused css-16cokj7-MuiInputBase-input-MuiOutlinedInput-input"
-                    id="_r_hn_"
+                    id="_r_hr_"
                     placeholder="Search by revision ID or author email"
                     role="combobox"
                     spellcheck="false"

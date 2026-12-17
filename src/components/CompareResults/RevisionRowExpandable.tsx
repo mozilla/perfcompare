@@ -20,7 +20,10 @@ import type {
   MannWhitneyResultsItem,
 } from '../../types/state';
 import { TestVersion } from '../../types/types';
-import { bandwidthFor } from '../../utils/kdeAnalysis';
+import {
+  DEFAULT_VALLEY_THRESHOLD,
+  sharedBandwidthFor,
+} from '../../utils/kdeAnalysis';
 
 // Show the smoothing slider when the bandwidth exceeds half the data range —
 // at that point the KDE curve is genuinely flat and the user may want to dial
@@ -51,7 +54,7 @@ function RevisionRowExpandable(props: RevisionRowExpandableProps) {
   // Valley-depth threshold for the mode-detection slider rendered next to the
   // chart. Lifted to this row so the future mode-blurb panel can read the same
   // detected modes without recomputing the KDE.
-  const [vt, setVt] = useState(0.5);
+  const [vt, setVt] = useState(DEFAULT_VALLEY_THRESHOLD);
   const [showModes, setShowModes] = useState(true);
 
   const {
@@ -100,9 +103,8 @@ function RevisionRowExpandable(props: RevisionRowExpandableProps) {
   useEffect(() => setBwMultiplier(1.0), [baseValues, newValues]);
 
   const { sharedBw, isLargeBw } = useMemo(() => {
-    const baseBw = bandwidthFor(baseValues, isSubtest) ?? 0;
-    const newBw = bandwidthFor(newValues, isSubtest) ?? 0;
-    const rawSharedBw = Math.max(baseBw, newBw);
+    const rawSharedBw =
+      sharedBandwidthFor(baseValues, newValues, isSubtest) ?? 0;
     const sharedBwOut =
       rawSharedBw > 0 ? rawSharedBw * bwMultiplier : undefined;
     // `isLargeBw` keys on the UNSCALED bandwidth so the slider stays visible

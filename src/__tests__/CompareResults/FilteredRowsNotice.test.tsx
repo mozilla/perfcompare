@@ -40,4 +40,17 @@ describe('FilteredRowsNotice', () => {
       'Significance: Noise • Status: No changes, Improvement',
     );
   });
+
+  it('lists hidden profiling runs as a reason', () => {
+    render(
+      <FilteredRowsNotice
+        hiddenCount={4}
+        activeFilters={filters}
+        profilingRunsHidden
+      />,
+    );
+    expect(screen.getByTestId('filtered-rows-notice')).toHaveTextContent(
+      '4 rows hidden by filters — Significance: Noise • Profiling runs',
+    );
+  });
 });

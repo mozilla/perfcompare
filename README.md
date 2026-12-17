@@ -13,6 +13,19 @@ Performance Comparison Tool
 
 Documentation for how to use PerfCompare can be found in the [Firefox Source Docs under Performance Testing at PerfCompare](https://firefox-source-docs.mozilla.org/testing/perfdocs/perfcompare.html).
 
+## Command line
+
+`perfcompare-cli` runs PerfCompare comparisons from a terminal, printing Markdown or JSON. It is built from the website's own modules, so its results match the website's.
+
+```sh
+npm run build:cli
+node build-cli/perfcompare-cli.cjs "https://perf.compare/compare-results?baseRev=...&newRev=..."
+node build-cli/perfcompare-cli.cjs compare BASE_HASH HEAD_HASH --suite sp3 --matrix
+node build-cli/perfcompare-cli.cjs "$URL" --suite sp3 --subtest chartjs --sensitivity
+```
+
+See [perfcompare-cli/README.md](perfcompare-cli/README.md) for usage, flags and a worked example.
+
 ## Deployments
 
 PerfCompare is hosted on Netlify, and is updated every time commits are pushed to the following branches:

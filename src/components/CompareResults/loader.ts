@@ -6,8 +6,9 @@ import {
   repoMap,
   frameworks,
   compareView,
-  MANN_WHITNEY_U,
   DEFAULT_FRAMEWORK_ID,
+  DEFAULT_TEST_VERSION,
+  MANN_WHITNEY_U,
 } from '../../common/constants';
 import { fakeDefaultComparison } from '../../logic/fakeTreeherderDefaults';
 import {
@@ -126,13 +127,8 @@ export function checkValues({
 
   const frameworkIds = parseFrameworkIds(frameworkValues);
 
-  if (testVersion === MANN_WHITNEY_U || testVersion === null) {
-    replicates = true;
-  }
-
-  if (testVersion === null) {
-    testVersion = MANN_WHITNEY_U;
-  }
+  testVersion ??= DEFAULT_TEST_VERSION;
+  replicates ||= testVersion === MANN_WHITNEY_U;
 
   if (!newRevs.length) {
     return {

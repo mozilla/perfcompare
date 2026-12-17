@@ -32,10 +32,12 @@ interface Props {
   testType?: TestVersion;
   resultsPromise: Promise<CombinedResultsItemType[][]>;
   expandAll: boolean;
+  hideProfiling: boolean;
   onSearchTermChange: (searchTerm: string) => unknown;
   onFrameworkChange: (selection: Framework['id'][]) => unknown;
   onTestVersionChange: (testType: TestVersion) => void;
   onExpandAllChange: (checked: boolean) => void;
+  onHideProfilingChange: (checked: boolean) => void;
 }
 export default function ResultsControls({
   initialSearchTerm,
@@ -43,10 +45,12 @@ export default function ResultsControls({
   testType,
   resultsPromise,
   expandAll,
+  hideProfiling,
   onSearchTermChange,
   onFrameworkChange,
   onTestVersionChange,
   onExpandAllChange,
+  onHideProfilingChange,
 }: Props) {
   const mode = useAppSelector((state) => state.theme.mode);
   const dispatch = useAppDispatch();
@@ -119,6 +123,21 @@ export default function ResultsControls({
             }
             label='Expand all rows'
           />
+          <Tooltip
+            title='Exclude runs made with a profiler enabled: its overhead skews their results'
+            placement='top'
+          >
+            <FormControlLabel
+              control={
+                <Checkbox
+                  checked={hideProfiling}
+                  onChange={(e) => onHideProfilingChange(e.target.checked)}
+                  size='small'
+                />
+              }
+              label='Hide profiling runs'
+            />
+          </Tooltip>
         </Box>
       </Grid>
 

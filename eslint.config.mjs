@@ -79,7 +79,8 @@ export default defineConfig([
     languageOptions: {
       parserOptions: {
         tsconfigRootDir: import.meta.dirname,
-        projectService: true,
+        // No tsconfig.json at the root includes it (e2e/tsconfig.json does).
+        projectService: { allowDefaultProject: ['playwright.config.ts'] },
       },
     },
 

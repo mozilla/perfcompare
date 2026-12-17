@@ -4,6 +4,19 @@ import WarningIcon from '@mui/icons-material/Warning';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 
+import {
+  platformFilter,
+  mannWhitneyStatusFilter,
+  magnitudeFilter,
+  significanceFilter,
+} from './columnFilters';
+import {
+  checkDistributionNormality,
+  formatMedianDiffPct,
+  mannWhitneySummary,
+  medianDiffPct,
+  resultIsNoise,
+} from './mannWhitneySummary';
 import PValCliffsDeltaComp from '../../components/CompareResults/PValCliffsDeltaComp';
 import { FontSize } from '../../styles';
 import {
@@ -14,12 +27,11 @@ import { AdvancedColumns, TableConfig } from '../../types/types';
 import { bootstrapMedianDiffCI } from '../../utils/bootstrap-ci';
 import { adaptUnit, formatNumber } from '../../utils/format';
 import { capitalize } from '../../utils/helpers';
-import { getBrowserDisplay, getPlatformShortName } from '../../utils/platform';
+import { getBrowserDisplay } from '../../utils/platform';
 import {
   determineSign,
   determineStatusHintClass,
 } from '../../utils/revisionRowHelpers';
-import { shapiroWilkTest } from '../../utils/shapiroWilk';
 import { defaultSortFunction } from '../../utils/sortFunctions';
 import {
   tooltipBaseMean,
@@ -64,102 +76,6 @@ const tooltipEffectSize = (
     for more information on how to interpret the CLES score.
   </span>
 );
-
-const PLATFORM_FILTER_VALUES = [
-  { label: 'Windows', key: 'windows' },
-  { label: 'macOS', key: 'osx' },
-  { label: 'Linux', key: 'linux' },
-  { label: 'Android', key: 'android' },
-  { label: 'iOS', key: 'ios' },
-];
-
-const SW_NORMALITY_THRESHOLD = 0.2;
-
-type NormalityResult = 'both' | 'one' | 'neither';
-
-// Shapiro-Wilk is run twice (base + new) per call and cell renderers invoke
-// this for every row on every render. Cache by the (stable) result object so
-// the test runs once per result rather than once per render.
-//
-// A WeakMap is a lookup table whose keys are objects (here, the result object).
-// "Weak" means it does not keep those objects alive: once a result is no longer
-// used anywhere else (e.g. the user loads new data), it gets garbage-collected
-// and its cache entry disappears on its own — so this cache never leaks memory
-// and needs no manual cleanup.
-// https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap
-const normalityCache = new WeakMap<MannWhitneyResultsItem, NormalityResult>();
-
-export function checkDistributionNormality(
-  result: MannWhitneyResultsItem,
-): NormalityResult {
-  const cached = normalityCache.get(result);
-  if (cached !== undefined) return cached;
-
-  const baseResult = shapiroWilkTest(result.base_runs);
-  const newResult = shapiroWilkTest(result.new_runs);
-  const baseNormal =
-    baseResult !== null && baseResult.pvalue > SW_NORMALITY_THRESHOLD;
-  const newNormal =
-    newResult !== null && newResult.pvalue > SW_NORMALITY_THRESHOLD;
-  const value: NormalityResult =
-    baseNormal && newNormal
-      ? 'both'
-      : baseNormal || newNormal
-        ? 'one'
-        : 'neither';
-
-  normalityCache.set(result, value);
-  return value;
-}
-
-export function isDistributionNormal(result: MannWhitneyResultsItem): boolean {
-  return checkDistributionNormality(result) !== 'neither';
-}
-
-function medianOf(values: number[]): number | null {
-  if (!values.length) return null;
-  const sorted = [...values].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  return sorted.length % 2 === 0
-    ? (sorted[mid - 1] + sorted[mid]) / 2
-    : sorted[mid];
-}
-
-// Δ median as a signed percentage of the base median, computed from the raw
-// runs. This is the same basis as the expanded panel's "Δ median" blurb
-// (bootstrapMedianDiffCI's point estimate is median(new) - median(base) over
-// the same runs), so the column and the panel always agree.
-//
-// Cached by the (stable) result object (see the WeakMap note on normalityCache
-// above): this is called per row on every render and, in the Δ Median % sort
-// comparator, on every comparison — recomputing the median (which sorts both
-// run arrays) each time would be wasteful.
-const medianDiffPctCache = new WeakMap<MannWhitneyResultsItem, number | null>();
-
-export function medianDiffPct(result: MannWhitneyResultsItem): number | null {
-  const cached = medianDiffPctCache.get(result);
-  if (cached !== undefined) return cached;
-
-  const baseMedian = medianOf(result.base_runs ?? []);
-  const newMedian = medianOf(result.new_runs ?? []);
-  let value: number | null;
-  if (baseMedian === null || newMedian === null) {
-    // No data to compute from → "-".
-    value = null;
-  } else if (baseMedian === 0) {
-    // A zero base median yields 0% rather than an undefined division.
-    value = 0;
-  } else {
-    value = ((newMedian - baseMedian) / baseMedian) * 100;
-  }
-
-  medianDiffPctCache.set(result, value);
-  return value;
-}
-
-export function formatMedianDiffPct(pct: number): string {
-  return `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
-}
 
 // Status cell: the direction of change (Improvement/Regression/No change),
 // with a "Noise" label above it when the result isn't statistically
@@ -224,12 +140,6 @@ function renderStatusCell(
   );
 }
 
-// Single source of truth for the check, used by the Status cell /
-// filter and the Significance cell.
-function resultIsNoise(result: MannWhitneyResultsItem): boolean {
-  return result.mann_whitney_test?.interpretation === 'not significant';
-}
-
 // Magnitude cell — the plain-language Cliff's Delta interpretation
 // (negligible/small/moderate/large). Shown only in the simplified view; the
 // numeric CD column covers it once advanced columns are on. Shared by the
@@ -284,7 +194,10 @@ function renderMedianDiffCell(result: MannWhitneyResultsItem) {
   );
 }
 
+export { isDistributionNormal, medianDiffPct } from './mannWhitneySummary';
+
 export const mannWhitneyStrategy = {
+  ...mannWhitneySummary,
   getColumns(
     isSubtestTable: boolean,
     advancedColumns: AdvancedColumns,
@@ -311,13 +224,7 @@ export const mannWhitneyStrategy = {
           filter: true,
           key: 'platform',
           gridWidth: '1.25fr',
-          possibleValues: PLATFORM_FILTER_VALUES,
-          matchesFunction(result: MannWhitneyResultsItem, valueKey: string) {
-            const label = this.possibleValues.find(
-              ({ key }) => key === valueKey,
-            )?.label;
-            return getPlatformShortName(result.platform) === label;
-          },
+          ...platformFilter,
         };
 
     const colWidthMultiply = isSubtestTable ? 1 : 2.5;
@@ -357,34 +264,7 @@ export const mannWhitneyStrategy = {
         filter: true,
         key: 'status',
         gridWidth: '1fr',
-        possibleValues: [
-          { label: 'No changes', key: 'none' },
-          { label: 'Improvement', key: 'improvement' },
-          { label: 'Regression', key: 'regression' },
-          { label: 'Noise', key: 'noise' },
-        ],
-        matchesFunction(result: MannWhitneyResultsItem, valueKey: string) {
-          // Noise is mutually exclusive with the direction buckets: a noisy
-          // (not-significant) row belongs to "Noise" only, so unchecking Noise
-          // hides it, and the direction buckets match only real changes.
-          if (valueKey === 'noise') {
-            return resultIsNoise(result);
-          }
-          if (resultIsNoise(result)) {
-            return false;
-          }
-          switch (valueKey) {
-            case 'improvement':
-              return result.direction_of_change === 'improvement';
-            case 'regression':
-              return result.direction_of_change === 'regression';
-            default:
-              return (
-                !result.direction_of_change ||
-                result.direction_of_change === 'no change'
-              );
-          }
-        },
+        ...mannWhitneyStatusFilter,
         tooltip: tooltipStatusMannWhitney,
       },
       ...(!anyAdvanced
@@ -394,18 +274,7 @@ export const mannWhitneyStrategy = {
               filter: true,
               key: 'magnitude',
               gridWidth: '1.25fr',
-              possibleValues: [
-                { label: 'Negligible', key: 'negligible' },
-                { label: 'Small', key: 'small' },
-                { label: 'Moderate', key: 'moderate' },
-                { label: 'Large', key: 'large' },
-              ],
-              matchesFunction(
-                result: MannWhitneyResultsItem,
-                valueKey: string,
-              ) {
-                return result.cliffs_interpretation === valueKey;
-              },
+              ...magnitudeFilter,
               sortFunction(
                 resultA: MannWhitneyResultsItem,
                 resultB: MannWhitneyResultsItem,
@@ -473,19 +342,7 @@ export const mannWhitneyStrategy = {
               filter: true,
               gridWidth: '1fr',
               tooltip: tooltipSignificance,
-              possibleValues: [
-                // Plain-language labels matching the cell text; the keys still
-                // map to the backend's "significant" / "not significant"
-                // interpretation.
-                { label: 'Real', key: 'significant' },
-                { label: 'Noise', key: 'not significant' },
-              ],
-              matchesFunction(
-                result: MannWhitneyResultsItem,
-                valueKey: string,
-              ) {
-                return result.mann_whitney_test?.interpretation === valueKey;
-              },
+              ...significanceFilter,
               sortFunction(
                 resultA: MannWhitneyResultsItem,
                 resultB: MannWhitneyResultsItem,
@@ -508,14 +365,6 @@ export const mannWhitneyStrategy = {
       { key: 'buttons', gridWidth: `calc(${colWidthMultiply} * 34px)` },
       { key: 'expand', gridWidth: '34px' },
     ] as TableConfig;
-  },
-
-  getAvgValues(result: CombinedResultsItemType) {
-    const resultItem = result as MannWhitneyResultsItem;
-    return {
-      baseAvg: resultItem.base_standard_stats?.mean ?? null,
-      newAvg: resultItem.new_standard_stats?.mean ?? null,
-    };
   },
 
   renderSubtestColumns(
@@ -587,38 +436,6 @@ export const mannWhitneyStrategy = {
 
   renderExpandedLeft() {
     return null;
-  },
-
-  getComparisonResult(result: CombinedResultsItemType) {
-    return capitalize(
-      (result as MannWhitneyResultsItem).direction_of_change ?? '',
-    );
-  },
-
-  isRegression(result: CombinedResultsItemType): boolean {
-    return (
-      (result as MannWhitneyResultsItem).direction_of_change === 'regression'
-    );
-  },
-
-  isImprovement(result: CombinedResultsItemType): boolean {
-    return (
-      (result as MannWhitneyResultsItem).direction_of_change === 'improvement'
-    );
-  },
-
-  isNoise(result: CombinedResultsItemType): boolean {
-    return resultIsNoise(result as MannWhitneyResultsItem);
-  },
-
-  getDeltaPct(result: CombinedResultsItemType): number | null {
-    return medianDiffPct(result as MannWhitneyResultsItem);
-  },
-
-  formatDeltaPct: formatMedianDiffPct,
-
-  needsMoreRuns(): boolean {
-    return false;
   },
 
   renderExpandedRight(result: CombinedResultsItemType) {

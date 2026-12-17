@@ -7,9 +7,12 @@
 
 # testing
 /coverage
+/playwright-report
+/test-results
 
 # production
 /build
+/build-cli
 
 # misc
 .DS_Store
@@ -24,3 +27,7 @@ yarn-error.log*
 
 .eslintcache
 CLAUDE.md
+
+# dependency PR agent (CI only)
+/agent-input
+/agent-output

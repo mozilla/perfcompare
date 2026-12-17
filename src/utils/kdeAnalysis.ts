@@ -16,6 +16,7 @@ import {
 // same grid so that overlay markers (chart) and mode-bucket bootstrap CIs
 // (blurb) are computed against an identical curve resolution.
 export const KDE_GRID_POINTS = 1024;
+export const DEFAULT_VALLEY_THRESHOLD = 0.5;
 
 /**
  * Per-side mode summary: peaks, their boundary x-values (used to bucket raw
@@ -37,8 +38,8 @@ export const EMPTY_MODE_INFO: ModeInfo = {
 };
 
 // Linear interpolation for sorted quantiles — matches numpy.quantile's
-// default behaviour. Internal helper for approximateSJBandwidth.
-function quantileSorted(sorted: number[], q: number): number {
+// default behaviour.
+export function quantileSorted(sorted: number[], q: number): number {
   const pos = (sorted.length - 1) * q;
   const base = Math.floor(pos);
   const rest = pos - base;
@@ -94,6 +95,19 @@ export function bandwidthFor(
   } catch {
     return silvermansRule(values);
   }
+}
+
+export function sharedBandwidthFor(
+  base: number[],
+  head: number[],
+  isSubtest: boolean,
+): number | undefined {
+  return (
+    Math.max(
+      bandwidthFor(base, isSubtest) ?? 0,
+      bandwidthFor(head, isSubtest) ?? 0,
+    ) || undefined
+  );
 }
 
 /**

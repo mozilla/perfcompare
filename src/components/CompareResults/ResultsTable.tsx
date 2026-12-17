@@ -10,6 +10,7 @@ import ResultsControls from './ResultsControls';
 import TableContent from './TableContent';
 import TableHeader from './TableHeader';
 import { MANN_WHITNEY_U } from '../../common/constants';
+import useHideProfilingParam from '../../hooks/useHideProfilingParam';
 import useInitializeTableStateFromCookies from '../../hooks/useInitializeTableStateFromCookies';
 import useSearchTermParam from '../../hooks/useSearchTermParam';
 import useSeededAdvancedColumns from '../../hooks/useSeededAdvancedColumns';
@@ -73,6 +74,7 @@ export default function ResultsTable() {
     testVersion ?? MANN_WHITNEY_U,
   );
   const [expandAll, setExpandAll] = useState(false);
+  const { hideProfiling, onHideProfilingChange } = useHideProfilingParam();
 
   // These writers build from the *live* URL (currentUrlParams) rather than a
   // render-time snapshot, so they preserve params written out-of-band — most
@@ -116,10 +118,12 @@ export default function ResultsTable() {
           testType={testVersionVal}
           resultsPromise={resultsPromise}
           expandAll={expandAll}
+          hideProfiling={hideProfiling}
           onSearchTermChange={onSearchTermChange}
           onFrameworkChange={onFrameworkChange}
           onTestVersionChange={onTestVersionChange}
           onExpandAllChange={setExpandAll}
+          onHideProfilingChange={onHideProfilingChange}
         />
         <TableHeader
           columnsConfiguration={columnsConfig}
@@ -163,6 +167,7 @@ export default function ResultsTable() {
               sortDirection={sortDirection}
               testVersion={testVersion ?? MANN_WHITNEY_U}
               expandAll={expandAll}
+              hideProfiling={hideProfiling}
             />
           )}
         </Await>
