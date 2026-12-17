@@ -843,6 +843,38 @@ describe('Alert summary id pill', () => {
     );
   }
 
+  // The expand cell carries the row's right-hand background, so it has to
+  // span every row the grid has. While the subtests load, a row with its own
+  // alert has three: the data row, the loading message and the badge strip.
+  it('covers the badge strip while the subtests are still loading', async () => {
+    mockUseSubtestRegressionCount.mockReturnValue({
+      counts: null,
+      isLoading: true,
+    });
+    renderWithAlerts([{ id: 227893, summary_id: 49145 }]);
+
+    expect(await screen.findByText(/Fetching subtests/)).toBeInTheDocument();
+    expect(screen.getByText('#49145')).toBeInTheDocument();
+    const expandCell = screen.getByTestId('expand-revision-button')
+      .parentElement as HTMLElement;
+    // span 2 here left the strip's last column uncovered, showing the row
+    // background through on the right.
+    expect(getComputedStyle(expandCell).gridRow).toBe('span 3');
+  });
+
+  it('spans only the rows that exist once loading finishes', async () => {
+    mockUseSubtestRegressionCount.mockReturnValue({
+      counts: null,
+      isLoading: false,
+    });
+    renderWithAlerts([{ id: 227893, summary_id: 49145 }]);
+
+    await screen.findByText('#49145');
+    const expandCell = screen.getByTestId('expand-revision-button')
+      .parentElement as HTMLElement;
+    expect(getComputedStyle(expandCell).gridRow).toBe('span 2');
+  });
+
   it.each([
     ['absent', undefined],
     ['null', null],
