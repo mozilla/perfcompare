@@ -6,6 +6,7 @@ import {
   Grid,
   Skeleton,
   Stack,
+  Tooltip,
 } from '@mui/material';
 import { Container } from '@mui/system';
 import { useLoaderData, Await } from 'react-router';
@@ -98,16 +99,26 @@ function SubtestsResultsHeader({
         </Grid>
         {alertSummaryIdInUrl && (
           <Grid size='auto' sx={{ whiteSpace: 'nowrap' }}>
-            <FormControlLabel
-              control={
-                <Checkbox
-                  checked={showAlertingTests}
-                  onChange={(e) => onShowAlertingTestsChange(e.target.checked)}
-                  size='small'
-                />
-              }
-              label='Show Alerting Tests'
-            />
+            <Tooltip
+              title='Show only the subtests in the Perfherder alert summary this link came from'
+              placement='top'
+            >
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showAlertingTests}
+                    onChange={(e) =>
+                      onShowAlertingTestsChange(e.target.checked)
+                    }
+                    size='small'
+                    slotProps={{
+                      input: { 'aria-label': 'Show Alerting Tests' },
+                    }}
+                  />
+                }
+                label='Show Alerting Tests'
+              />
+            </Tooltip>
           </Grid>
         )}
         <Grid size='auto'>

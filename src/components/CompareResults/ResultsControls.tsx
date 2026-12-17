@@ -108,16 +108,26 @@ export default function ResultsControls({
           }}
         >
           {alertSummaryIdInUrl && (
-            <FormControlLabel
-              control={
-                <Checkbox
-                  checked={showAlertingTests}
-                  onChange={(e) => onShowAlertingTestsChange(e.target.checked)}
-                  size='small'
-                />
-              }
-              label='Show Alerting Tests'
-            />
+            <Tooltip
+              title='Show only the tests in the Perfherder alert summary this link came from, including those that alerted in their subtests'
+              placement='top'
+            >
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={showAlertingTests}
+                    onChange={(e) =>
+                      onShowAlertingTestsChange(e.target.checked)
+                    }
+                    size='small'
+                    slotProps={{
+                      input: { 'aria-label': 'Show Alerting Tests' },
+                    }}
+                  />
+                }
+                label='Show Alerting Tests'
+              />
+            </Tooltip>
           )}
           <Tooltip title='Show the "How to read the results" guide above the table'>
             <FormControlLabel
