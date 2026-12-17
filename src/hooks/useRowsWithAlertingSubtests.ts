@@ -15,11 +15,16 @@ import { rowHasAlert } from '../utils/alertFilter';
 // alert filter reads the row alone and would drop it, hiding the only pointer
 // to the alert. This finds those rows by looking one level down.
 //
-// Like useSubtestRegressionCount — the sanctioned component-initiated fetch —
-// this goes through the memoized client, so the requests RevisionRow makes for
-// its own counts are the very same promises, not extra traffic. It only runs
-// when the table is narrowed to one summary, which is the only time the answer
-// changes what is displayed.
+// It follows the shape of useSubtestRegressionCount, the sanctioned
+// component-initiated fetch, and shares its memoized client: identical params
+// mean a row already fetched by a mounted RevisionRow costs nothing here.
+//
+// The traffic is real nonetheless. RevisionRow only fetches for rows Virtuoso
+// has mounted, whereas this must ask about every row with subtests to know
+// which ones to keep — so with the filter on, most of these are new requests
+// rather than shared promises, one per has_subtests row (tens, in practice).
+// That is why it runs only while the table is narrowed to one summary, and why
+// the view says it is still checking until the answers land.
 export function useRowsWithAlertingSubtests({
   results,
   view,
@@ -115,15 +120,18 @@ export function useRowsWithAlertingSubtests({
       const next = new Set(
         found.filter((row): row is CombinedResultsItemType => row !== null),
       );
-      // A new Set on every resolution would re-render the whole table even
-      // when the answer is the same, so only replace it when it differs.
-      setState((previous) =>
-        !previous.isLoading &&
-        previous.rows.size === next.size &&
-        [...next].every((row) => previous.rows.has(row))
-          ? previous
-          : { rows: next, isLoading: false },
-      );
+      // Keep the previous Set when the answer hasn't changed, so the table
+      // isn't re-rendered for an identical result. isLoading always has to
+      // move here — the effect set it true on the way in — so it is cleared
+      // either way rather than being part of the comparison.
+      setState((previous) => ({
+        rows:
+          previous.rows.size === next.size &&
+          [...next].every((row) => previous.rows.has(row))
+            ? previous.rows
+            : next,
+        isLoading: false,
+      }));
     });
 
     return () => {
