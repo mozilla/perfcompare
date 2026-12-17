@@ -257,6 +257,19 @@ function TableContent({
     return { visibleResults, profilingRuns };
   }, [alertingResults, hideProfiling]);
 
+  // The cross-platform links have to be built from rows the alert filter never
+  // touched: narrowing to one summary usually leaves a test with a single
+  // platform, and a group of one yields no link at all — removing "compare
+  // across platforms" from exactly the rows an alert makes you want it on.
+  // Profiling runs stay excluded, as they were before the filter existed.
+  const resultsForCrossPlatformLinks = useMemo(
+    () =>
+      hideProfiling
+        ? resultsForCurrentComparison.filter((row) => !isProfilingRun(row))
+        : resultsForCurrentComparison,
+    [resultsForCurrentComparison, hideProfiling],
+  );
+
   const filteredResults = useMemo(() => {
     return filterResults(
       columnsConfiguration,
@@ -309,9 +322,9 @@ function TableContent({
   const crossPlatformLinks = useMemo(
     () =>
       view === compareView
-        ? buildCrossPlatformLinks(visibleResults, testVersion)
+        ? buildCrossPlatformLinks(resultsForCrossPlatformLinks, testVersion)
         : undefined,
-    [view, visibleResults, testVersion],
+    [view, resultsForCrossPlatformLinks, testVersion],
   );
 
   const sortedResults = useMemo(() => {

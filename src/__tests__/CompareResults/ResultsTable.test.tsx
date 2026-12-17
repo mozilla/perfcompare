@@ -1930,6 +1930,53 @@ describe('Cross-platform link', () => {
     );
     expect(links[1]).toHaveAttribute('href', links[0].getAttribute('href'));
   });
+
+  it('survives the alert filter, which usually leaves one platform alerting', async () => {
+    const { testCompareData } = getTestData();
+    const [first] = testCompareData;
+    // Only the desktop row alerts; the android one is the other half of the
+    // cross-platform pair and must still be reachable from it.
+    const desktop = {
+      ...first,
+      has_subtests: true,
+      alerts: [{ id: 227893, summary_id: 49145 }],
+    };
+    const android = {
+      ...first,
+      platform: 'android-hw-a55-14-0-aarch64-shippable' as Platform,
+      header_name: `${first.header_name} android`,
+      base_signature_id: first.base_signature_id + 1,
+      new_signature_id: first.new_signature_id + 1,
+      has_subtests: true,
+      alerts: [],
+    };
+
+    // Answer the per-row subtests lookups with rows that don't alert, so the
+    // android parent is kept out of the filter by its own empty alerts and
+    // not by the catch-all echoing this very fixture back.
+    fetchMock.get(
+      ({ url }) => new URL(url).searchParams.has('base_parent_signature'),
+      [{ ...first, alerts: [] }],
+    );
+    setupAndRenderAsPageLoad([desktop, android], 'alertSummaryId=49145');
+    await screen.findAllByRole('rowgroup');
+
+    // The filter hides the android row, but the link is built from rows it
+    // never touched, so the surviving row can still compare across platforms.
+    await waitFor(() =>
+      expect(
+        summarizeVisibleRows().filter((line) => line.startsWith('  - ')),
+      ).toHaveLength(1),
+    );
+    const links = screen.getAllByText(
+      Strings.components.crossPlatformSubtests.linkLabel,
+    );
+    expect(links).toHaveLength(1);
+    const url = new URL(links[0].getAttribute('href')!, window.location.href);
+    expect(url.searchParams.get('sigs')).toBe(
+      `${desktop.base_signature_id}.${android.base_signature_id}`,
+    );
+  });
 });
 
 describe('Show Alerting Tests', () => {
