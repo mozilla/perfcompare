@@ -2,6 +2,9 @@
   "name": "perfcompare",
   "version": "0.9.0",
   "private": true,
+  "bin": {
+    "perfcompare-cli": "./build-cli/perfcompare-cli.cjs"
+  },
   "engines": {
     "node": ">= 22 < 23"
   },
@@ -48,6 +51,10 @@
     "dev": "webpack serve --config webpack/webpack.config.js --env env=development --open",
     "start": "node server.js",
     "build": "webpack --config webpack/webpack.config.js --env env=production",
+    "build:cli": "webpack --config webpack/webpack.cli.js && node bin/prepare-cli.mjs",
+    "pack:cli": "npm run build:cli && npm pack ./build-cli --pack-destination ./build-cli",
+    "cli": "node build-cli/perfcompare-cli.cjs",
+    "test:cli": "npm run build:cli && node --test bin/cli-cache.test.mjs",
     "lint": "eslint \"src/**/*.{js,ts,tsx}\" \"e2e/**/*.{ts,mjs}\" \".github/scripts/*.mjs\" \"*.js\" \"*.mjs\" playwright.config.ts --report-unused-disable-directives --cache --cache-strategy content",
     "lint:fix": "npm run lint -- --fix",
     "format": "prettier --write . --config ./.prettierrc.js",

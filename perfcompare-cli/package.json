@@ -1,0 +1,20 @@
+{
+  "name": "@mozilla/perfcompare-cli",
+  "version": "0.1.0",
+  "description": "Compare Firefox performance results from Treeherder using PerfCompare.",
+  "license": "MPL-2.0",
+  "homepage": "https://perf.compare",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mozilla/perfcompare.git"
+  },
+  "bin": {
+    "perfcompare-cli": "perfcompare-cli.cjs"
+  },
+  "files": [
+    "perfcompare-cli.cjs"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}

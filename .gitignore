@@ -12,6 +12,7 @@
 
 # production
 /build
+/build-cli
 
 # misc
 .DS_Store
