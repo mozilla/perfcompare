@@ -18,9 +18,16 @@ Documentation for how to use PerfCompare can be found in the [Firefox Source Doc
 `perfcompare-cli` runs PerfCompare comparisons from a terminal, printing Markdown or JSON. It is built from the website's own modules, so its results match the website's.
 
 ```sh
+npm install --global @firefox-devtools/perfcompare-cli
+perfcompare-cli "https://perf.compare/compare-results?baseRev=...&newRev=..."
+perfcompare-cli compare BASE_HASH HEAD_HASH --suite sp3 --matrix
+```
+
+From a checkout:
+
+```sh
 npm run build:cli
 node build-cli/perfcompare-cli.cjs "https://perf.compare/compare-results?baseRev=...&newRev=..."
-node build-cli/perfcompare-cli.cjs compare BASE_HASH HEAD_HASH --suite sp3 --matrix
 node build-cli/perfcompare-cli.cjs "$URL" --suite sp3 --subtest chartjs --sensitivity
 ```
 

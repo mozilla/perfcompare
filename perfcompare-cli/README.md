@@ -7,12 +7,12 @@ table the website shows, as Markdown or JSON.
 It reads Treeherder and Lando directly. No account, no configuration.
 
 ```sh
+npm install --global @firefox-devtools/perfcompare-cli
 perfcompare-cli "$PERFCOMPARE_URL"
 perfcompare-cli --help
 ```
 
-Requires Node 22 or newer. Until the package is published to npm, build it from
-a checkout (see [Building from source](#building-from-source)).
+Requires Node 22 or newer.
 
 ## What it is
 
@@ -159,7 +159,7 @@ npm run build:cli                         # bundles build-cli/perfcompare-cli.cj
 node build-cli/perfcompare-cli.cjs "$URL" # or: npm run cli -- compare BASE HEAD
 npm run test:cli                          # build, then run the offline tests
 npm run pack:cli                          # standalone tarball in build-cli/
-npm install --global ./build-cli/mozilla-perfcompare-cli-*.tgz
+npm install --global ./build-cli/firefox-devtools-perfcompare-cli-*.tgz
 ```
 
 Calling Node directly avoids passing URLs through npm's shell. On Windows, use
