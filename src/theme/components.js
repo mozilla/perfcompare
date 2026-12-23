@@ -160,7 +160,7 @@ const components = {
         lineHeight: '1.5',
       },
       body2: { fontSize: FontSizeRaw.Normal.fontSize },
-      root: {
+      root: ({ theme }) => ({
         '&.perfcompare-header': {
           '&:after': {
             backgroundImage: `url(${zap})`,
@@ -171,9 +171,10 @@ const components = {
             display: 'block',
             height: '0.5em',
             marginTop: '-5px',
+            [theme.breakpoints.down('sm')]: { backgroundSize: '210px' },
           },
         },
-      },
+      }),
     },
   },
   MuiGrid: {
