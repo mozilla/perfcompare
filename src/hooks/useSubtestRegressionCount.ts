@@ -9,10 +9,15 @@ import {
 } from '../logic/treeherder';
 import type { CombinedResultsItemType } from '../types/state';
 import type { TestVersion, TimeRange } from '../types/types';
+import { rowHasAlert } from '../utils/alertFilter';
 
 type SubtestCounts = {
   regressionCount: number;
   improvementCount: number;
+  alertCount: number;
+  // The distinct Perfherder summaries the alerting subtests belong to. Usually
+  // one, but a parent's subtests can alert under several summaries.
+  alertSummaryIds: number[];
 };
 
 // For a single result row that has subtests, fetch those subtests from the
@@ -24,11 +29,15 @@ export function useSubtestRegressionCount({
   view,
   replicates,
   testVersion,
+  alertSummaryId = null,
 }: {
   result: CombinedResultsItemType;
   view: typeof compareView | typeof compareOverTimeView;
   replicates: boolean;
   testVersion: TestVersion;
+  // When set, only subtests alerting under this summary are counted, so a row
+  // kept by a narrowed table doesn't advertise another summary's alerts.
+  alertSummaryId?: number | null;
 }): { counts: SubtestCounts | null; isLoading: boolean } {
   const [counts, setCounts] = useState<SubtestCounts | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -97,11 +106,29 @@ export function useSubtestRegressionCount({
         if (cancelled) return;
         let regressionCount = 0;
         let improvementCount = 0;
+        let alertCount = 0;
+        const alertSummaryIds = new Set<number>();
         for (const subtestResult of subtestResults) {
           if (strategy.isRegression(subtestResult)) regressionCount++;
           else if (strategy.isImprovement(subtestResult)) improvementCount++;
+          if (rowHasAlert(subtestResult, alertSummaryId)) {
+            alertCount++;
+            for (const alert of subtestResult.alerts ?? []) {
+              if (
+                alertSummaryId === null ||
+                alert.summary_id === alertSummaryId
+              ) {
+                alertSummaryIds.add(alert.summary_id);
+              }
+            }
+          }
         }
-        setCounts({ regressionCount, improvementCount });
+        setCounts({
+          regressionCount,
+          improvementCount,
+          alertCount,
+          alertSummaryIds: [...alertSummaryIds],
+        });
         setIsLoading(false);
       })
       .catch(() => {
@@ -126,6 +153,7 @@ export function useSubtestRegressionCount({
     view,
     replicates,
     testVersion,
+    alertSummaryId,
   ]);
 
   return { counts, isLoading };

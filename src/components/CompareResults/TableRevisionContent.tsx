@@ -38,6 +38,7 @@ function TableRevisionContent(props: Props) {
     testVersion,
     expandAll,
     crossPlatformLinks,
+    alertSummaryId = null,
   } = props;
 
   if (!results.length) {
@@ -86,6 +87,7 @@ function TableRevisionContent(props: Props) {
               replicates={replicates}
               testVersion={testVersion}
               expandAll={expandAll}
+              alertSummaryId={alertSummaryId}
             />
           ))}
         </div>
@@ -108,6 +110,9 @@ interface Props {
   expandAll: boolean;
   // Keyed by crossPlatformGroupKey; absent for the over-time view.
   crossPlatformLinks?: Map<string, string>;
+  // Set while the table is narrowed to one Perfherder alert summary, so the
+  // subtest alert pill can count only that summary's alerting subtests.
+  alertSummaryId?: number | null;
 }
 
 export default TableRevisionContent;

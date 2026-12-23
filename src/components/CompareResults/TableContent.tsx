@@ -7,6 +7,7 @@ import NoResultsFound from './NoResultsFound';
 import TableRevisionContent from './TableRevisionContent';
 import { compareView, type compareOverTimeView } from '../../common/constants';
 import { useAppSelector } from '../../hooks/app';
+import { useRowsWithAlertingSubtests } from '../../hooks/useRowsWithAlertingSubtests';
 import {
   filterResults,
   getFilterHiddenSummary,
@@ -19,6 +20,7 @@ import type {
   MannWhitneyResultsItem,
 } from '../../types/state';
 import type { TableConfig, TestVersion } from '../../types/types';
+import { rowHasAlert } from '../../utils/alertFilter';
 import { isProfilingRun } from '../../utils/profilingRuns';
 import { buildCrossPlatformLinks } from '../../utils/subtestsLinks';
 
@@ -163,6 +165,8 @@ type Props = {
   rowGridTemplateColumns: string;
   // Filtering properties
   filteringSearchTerm: string;
+  showAlertingTests: boolean;
+  alertSummaryId: number | null;
   tableFilters: Map<string, Set<string>>; // ColumnID -> Set<Values to remove>
   // Sort properties
   sortColumn: null | string;
@@ -179,6 +183,8 @@ function TableContent({
   view,
   rowGridTemplateColumns,
   filteringSearchTerm,
+  showAlertingTests,
+  alertSummaryId,
   tableFilters,
   sortColumn,
   sortDirection,
@@ -204,17 +210,65 @@ function TableContent({
     ],
   );
 
+  // Rows whose own alerts are empty but whose subtests alerted under this
+  // summary. Without them the filter hides the only pointer to those alerts.
+  const { rows: rowsWithAlertingSubtests, isLoading: checkingSubtests } =
+    useRowsWithAlertingSubtests({
+      results: resultsForCurrentComparison,
+      view,
+      replicates,
+      testVersion,
+      alertSummaryId,
+      enabled: showAlertingTests,
+    });
+
+  // Narrowed before filtering, and reused by getFilterHiddenSummary below:
+  // that computes searchOnlyResults.length - filteredCount, so scoping only
+  // one side would make FilteredRowsNotice blame column filters for rows this
+  // hid. buildCrossPlatformLinks deliberately keeps the unscoped rows.
+  const alertingResults = useMemo(
+    () =>
+      showAlertingTests
+        ? resultsForCurrentComparison.filter(
+            (row) =>
+              rowHasAlert(row, alertSummaryId) ||
+              rowsWithAlertingSubtests.has(row),
+          )
+        : resultsForCurrentComparison,
+    [
+      resultsForCurrentComparison,
+      showAlertingTests,
+      alertSummaryId,
+      rowsWithAlertingSubtests,
+    ],
+  );
+
+  // Split after the alert filter, so a profiling run the alert filter already
+  // removed isn't counted again as hidden by this checkbox.
   const { visibleResults, profilingRuns } = useMemo(() => {
     if (!hideProfiling) {
-      return { visibleResults: resultsForCurrentComparison, profilingRuns: [] };
+      return { visibleResults: alertingResults, profilingRuns: [] };
     }
     const visibleResults: CombinedResultsItemType[] = [];
     const profilingRuns: CombinedResultsItemType[] = [];
-    for (const result of resultsForCurrentComparison) {
+    for (const result of alertingResults) {
       (isProfilingRun(result) ? profilingRuns : visibleResults).push(result);
     }
     return { visibleResults, profilingRuns };
-  }, [resultsForCurrentComparison, hideProfiling]);
+  }, [alertingResults, hideProfiling]);
+
+  // The cross-platform links have to be built from rows the alert filter never
+  // touched: narrowing to one summary usually leaves a test with a single
+  // platform, and a group of one yields no link at all — removing "compare
+  // across platforms" from exactly the rows an alert makes you want it on.
+  // Profiling runs stay excluded, as they were before the filter existed.
+  const resultsForCrossPlatformLinks = useMemo(
+    () =>
+      hideProfiling
+        ? resultsForCurrentComparison.filter((row) => !isProfilingRun(row))
+        : resultsForCurrentComparison,
+    [resultsForCurrentComparison, hideProfiling],
+  );
 
   const filteredResults = useMemo(() => {
     return filterResults(
@@ -268,9 +322,9 @@ function TableContent({
   const crossPlatformLinks = useMemo(
     () =>
       view === compareView
-        ? buildCrossPlatformLinks(visibleResults, testVersion)
+        ? buildCrossPlatformLinks(resultsForCrossPlatformLinks, testVersion)
         : undefined,
-    [view, visibleResults, testVersion],
+    [view, resultsForCrossPlatformLinks, testVersion],
   );
 
   const sortedResults = useMemo(() => {
@@ -287,16 +341,18 @@ function TableContent({
     return processResults(sortedResults);
   }, [sortedResults]);
 
-  // Gate on the count here (rather than only inside FilteredRowsNotice) so that
-  // when nothing is hidden no element enters the tree — otherwise its slot would
+  // Gate here (rather than only inside FilteredRowsNotice) so that when there
+  // is nothing to say no element enters the tree — otherwise its slot would
   // shift the React-generated ids of the rows below it.
   const hiddenCount = hiddenByFilters + hiddenProfilingCount;
   const notice =
-    hiddenCount > 0 ? (
+    hiddenCount > 0 || alertSummaryId !== null ? (
       <FilteredRowsNotice
         hiddenCount={hiddenCount}
         activeFilters={activeFilters}
         profilingRunsHidden={hiddenProfilingCount > 0}
+        alertSummaryId={alertSummaryId}
+        checkingSubtests={checkingSubtests}
       />
     ) : null;
 
@@ -333,6 +389,9 @@ function TableContent({
             testVersion={testVersion}
             expandAll={expandAll}
             crossPlatformLinks={crossPlatformLinks}
+            // Only while the table is narrowed to a summary: then the subtest
+            // pill counts that summary's alerting subtests, not every one.
+            alertSummaryId={showAlertingTests ? alertSummaryId : null}
           />
         )}
       />

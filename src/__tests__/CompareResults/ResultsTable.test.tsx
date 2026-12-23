@@ -1930,6 +1930,214 @@ describe('Cross-platform link', () => {
     );
     expect(links[1]).toHaveAttribute('href', links[0].getAttribute('href'));
   });
+
+  it('survives the alert filter, which usually leaves one platform alerting', async () => {
+    const { testCompareData } = getTestData();
+    const [first] = testCompareData;
+    // Only the desktop row alerts; the android one is the other half of the
+    // cross-platform pair and must still be reachable from it.
+    const desktop = {
+      ...first,
+      has_subtests: true,
+      alerts: [{ id: 227893, summary_id: 49145 }],
+    };
+    const android = {
+      ...first,
+      platform: 'android-hw-a55-14-0-aarch64-shippable' as Platform,
+      header_name: `${first.header_name} android`,
+      base_signature_id: first.base_signature_id + 1,
+      new_signature_id: first.new_signature_id + 1,
+      has_subtests: true,
+      alerts: [],
+    };
+
+    // Answer the per-row subtests lookups with rows that don't alert, so the
+    // android parent is kept out of the filter by its own empty alerts and
+    // not by the catch-all echoing this very fixture back.
+    fetchMock.get(
+      ({ url }) => new URL(url).searchParams.has('base_parent_signature'),
+      [{ ...first, alerts: [] }],
+    );
+    setupAndRenderAsPageLoad([desktop, android], 'alertSummaryId=49145');
+    await screen.findAllByRole('rowgroup');
+
+    // The filter hides the android row, but the link is built from rows it
+    // never touched, so the surviving row can still compare across platforms.
+    await waitFor(() =>
+      expect(
+        summarizeVisibleRows().filter((line) => line.startsWith('  - ')),
+      ).toHaveLength(1),
+    );
+    const links = screen.getAllByText(
+      Strings.components.crossPlatformSubtests.linkLabel,
+    );
+    expect(links).toHaveLength(1);
+    const url = new URL(links[0].getAttribute('href')!, window.location.href);
+    expect(url.searchParams.get('sigs')).toBe(
+      `${desktop.base_signature_id}.${android.base_signature_id}`,
+    );
+  });
+});
+
+describe('Show Alerting Tests', () => {
+  // Only the first fixture row alerts, and on summary 49145.
+  function dataWithOneAlertingRow() {
+    const { testCompareData } = getTestData();
+    const [first, ...rest] = testCompareData;
+    return [
+      { ...first, alerts: [{ id: 227893, summary_id: 49145 }] },
+      ...rest.map((row) => ({ ...row, alerts: [] })),
+    ];
+  }
+
+  function checkbox() {
+    return screen.getByRole('checkbox', { name: 'Show Alerting Tests' });
+  }
+
+  function dataRows() {
+    return summarizeVisibleRows().filter((line) => line.startsWith('  - '));
+  }
+
+  // parseAlertSummaryId's own edge cases are covered in alertFilter.test.ts;
+  // this only checks the wiring, that an unusable id offers no control.
+  it('is not offered without a usable id in the URL', async () => {
+    setupAndRenderAsPageLoad(dataWithOneAlertingRow(), 'alertSummaryId=abc');
+    await screen.findAllByRole('rowgroup');
+
+    expect(
+      screen.queryByRole('checkbox', { name: 'Show Alerting Tests' }),
+    ).not.toBeInTheDocument();
+    expect(dataRows().length).toBeGreaterThan(1);
+    expect(
+      screen.queryByTestId('filtered-rows-notice'),
+    ).not.toBeInTheDocument();
+  });
+
+  it('starts checked and narrowed when the URL names a summary', async () => {
+    setupAndRenderAsPageLoad(dataWithOneAlertingRow(), 'alertSummaryId=49145');
+    await screen.findAllByRole('rowgroup');
+
+    expect(checkbox()).toBeChecked();
+    expect(dataRows()).toHaveLength(1);
+  });
+
+  it('narrows to that summary, not merely to rows that alerted', async () => {
+    // The row alerts, but on 49145 — not the 99999 the URL names.
+    setupAndRenderAsPageLoad(dataWithOneAlertingRow(), 'alertSummaryId=99999');
+
+    expect(await screen.findByText(/No results found/i)).toBeInTheDocument();
+    expect(checkbox()).toBeChecked();
+  });
+
+  it('unticks and reticks, restoring the rows, and keeps the id in the URL', async () => {
+    setupAndRenderAsPageLoad(dataWithOneAlertingRow(), 'alertSummaryId=49145');
+    await screen.findAllByRole('rowgroup');
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const urlBefore = window.location.search;
+
+    await user.click(checkbox());
+    await waitFor(() => expect(dataRows().length).toBeGreaterThan(1));
+    // The toggle is local: the hook writes no part of the URL, so the id
+    // survives and every other parameter is left exactly as it was.
+    expect(window.location.search).toBe(urlBefore);
+    // Still offered, so the filter can be switched back on.
+    expect(checkbox()).toBeInTheDocument();
+
+    await user.click(checkbox());
+    await waitFor(() => expect(dataRows()).toHaveLength(1));
+    expect(window.location.search).toBe(urlBefore);
+    expect(
+      new URLSearchParams(window.location.search).get('alertSummaryId'),
+    ).toBe('49145');
+  });
+
+  it('stops naming the summary in the notice once unticked', async () => {
+    setupAndRenderAsPageLoad(dataWithOneAlertingRow(), 'alertSummaryId=49145');
+    await screen.findAllByRole('rowgroup');
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+
+    await user.click(checkbox());
+
+    // The id is still in the URL, but nothing is being filtered by it, so the
+    // notice must not claim otherwise.
+    await waitFor(() =>
+      expect(
+        screen.queryByTestId('filtered-rows-notice'),
+      ).not.toBeInTheDocument(),
+    );
+  });
+
+  it('names the summary in the in-table notice, with a Perfherder link', async () => {
+    setupAndRenderAsPageLoad(dataWithOneAlertingRow(), 'alertSummaryId=49145');
+    await screen.findAllByRole('rowgroup');
+
+    const notice = screen.getByTestId('filtered-rows-notice');
+    expect(notice).toHaveTextContent(
+      'Showing only the tests in Perfherder alert summary 49145.',
+    );
+    expect(within(notice).getByRole('link')).toHaveAttribute(
+      'href',
+      'https://treeherder.mozilla.org/perfherder/alerts?id=49145',
+    );
+  });
+
+  // An alert attaches to the signature that fired and parents don't inherit,
+  // so a row whose subtests alerted arrives with `alerts: []`. Filtering on
+  // the row alone would hide the only pointer to that alert.
+  describe('rows whose subtests alerted', () => {
+    // The first row has subtests and no alerts of its own; nothing in the
+    // main response matches the summary.
+    function dataWithSubtestsAndNoRowAlerts() {
+      const { testCompareData } = getTestData();
+      const [first, ...rest] = testCompareData;
+      return [
+        { ...first, has_subtests: true, alerts: [] },
+        ...rest.map((row) => ({ ...row, has_subtests: false, alerts: [] })),
+      ];
+    }
+
+    // Answers the per-row subtests request, which is the only place the
+    // alert exists. Registered before setupAndRender's catch-all so it wins.
+    function mockSubtestsAlertingUnder(summaryId: number) {
+      const { testCompareData } = getTestData();
+      fetchMock.get(
+        ({ url }) => new URL(url).searchParams.has('base_parent_signature'),
+        [{ ...testCompareData[1], alerts: [{ id: 1, summary_id: summaryId }] }],
+      );
+    }
+
+    it('keeps the row and shows its subtest alert pill', async () => {
+      mockSubtestsAlertingUnder(49145);
+      setupAndRenderAsPageLoad(
+        dataWithSubtestsAndNoRowAlerts(),
+        'alertSummaryId=49145',
+      );
+
+      expect(
+        await screen.findByRole('link', { name: '1 subtest alert' }),
+      ).toBeInTheDocument();
+      // Only that row survives, even though its own alerts array is empty.
+      await waitFor(() => expect(dataRows()).toHaveLength(1));
+    });
+
+    it('drops the row when its subtests alerted under another summary', async () => {
+      mockSubtestsAlertingUnder(54797);
+      setupAndRenderAsPageLoad(
+        dataWithSubtestsAndNoRowAlerts(),
+        'alertSummaryId=49145',
+      );
+      await screen.findByTestId('filtered-rows-notice');
+
+      // No rowgroup at all once the only candidate is filtered out, so this
+      // can't go through summarizeVisibleRows.
+      await waitFor(() =>
+        expect(screen.queryAllByRole('rowgroup')).toHaveLength(0),
+      );
+      expect(screen.getByText('No results found')).toBeInTheDocument();
+      // The pill would advertise a summary this table isn't showing.
+      expect(screen.queryByText(/subtest alert/)).not.toBeInTheDocument();
+    });
+  });
 });
 
 // Last in the file so that its React ids don't shift the snapshots above.
